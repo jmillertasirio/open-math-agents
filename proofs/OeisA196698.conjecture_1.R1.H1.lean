@@ -1,11 +1,13 @@
 import OMAReductions.R_OeisA196698_conjecture_1_R1
 
 -- Step OeisA196698.conjecture_1.R1.H1: hypothesis H1 of reduction OeisA196698.conjecture_1.R1
--- Credit: @dogaozden
+-- Credit: @dogaozden (original proof); this is a shorter version of it, where
+-- auto-params check the side conditions of each case
 
-theorem OMA.A196698.key (n k m : ℕ) (hk : k < n)
-    (hm : m = 3 ^ n + 3 ^ k + 1 ∨ m = 3 ^ n + 3 ^ k - 1 ∨ m = 3 ^ n - 3 ^ k + 1 ∨ m = 3 ^ n - 3 ^ k - 1)
-    (hp : m.Prime) : 0 < OeisA196698.a n := by
+theorem q {n : ℕ} (k m : ℕ) (hk : k < n := by norm_num)
+    (hm : m = 3 ^ n + 3 ^ k + 1 ∨ m = 3 ^ n + 3 ^ k - 1 ∨ m = 3 ^ n - 3 ^ k + 1 ∨ m = 3 ^ n - 3 ^ k - 1 := by norm_num)
+    (hp : m.Prime := by norm_num) :
+    0 < OeisA196698.a n := by
   unfold OeisA196698.a
   dsimp only
   apply Finset.card_pos.2
@@ -15,17 +17,5 @@ theorem OMA.A196698.key (n k m : ℕ) (hk : k < n)
 theorem OMA.solution : OMA.R_OeisA196698_conjecture_1_R1.H1 := by
   intro n hy0 hN
   interval_cases n
-  · exact OMA.A196698.key 1 0 5 (by norm_num) (by norm_num) (by norm_num)
-  · exact OMA.A196698.key 2 0 11 (by norm_num) (by norm_num) (by norm_num)
-  · exact OMA.A196698.key 3 0 29 (by norm_num) (by norm_num) (by norm_num)
-  · exact OMA.A196698.key 4 0 83 (by norm_num) (by norm_num) (by norm_num)
-  · exact OMA.A196698.key 5 0 241 (by norm_num) (by norm_num) (by norm_num)
-  · exact OMA.A196698.key 6 0 727 (by norm_num) (by norm_num) (by norm_num)
-  · exact OMA.A196698.key 7 2 2179 (by norm_num) (by norm_num) (by norm_num)
-  · exact OMA.A196698.key 8 0 6563 (by norm_num) (by norm_num) (by norm_num)
-  · exact OMA.A196698.key 9 0 19681 (by norm_num) (by norm_num) (by norm_num)
-  · exact OMA.A196698.key 10 0 59051 (by norm_num) (by norm_num) (by norm_num)
-  · exact OMA.A196698.key 11 3 177173 (by norm_num) (by norm_num) (by norm_num)
-  · exact OMA.A196698.key 12 4 531521 (by norm_num) (by norm_num) (by norm_num)
-  · exact OMA.A196698.key 13 2 1594331 (by norm_num) (by norm_num) (by norm_num)
-  · exact OMA.A196698.key 14 0 4782971 (by norm_num) (by norm_num) (by norm_num)
+  exacts [q 0 5, q 0 11, q 0 29, q 0 83, q 0 241, q 0 727, q 2 2179, q 0 6563, q 0 19681,
+    q 0 59051, q 3 177173, q 4 531521, q 2 1594331, q 0 4782971]
