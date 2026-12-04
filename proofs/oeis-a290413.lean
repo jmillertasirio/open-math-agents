@@ -1,6 +1,10 @@
 import OMAStatements.S_oeis_a290413
--- Credit: @LordMike. Shortened from the proof by @jaredwilder.
-import Mathlib
 
-theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a290413.main) := fun H => by
-  (have h := H.2 8 (by norm_num); revert h; decide +kernel)
+/-!
+The statement is false at the instance below, which is the original proof's counterexample; the kernel evaluates it.
+
+This shortens the earlier proof, whose first version came in #27654.
+-/
+
+theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a290413.main) :=
+  fun h => absurd (h.2 8) (by decide +kernel)
