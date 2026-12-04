@@ -1,15 +1,10 @@
 import OMAStatements.S_oeis_a321321
-import Mathlib
 
-open OMA.S_oeis_a321321
+/-!
+The statement is false at the instance below, which is the original proof's counterexample; the kernel evaluates it.
 
-theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a321321.main) := by
-  intro h
-  have ht : IsTerm 87 := by
-    unfold IsTerm
-    constructor
-    · norm_num
-    · decide +kernel
-  have hh := h 87 ht (by decide) (by decide)
-  have hw : (Nat.digits 2 87).sum = 5 := by decide +kernel
-  omega
+This shortens the earlier proof, whose first version came in #58389.
+-/
+
+theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a321321.main) :=
+  fun h => absurd (h 87) (by simp only [OMA.S_oeis_a321321.IsTerm]; decide +kernel)

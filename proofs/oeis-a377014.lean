@@ -1,7 +1,10 @@
 import OMAStatements.S_oeis_a377014
 
-theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a377014.main) := by
-  intro h
-  have h79 := h 79 (by norm_num) (by decide +kernel)
-  revert h79
-  decide
+/-!
+The statement is false at the instance below, which is the original proof's counterexample; the kernel evaluates it.
+
+This shortens the earlier proof, whose first version came in #25329.
+-/
+
+theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a377014.main) :=
+  fun h => absurd (h 79) (by decide +kernel)
