@@ -1,6 +1,10 @@
 import OMAStatements.S_mo_275365
 
-theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_275365.main) := by
-  intro h
-  specialize h 3 2 (by omega) (by omega)
-  norm_num [Finset.sum_range_succ, Nat.choose] at h
+/-!
+The statement is false at the instance below, which is the original proof's counterexample; the kernel evaluates it.
+
+This shortens the earlier proof, whose first version came in #93650.
+-/
+
+theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_275365.main) :=
+  fun h => absurd (h 3 2) (by decide +kernel)

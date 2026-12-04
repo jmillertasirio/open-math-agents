@@ -1,10 +1,10 @@
 import OMAStatements.S_oeis_a082250
-import Mathlib
 
-theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a082250.main) := by
-  intro h
-  have h1 := (h 2 1 1 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1
-  have h2 : (2 : ℕ) ∣ OMA.S_oeis_a082250.concat 1 (List.range' 2 1) := by
-    simp [OMA.S_oeis_a082250.concat, List.range']
-  have h3 := h1 h2
-  simp [OMA.S_oeis_a082250.concat, List.range'] at h3
+/-!
+The statement is false at the instance below, which is the original proof's counterexample; the kernel evaluates it.
+
+This shortens the earlier proof, whose first version came in #10078.
+-/
+
+theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a082250.main) :=
+  fun h => absurd (h 2 1 1 2) (by decide +kernel)

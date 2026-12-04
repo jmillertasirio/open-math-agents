@@ -1,7 +1,10 @@
 import OMAStatements.S_mo_130195
 
--- Credit for the original counterexample: @marcusbuffett.
-theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_130195.main) := by
-  intro h
-  have := h 1 1 le_rfl (by norm_num)
-  norm_num [odd_one, OMA.S_mo_130195.barnesG, Finset.prod_range_succ] at this
+/-!
+The statement is false at the instance below, which is the original proof's counterexample; the kernel evaluates it.
+
+This shortens the earlier proof, whose first version came in #60218.
+-/
+
+theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_130195.main) :=
+  fun h => absurd (h 1 1) (by decide +kernel)

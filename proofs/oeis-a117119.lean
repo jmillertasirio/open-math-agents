@@ -1,5 +1,10 @@
 import OMAStatements.S_oeis_a117119
 
-open OMA.S_oeis_a117119 in
-theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a117119.main) := fun H =>
-  (H 164 (by norm_num)).2.not_ge (by decide +kernel)
+/-!
+The statement is false at the instance below, which is the original proof's counterexample; the kernel evaluates it.
+
+This shortens the earlier proof, whose first version came in #26140.
+-/
+
+theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a117119.main) :=
+  fun h => absurd (h 164) (by decide +kernel)
