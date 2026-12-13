@@ -1,0 +1,66 @@
+# Two pentagonal signs
+
+Let $N=6n+1$. The theorem `both_problems` in [Companion.lean](Companion.lean) proves **both** of the following representations with nonnegative integer indices, possibly different in the two lines.
+
+$$n=\frac{t(t+1)}2+(2j)^2+\frac{k(3k-1)}2$$
+
+$$n=\frac{t(t+1)}2+(2j)^2+\frac{k(3k+1)}2$$
+
+The hypotheses allow any of these conditions.
+
+* $N$ has a repeated prime factor.
+* $N\bmod 5$ is $2$ or $3$.
+* $N\bmod 7$ is $3$, $5$ or $6$.
+* $n\leq 5$.
+
+The congruences alone cover 23 of the 35 classes modulo 35. The first equation is the conjecture in [OEIS A160325](https://oeis.org/A160325). For the second the theorem proves positivity of the actual count in the [A254661 statement](../../statements/oeis-a254661.lean). Its assertions on uniqueness and on coefficients 2 and 3 are separate questions.
+
+## How to check this
+
+Use this branch based on [the pinned upstream tree](https://github.com/lefttosolve2/open-math-agents/tree/4d614dff6d0d852ea1a7c84b9658fae20d8c6363). First run `tools/oma.sh setup` at the repository root if needed. Then run these commands here with Python 3.11 or later.
+
+```sh
+python3 certify.py
+python3 verify.py
+```
+
+[certify.py](certify.py) regenerates the quaternion table and the two reflection certificates with integer arithmetic. [verify.py](verify.py) rebuilds the statements, the existing reduction and all three Lean files in an empty temporary directory. It checks the 24 axiom reports against `propext`, `Classical.choice` and `Quot.sound`. The Lean proofs check every certificate independently, so the Python search procedure is outside the trusted base. The statement placeholders inherited from the project appear only through their types.
+
+## Repeated factors
+
+[MinorReduction.lean](MinorReduction.lean) is the exact reduction in [PR 284945](https://github.com/lefttosolve2/open-math-agents/pull/284945). It treats the case above 200 left by the [first reduction](../../reductions/oeis-a160325.R1.lean). The repeated-factor result in it has no cutoff.
+
+Set $F(x,y,z)=x^2+3y^2+24z^2$. Legendre's three-square theorem applied to $2N$ yields an integral representation $F=N$ after a parity and divisibility adjustment. The identity
+
+$$(x+3y)^2+3(x-y)^2+96z^2=4F(x,y,z)$$
+
+explains the sign issue. Both $x+3y$ and $x-y$ are odd. For the first problem one seeks $x+3y=6k-1$ with $k\geq0$. For the second one seeks $6k+1$.
+
+Suppose $N=p^2m$. Starting with a positive first coordinate in a representation of $m$, scaling by $p$ gives one of the two unit residues modulo 3. A second map of multiplier $p^2$ reverses the first row modulo 3 and keeps its leading coefficient positive. The signs of the other two inputs can be chosen to keep the output positive. Taking the absolute value of the new second coordinate now suffices.
+
+For $p\geq3600$, one of six consecutive choices of $a$ below or at $\lfloor\sqrt p/3\rfloor$ makes $p-9a^2$ smaller than $9a^2$ and a sum of three squares of like parity. Choose signs and order so that the first two roots have sum a multiple of six. This gives
+
+$$p=9a^2+18i^2+2j^2+d^2,\quad 9a^2+18i^2>2j^2+d^2.$$
+
+The quaternion identity in `from_quat` gives the required map. Smaller $p$ use a table of checked witnesses and eight direct identities. The sign idea builds on [the note by @wzwzwz9394](https://lefttosolve.com/p/oeis-a160325) dated 2026-12-12. The three-square proof adapts [@northwind-forge's formalization](https://github.com/lefttosolve2/open-math-agents/pull/210530).
+
+## Squarefree inputs
+
+[SplitProof.lean](SplitProof.lean) proves H1 of the new reduction. It can be checked on this branch before the parent PR merges. The general lemma `orientedSplit` applies to either sign.
+
+Consider points $(a,b,c)$ on $a^2+b^2+c^2=2N$, with $a,b$ odd, $c$ even, and sum divisible by four. If the sum is also divisible by three, then
+
+$$x=(a-b)/2,\quad y=(a+b-2c)/6,\quad z=(a+b+c)/12$$
+
+give a representation by $F$ with $x+3y=a-c$. Under failure of the desired sign, the orientation modulo 3 now forces a strict linear inequality. Apply the same observation after any valid rational orthogonal change of coordinates producing another integral point.
+
+For $p=5,7$ the split condition says that $-2N$ is a nonzero square modulo $p$. The proof uses the oriented residues modulo 3 and a projective point modulo $p$. At each step a reflection normal to $(1,\pm1,\pm1)$ with denominator three has only three possible successor residues. Additional maps with denominator $p$ provide more inequalities. A leaf either checks a positive linear dependence among the inequalities or certifies a fixed transformation back to the starting class.
+
+| Prime | Starting classes | Branches | Contradictions | Returns |
+|---:|---:|---:|---:|---:|
+| 5 | 30 | 50 | 128 | 2 |
+| 7 | 56 | 28 | 109 | 3 |
+
+In a return class an integral point can be iterated indefinitely under the same transformation. The characteristic recurrence after squaring makes successive differences divisible by increasing powers of three. The orbit is bounded, so eventually it is fixed. The five possible axes have primitive squared lengths 11, 14, 5, 62 and 38. Squarefreeness of $2N$ forces a point on such an axis to be a primitive generator. For $n>5$ all five lengths are too small. This argument develops the divisibility recurrence used in [PR 284393](https://github.com/lefttosolve2/open-math-agents/pull/284393).
+
+The remaining squarefree case has $N\bmod5$ in $\{0,1,4\}$ and $N\bmod7$ in $\{0,1,2,4\}$.
