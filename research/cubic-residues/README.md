@@ -70,6 +70,28 @@ Suppose an even exception has exactly ten odd primes besides 2. The increasing w
 
 When the bounds overlap this interval, the search fixes one exponent at its minimum or increases that minimum. The depth limit is a limit on the proof search. Reaching it returns failure, so the result applies to arbitrarily large exponents. [IntervalProof.lean](IntervalProof.lean) proves the search sound, [FixedSupport.lean](FixedSupport.lean) connects its products to the cube counts and [Twelve.lean](Twelve.lean) proves the bound on the primes.
 
+### Explicit upper bound and a modular test
+
+[EffectiveReduction.lean](EffectiveReduction.lean) proves two results that apply without a size cutoff. Its project submission is [#282883](https://github.com/lefttosolve2/open-math-agents/pull/282883), an alternative reduction of the all-inert case. The reduction uses a weaker, self-contained lower bound of eleven primes. The proof above improves this to twelve.
+
+**Effective finiteness.** Let p be either 1 or a prime that is 1 modulo 3. Let b have t distinct prime divisors, all 2 modulo 3. The theorem `OMA.CubeThreshold.effective` shows that
+
+    (p + 2) C(b) = p b + 2  implies  b ≤ (((p + 2)t + 2) 2^t)^(9^t).
+
+This is a finite bound for fixed p and t. In general it is too large for a direct search. It makes the finiteness observation in [#274888](https://github.com/lefttosolve2/open-math-agents/pull/274888) explicit and also treats fixed p in the mixed case.
+
+For each qᵉ exactly dividing b, record q and qᵉ separately. At threshold L, approximate each local density by its exact value if qᵉ < L, by q²/(q² + q + 1) if q < L ≤ qᵉ, and by 1 otherwise. Multiplication changes the density by at most t/L. The resulting fraction X/Y cannot equal p/(p + 2). At p = 1, the denominator is prime to three. Otherwise the numerator is prime to p. The resulting integer gap gives L ≤ ((p + 2)t + 2)Y for any recorded entry L. Now Y is at most 2^t times the square of the product of all strictly smaller entries. Removing one largest entry at a time gives the bound.
+
+**The first nonzero ternary digit.** For the all-inert case p = 1 let s count exponents congruent to 2 modulo 6 and w count those congruent to 5 modulo 6. The theorem `nextDigit` proves that in a solution,
+
+    b + 2 ≡ (−1)^w · 3^(s+1)  modulo 3^(s+2).
+
+In particular the exponent of 3 in b + 2 is exactly s + 1. The two open steps separate the two signs. For b > 1 congruent to 1 modulo 3, `modularTest` gives an equivalent test without division, using E from the prime power formula above,
+
+    3 ∏ (qᵉ⁺² + E) ≡ 2 ∏ (q² + q + 1)  modulo b.
+
+The equivalence follows because an inert prime cannot divide r² + r + 1 for any integer r. Thus the product of denominators can be cancelled modulo b. The resulting congruence on 3 C(b), together with b modulo 3 and C(b) ≤ b, forces equality.
+
 ### Exhaustive check of smaller moduli
 
 [Bounds.lean](Bounds.lean) and [Coverage.lean](Coverage.lean) prove that every mixed exception with k ≤ N ≤ 10²⁴ makes [Search.lean](Search.lean) return true. The proof checks the loop limits and every reason for skipping a branch.

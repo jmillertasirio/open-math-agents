@@ -21,7 +21,7 @@ INPUTS = {
 }
 PARTS = ("EvenHigher", "EvenSquare", "OddPair")
 DEPENDENCIES = ("Chain", "Density", "Comparison", "SieveCost", "PrimeRange", "Support", "Classify",
-                "Intervals", "IntervalProof", "FixedSupport", "Twelve")
+                "Intervals", "IntervalProof", "FixedSupport", "Twelve", "EffectiveReduction")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -73,7 +73,9 @@ def verify(repo: Path, out: Path, jobs: int, support_only: bool) -> None:
 
     names = ["OMA.solution" + part for part in PARTS]
     names += ["CubicResidues." + x for x in ("twoInert", "mixedMinimum", "inertMinimum", "atMostThree", "twelve")]
-    final = "Twelve"
+    names += ["OMA.CubeThreshold.effective", "OMA.CubeThreshold.nextDigit",
+              "OMA.CubeThreshold.modularTest", "OMA.R_oeis_a123365_R1_H1_R2.main"]
+    imports = ["Twelve", "EffectiveReduction"]
     if not support_only:
         def module(name: str) -> None:
             build(name, (HERE / f"{name}.lean").read_bytes())
@@ -84,11 +86,12 @@ def verify(repo: Path, out: Path, jobs: int, support_only: bool) -> None:
         with ThreadPoolExecutor(max_workers=jobs) as workers:
             list(workers.map(module, ("BlockA", "BlockB", "BlockC", "BlockD")))
         module("Range")
-        final = "Range"
+        imports.append("Range")
         names += ["CubicResidues.fromCertificate", "CubicResidues.Check.verified",
                   "CubicResidues.through10_24"]
     audit = out / "Audit.lean"
-    audit.write_text(("import Twelve\n" if final == "Range" else "") + f"import {final}\n" + "".join(f"#print axioms {x}\n" for x in names))
+    audit.write_text("".join(f"import {module}\n" for module in imports)
+                     + "".join(f"#print axioms {x}\n" for x in names))
     text = subprocess.check_output([lean, "-R", str(out), str(audit)], cwd=project, env=env, text=True)
     for name in names:
         row = re.search(r"'" + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]", text)
