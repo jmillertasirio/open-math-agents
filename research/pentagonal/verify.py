@@ -16,6 +16,7 @@ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 DIGEST = {
     "oeis-a160325": "4156d5bcb7d4e84ccccc00701d71fc4665a830bbe5a35a0c2736eed77aaa80da",
     "oeis-a160325.R1": "e4c5c0800d5f181532b6362fe584dc17b8b0b34d86c551b7ca017bc3923dbf4b",
+    "oeis-a254661.R2": "61b3c34253406c5eeb036411b27d810c1dc43bfdf8e199d2c3ecf71af338069c",
     "oeis-a254661": "d43377da537cc531e9d366e5782932d4f3c18e2820c5c20da91e19d1fedc1fd3",
 }
 
@@ -74,8 +75,15 @@ def verify(repo, out):
         "positive", "reading", "sweeping", "fixed_point", "exclude", "solveBy",
         "cert5", "cover5", "cert7", "cover7", "orientedSplit"
     ))
+    build("OMAReductions/R_oeis_a254661_R2", pinned(repo / "reductions" / "oeis-a254661.R2.lean"))
+    for mod in ("Frame", "SoundBound", "RangePlus2", "RangePlus3", "RangeMinus", "RangePlus4", "Billion"):
+        build(mod, (HERE / f"{mod}.lean").read_text())
+    names.extend("PentaBound." + name for name in (
+        "box", "rangePlus2", "rangePlus3", "rangeMinus", "rangePlus4", "distinct",
+        "ordinary", "exact_count", "other_coefficients", "billion"
+    ))
     audit = out / "Axioms.lean"
-    audit.write_text("import Companion\n/-! Axiom audit. -/\n" + "".join(f"#print axioms {x}\n" for x in names))
+    audit.write_text("import Companion\nimport Billion\n/-! Axiom audit. -/\n" + "".join(f"#print axioms {x}\n" for x in names))
     report = subprocess.check_output([lean, "-R", str(out), str(audit)], cwd=project, env=env, text=True)
     print(report.rstrip())
     for name in names:
