@@ -4,7 +4,9 @@
 
 $$n=x^2+P_5(y)+P_6(z),\qquad P_5(y)=y(3y-1)/2,\quad P_6(z)=z(2z-1),\qquad x,y,z\ge 0.$$
 
-## Verified results
+**The extended proof covers 99.632070413% of classes without any size restriction and all inputs through one billion.** The universal case remains open.
+
+## Two-prime submission
 
 [The reduction](Reduction.lean) in [PR 288559](https://github.com/lefttosolve2/open-math-agents/pull/288559) proves this whenever $n\le 10^9$ or $6n+1$ is a nonsquare modulo 35. The second test holds for 23 out of 35 classes with **no upper bound**.
 
@@ -38,6 +40,36 @@ Set $u=a+3b$. Take $v=-1$ if $|a-b|=1$ and $v=|a-b|$ otherwise. Then $y=(u+1)/6$
 
 The finite proof uses 22 intervals. A bit mask marks sums of squares and pentagonal numbers. Shifting by successive differences of hexagonal numbers checks the entire interval to the next hexagonal number. All successful computations in the proof are checked by the Lean kernel. The file credits the inherited three-square and counting arguments.
 
+## Extension to 9 primes
+
+[Progress.lean](Progress.lean) proves the representation for every $n\le 10^9$ and also for **99.632070413% of residue classes** without any size restriction. For the second result, test whether $-(12n+2)$ is a **nonzero** square modulo at least one of
+
+$$5,7,13,17,19,23,29,31,37.$
+
+The exact fraction is **112,021,743,085 of 112,435,426,285**. Each test leaves $(p+1)/2$ classes modulo $p$. [Criteria.lean](Criteria.lean) uses the Chinese remainder theorem to multiply those counts, giving 413,683,200 remaining classes. A failed test gives no conclusion about an individual representation.
+
+* `NaturalIndices.full_cover` proves positivity of $a(n)$ and `full_ordinary` gives the three nonnegative indices.
+* `full_count` and `tested_ok` count the classes and prove the result on their union.
+* `left_over` gives a necessary and sufficient condition for finishing the problem. It is enough to solve the integer sector problem for inputs above a billion on the remaining classes.
+
+The larger certificates are supplementary to the two-prime submission. They keep the same geometric proof and use the rank 255 marker in [OrbitCore.lean](OrbitCore.lean). Surviving axes can now have squared length up to $12\cdot 10^9+2$.
+
+| Prime | Projective states | Leaves after local tests | Active leaves | Uses a second digit |
+|---|---:|---:|---:|:---:|
+| 13 | 287 | 1,130 | 38 | No |
+| 17 | 477 | 2,612 | 205 | Yes |
+| 19 | 590 | 3,797 | 280 | Yes |
+| 23 | 852 | 4,450 | 103 | Yes |
+| 29 | 1,335 | 4,756 | 77 | No |
+| 31 | 1,520 | 6,154 | 124 | No |
+| 37 | 2,147 | 6,885 | 54 | No |
+
+[Lifted.lean](Lifted.lean) resolves ambiguous transitions with an extra congruence. Suppose $A t=p y$ and $y$ lies on the line $r$ modulo $p$. Then $(e\times r)^T A$ annihilates $t$ modulo $p^2$ for any coordinate vector $e$. Taking one row from each of the two moves gives two equations. The cross product $u$ of the rows is a multiple of $t$ modulo $p^2$, since the squared norm $t\cdot t$ is a unit. If $D t=d z$ with $D^T z=d t$, then possible marks $u,v$ on the source and target must satisfy
+
+$$ (D u)\times v\equiv (D^T v)\times u\equiv0\pmod{p^2}. $$
+
+The checker retains every compatible transition and tests the rank or axis condition on the refined data. An unrestricted zero mark works when the first digit already suffices.
+
 ## Find examples
 
 Run these commands in this directory with Python 3.10 or newer.
@@ -62,6 +94,16 @@ python3 verify.py
 ```
 
 The script verifies the hashes of the statement and its two parent files and rebuilds them in a fresh directory. The 164 axiom checks for the reduction and the direct statements allow only `propext`, `Classical.choice` and `Quot.sound`.
+
+To replay the extended result and all its dependencies, run
+
+```sh
+python3 extended_verify.py
+python3 extended_audit.py
+python3 extended_audit.py --mutate 13 17
+```
+
+The full replay runs 759 axiom checks and can take several hours on one CPU core. To check a single extension, use `python3 extended_verify.py --only 17`. The separate Python audit verifies the projective lines, inequalities, rank decreases, axes and second digits. The last command also checks that 27 deliberately damaged inputs are rejected.
 
 A separate C++20 calculation covers every integer through $10^{10}$ in three different orders. This is computational evidence beyond the Lean bound.
 
