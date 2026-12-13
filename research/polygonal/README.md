@@ -18,6 +18,25 @@ The other steps needed for the full conjecture are [the primitive seed](../../pr
 
 $$n=x(x+1)/2+y(3y+1)/2+z(5z+1)/2.$$
 
+## Complete Lean proof
+
+[All.lean](All.lean) proves the original assertion in two forms, as `Polygonal.complete` using the pinned problem definition and as `Polygonal.explicit_sum` with the three summands written out. The new file [OddCase.lean](OddCase.lean), submitted in [PR 284393](https://github.com/lefttosolve2/open-math-agents/pull/284393), handles the all-odd step. It depends only on the reduction requested by the project. Combining its conclusion with the existing proofs gives the universal theorem. The final check is symbolic for all $n$.
+
+Use this branch with the [pinned base](https://github.com/lefttosolve2/open-math-agents/tree/4d614dff6d0d852ea1a7c84b9658fae20d8c6363). The Lean 4.33.1 project uses [formal-conjectures at 9097e2f9](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53). From the repository root, run `tools/oma.sh setup` once if needed. From the directory containing this README, run
+
+```sh
+python3 audit.py
+python3 test_audit.py
+python3 pack.py
+python3 verify.py
+```
+
+The first two commands check the readable proof and reject 11 corrupt variants. The third recreates the 402,796-byte block of Lean data and theorem declarations from that proof and compares every byte. There are 806 distinct rational matrices in the dictionary. The packing program writes no source files.
+
+The last command rebuilds the proof from source and checks the dependencies of eight declarations. It checks the SHA-256 digests of the three upstream modules and two prior proofs before using them. It gives the two existing solution theorems distinct names in a temporary directory so they can be imported together. All other declarations in those proofs stay unchanged. The upstream problem file includes an unproved statement of the conjecture. The axiom checks ensure no such placeholder is used to prove the conclusions.
+
+The Lean proof is self-contained given the stated imports. It does not call Python or require the search program. The kernel checks all input matrices, residues, sign-tree branches and cycles with `decide +kernel`. The 54 stages allow memory to be reclaimed between checks. The Lean order removes the first vertex of each cycle by the cycle lemma and the other 25 vertices by jumps in reverse order. This accounts for 4,445 ordinary eliminations in Lean versus 4,420 in the readable certificate.
+
 ## Reproducing the finite check
 
 Run `python3 audit.py` in this directory. It needs only the Python 3.11 standard library and `certificate.txt`. All the arithmetic is integral. The certificate supplies witnesses, so checking it does not require rerunning a search, trusting floating-point calculations, bounding $n$, or assuming termination of an unbounded search.
