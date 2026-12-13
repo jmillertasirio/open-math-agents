@@ -1,0 +1,15 @@
+d=36 sieve=274941620
+mixed
+t=3 prefixes=27050640176 tails=27025753382 survivors=26708 equations=29104 hits=0 max_r=2670173
+t=4 prefixes=5171857064 tails=5136275549 survivors=48587 equations=53616 hits=0 max_r=526055
+t=5 prefixes=1025226652 tails=1001673992 survivors=36353 equations=40958 hits=0 max_r=176201
+t=6 prefixes=235040328 tails=223645742 survivors=18737 equations=21554 hits=0 max_r=61511
+t=7 prefixes=58751023 tails=54226016 survivors=7585 equations=8729 hits=0 max_r=37469
+t=8 prefixes=9599927 tails=8317830 survivors=1642 equations=1800 hits=0 max_r=5339
+t=9 prefixes=417969 tails=314222 survivors=102 equations=110 hits=0 max_r=1109
+t=10 prefixes=2966 tails=1030 survivors=0 equations=0 hits=0 max_r=0
+t=11 prefixes=4 tails=0 survivors=0 equations=0 hits=0 max_r=0
+even
+t=10 prefixes=4126 tails=39 survivors=0 equations=0 hits=0 max_r=0
+t=11 prefixes=232 tails=0 survivors=0 equations=0 hits=0 max_r=0
+unresolved=0
