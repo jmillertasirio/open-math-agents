@@ -36,16 +36,31 @@ Here $D_y$ witnesses two distinct middle indices. The intersection combines one 
 | [RangePlus3](RangePlus3.lean) | $3j^2$ | plus | 6 | existence |
 | [RangePlus4](RangePlus4.lean) | $4j^2$ | plus | 15 | at least two for $n\geq196$ |
 
+## Multiplicity and two more coefficients
+
+[PentagonalReduction.lean](PentagonalReduction.lean) is the exact submission in [PR 285451](https://github.com/lefttosolve2/open-math-agents/pull/285451) for [A254661](https://oeis.org/A254661). The theorem `covered` proves all its assertions under **either** of two hypotheses, $n\le10^9$ or $6n+1$ divisible by the square of a prime. Above the cutoff at squarefree $6n+1$, `H1` asks for two representations and `H2` and `H3` ask for existence at coefficients 2 and 3 respectively.
+
+For $N=p^2m$, start from a representation of $m$ by $F_c=x^2+3y^2+6cz^2$. The key identity is
+
+$$(x+3y)^2+3(x-y)^2+24cz^2=4F_c.$$
+
+For $c=4$, the proof argues by contradiction. If at most one triple were counted, every oriented point would have the same projections onto $x$, $z^2$ and $x+3y$. The proof uses the chosen sign of $x-y$ in deriving the first of these constraints. Varying the signs of the second and third inputs to a quaternion transformation yields polynomial identities. Changing signs inside the quaternion then forces $y^2=8z^2$, hence $y=z=0$. Two choices of third coordinate are incompatible with uniqueness. For primes below 90 there are separate Gram matrix calculations and a check on the axis. The two exceptions with a repeated prime factor are 4 and 20.
+
+For $c=2$, the starting point is a representation theorem for $u^2+v^2+3w^2$. The determinant-three argument uses primes in arithmetic progressions and a reduction of positive ternary forms. The adjoint modulo 3 distinguishes the two possible classes. For $c=3$, the proof uses a sublattice of the three-square form. Explicit maps of multiplier $p^2$ give the required orientations in both cases.
+
+The standalone submission uses a second version of the finite calculation above. It splits each block according to the remainder modulo $c$, reducing the peak memory for the combined proof. [audit.py](audit.py) independently reads the submitted Lean file, checks all 122 small-prime matrices, 27,648 shifts and 8,124 quaternion witnesses, and recomputes coverage in 47 blocks at the original scale. These external tests are optional. Lean verifies the statements without them.
+
 ## How to check this
 
 Use this branch based on [the pinned upstream tree](https://github.com/lefttosolve2/open-math-agents/tree/4d614dff6d0d852ea1a7c84b9658fae20d8c6363). First run `tools/oma.sh setup` at the repository root if needed. Then run these commands here with Python 3.11 or later.
 
 ```sh
 python3 certify.py
+python3 audit.py
 python3 verify.py
 ```
 
-[certify.py](certify.py) regenerates the quaternion table and the two reflection certificates with integer arithmetic. [verify.py](verify.py) rebuilds the statements, the two existing reductions and all the Lean files here in an empty temporary directory. It checks the 34 axiom reports against `propext`, `Classical.choice` and `Quot.sound`. The Lean proofs check every certificate independently, so the Python search procedure is outside the trusted base. The statement placeholders inherited from the project appear only through their types.
+[certify.py](certify.py) regenerates the quaternion table and the two reflection certificates with integer arithmetic. [verify.py](verify.py) rebuilds the statements, the two existing reductions and all the Lean files here in an empty temporary directory. It checks the 52 axiom reports against `propext`, `Classical.choice` and `Quot.sound`. The Lean proofs check every certificate independently, so the Python search procedure is outside the trusted base. The statement placeholders inherited from the project appear only through their types.
 
 ## Repeated factors
 

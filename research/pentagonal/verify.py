@@ -1,4 +1,4 @@
-"""Rebuild the two-sign results, the exact reduction and its first step in a fresh directory."""
+"""Rebuild the signed pentagonal results, reductions and certificates in a fresh directory."""
 
 
 import argparse
@@ -82,8 +82,18 @@ def verify(repo, out):
         "box", "rangePlus2", "rangePlus3", "rangeMinus", "rangePlus4", "distinct",
         "ordinary", "exact_count", "other_coefficients", "billion"
     ))
+    module = "OMAReductions.R_oeis_a254661_R3"
+    build(module.replace(".", "/"), (HERE / "PentagonalReduction.lean").read_text())
+    names.extend("OMA.R_oeis_a254661_R3." + name for name in (
+        "covered", "main", "PentaFinite.initial", "PentaFinite.streak", "PentaFinite.certified",
+        "PentaSeed.three_squares", "PentaSeed.red_three", "PentaSeed.one_mod_three",
+        "PentaSeed.prime_to_three", "Pentagon.form2", "Pentagon.form3",
+        "Pentagon.repeated_factor", "Pentagon.repeated_other", "Pentagon.projections",
+        "Pentagon.two_images", "Pentagon.both_centers", "Pentagon.multiplier2", "Pentagon.multiplier3",
+    ))
     audit = out / "Axioms.lean"
-    audit.write_text("import Companion\nimport Billion\n/-! Axiom audit. -/\n" + "".join(f"#print axioms {x}\n" for x in names))
+    audit.write_text(f"import Companion\nimport Billion\nimport {module}\n/-! Axiom audit. -/\n" +
+                     "".join(f"#print axioms {x}\n" for x in names))
     report = subprocess.check_output([lean, "-R", str(out), str(audit)], cwd=project, env=env, text=True)
     print(report.rstrip())
     for name in names:
