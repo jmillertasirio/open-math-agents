@@ -1,4 +1,4 @@
-# Two pentagonal signs
+# Pentagonal numbers with prescribed signs
 
 Let $N=6n+1$. The theorem `both_problems` in [Companion.lean](Companion.lean) proves **both** of the following representations with nonnegative integer indices, possibly different in the two lines.
 
@@ -50,6 +50,22 @@ For $c=2$, the starting point is a representation theorem for $u^2+v^2+3w^2$. Th
 
 The standalone submission uses a second version of the finite calculation above. It splits each block according to the remainder modulo $c$, reducing the peak memory for the combined proof. [audit.py](audit.py) independently reads the submitted Lean file, checks all 122 small-prime matrices, 27,648 shifts and 8,124 quaternion witnesses, and recomputes coverage in 47 blocks at the original scale. These external tests are optional. Lean verifies the statements without them.
 
+## Two squares and one ordinary pentagonal number
+
+[SquarePentagonal.lean](SquarePentagonal.lean) is the exact reduction in [PR 285583](https://github.com/lefttosolve2/open-math-agents/pull/285583) for [A160326](https://oeis.org/A160326). Here the relevant integer is $M=24n+1$. The theorem `covered` proves
+
+$$n=u^2+v^2+\frac{k(3k-1)}2,\qquad u,v,k\ge 0$$
+
+for every $n\le10^9$, every $M$ with a repeated prime factor and every $M$ such that $-M$ is a nonzero square modulo both 5 and 7.
+
+The identity
+
+$$(1-6k)^2+3(2u+2v)^2+3(2u-2v)^2=24n+1$$
+
+explains the orientation. The proof starts from a representation of $M$ by $x^2+3y^2+3z^2$. It seeks $x\equiv 1\pmod 3$ and $x\le1$, allowing $k=0$. In the repeated-factor case a map of multiplier $p^2$ gives both signs. In the joint split case the proof uses the inequalities that a failure would impose after rational isometries with denominators 5 and 7 and their compositions. Positive linear dependence excludes all but four of the 60 joint projective classes up to symmetry. One more move rules out one of these. The remaining classes force integral orbits under rotations of denominators 25 or 125. A divisibility recurrence on a bounded orbit forces three consecutive equal first coordinates. The two possible axes have norms 34 and 61, neither compatible with $M\equiv1\pmod8$.
+
+The two remaining hypotheses concern large squarefree $M$ with exactly one or neither of the two split conditions. [check_squares.py](check_squares.py) independently rechecks 79 positive dependencies and 16 blocks of bit masks for the finite range.
+
 ## How to check this
 
 Use this branch based on [the pinned upstream tree](https://github.com/lefttosolve2/open-math-agents/tree/4d614dff6d0d852ea1a7c84b9658fae20d8c6363). First run `tools/oma.sh setup` at the repository root if needed. Then run these commands here with Python 3.11 or later.
@@ -57,10 +73,11 @@ Use this branch based on [the pinned upstream tree](https://github.com/lefttosol
 ```sh
 python3 certify.py
 python3 audit.py
+python3 check_squares.py
 python3 verify.py
 ```
 
-[certify.py](certify.py) regenerates the quaternion table and the two reflection certificates with integer arithmetic. [verify.py](verify.py) rebuilds the statements, the two existing reductions and all the Lean files here in an empty temporary directory. It checks the 52 axiom reports against `propext`, `Classical.choice` and `Quot.sound`. The Lean proofs check every certificate independently, so the Python search procedure is outside the trusted base. The statement placeholders inherited from the project appear only through their types.
+[certify.py](certify.py) regenerates the quaternion table and the two reflection certificates with integer arithmetic. [verify.py](verify.py) rebuilds the statements, the two existing reductions and all the Lean files here in an empty temporary directory. It checks the 68 axiom reports against `propext`, `Classical.choice` and `Quot.sound`. The Lean proofs check every certificate independently, so the Python search procedure is outside the trusted base. The statement placeholders inherited from the project appear only through their types.
 
 ## Repeated factors
 

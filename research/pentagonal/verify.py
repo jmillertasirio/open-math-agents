@@ -15,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 DIGEST = {
     "oeis-a160325": "4156d5bcb7d4e84ccccc00701d71fc4665a830bbe5a35a0c2736eed77aaa80da",
+    "oeis-a160326": "523693cdbff43c0b9d14e025cd0456e67ace4346934dcab0584af775bb18bd13",
     "oeis-a160325.R1": "e4c5c0800d5f181532b6362fe584dc17b8b0b34d86c551b7ca017bc3923dbf4b",
     "oeis-a254661.R2": "61b3c34253406c5eeb036411b27d810c1dc43bfdf8e199d2c3ecf71af338069c",
     "oeis-a254661": "d43377da537cc531e9d366e5782932d4f3c18e2820c5c20da91e19d1fedc1fd3",
@@ -59,7 +60,7 @@ def verify(repo, out):
             proc.check_returncode()
         print(f"{name} passed in {time.monotonic()-t:.1f} s", flush=True)
 
-    for num in ("160325", "254661"):
+    for num in ("160325", "160326", "254661"):
         build("OMAStatements/S_oeis_a" + num, pinned(repo / "statements" / f"oeis-a{num}.lean"))
     build("OMAReductions/R_oeis_a160325_R1", pinned(repo / "reductions" / "oeis-a160325.R1.lean"))
     root = "OMA.R_oeis_a160325_R1_H2_R1."
@@ -91,8 +92,17 @@ def verify(repo, out):
         "Pentagon.repeated_factor", "Pentagon.repeated_other", "Pentagon.projections",
         "Pentagon.two_images", "Pentagon.both_centers", "Pentagon.multiplier2", "Pentagon.multiplier3",
     ))
+    squares = "OMAReductions.R_oeis_a160326_R2"
+    build(squares.replace(".", "/"), (HERE / "SquarePentagonal.lean").read_text())
+    names.extend("OMA.R_oeis_a160326_R2." + name for name in (
+        "covered", "oriented", "main", "Pentagon.two_squares_repeated", "Pentagon.both_c2",
+        "SquareFinite.sweep", "SquareFinite.billion", "SquareOrbit.simultaneous",
+        "SquareOrbit.transport", "SquareOrbit.circuit", "SquareOrbit.normalize",
+        "SquareOrbit.stabilizes", "SquareOrbit.stagnant", "SquareOrbit.no_A",
+        "SquareOrbit.no_C", "SquareOrbit.no_orbit",
+    ))
     audit = out / "Axioms.lean"
-    audit.write_text(f"import Companion\nimport Billion\nimport {module}\n/-! Axiom audit. -/\n" +
+    audit.write_text(f"import Companion\nimport Billion\nimport {module}\nimport {squares}\n/-! Axiom audit. -/\n" +
                      "".join(f"#print axioms {x}\n" for x in names))
     report = subprocess.check_output([lean, "-R", str(out), str(audit)], cwd=project, env=env, text=True)
     print(report.rstrip())
