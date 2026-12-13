@@ -1,4 +1,4 @@
-"""Check the finite height and infinitude theorems in a fresh build directory.
+"""Check the four-cube theorems in a fresh build directory.
 
 Run after tools/oma.sh setup in a checkout of Open Math Agents. This uses
 only the local Lean toolchain, Mathlib and the verified classical proof.
@@ -53,11 +53,15 @@ def verify(repo: Path, build: Path, selection: str) -> None:
         )
         print(f"{name} passed in {time.monotonic() - start:.1f} s", flush=True)
 
-    if selection in ("all", "infinite"):
+    if selection in ("all", "infinite", "density"):
         (build / "ClassicalParts.lean").write_text(classical_source(repo), encoding="utf-8")
         check("ClassicalParts")
         check("InfiniteBillion")
         check("AllBillion")
+    if selection in ("all", "density"):
+        check("DenseSection")
+        check("SieveInfinity")
+        check("GlobalDensity")
     if selection in ("all", "heights"):
         check("SharpHeight")
         check("SharpBillion")
@@ -67,7 +71,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=HERE.parents[1],
                         help="path to the Open Math Agents checkout")
-    parser.add_argument("--only", choices=["all", "infinite", "heights"], default="all")
+    parser.add_argument("--only", choices=["all", "infinite", "density", "heights"], default="all")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="four-cubes-") as directory:
         verify(args.repo.resolve(), Path(directory), args.only)

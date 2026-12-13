@@ -20,7 +20,28 @@ To verify these results, run the following from the directory containing `verify
 python3 verify_all.py
 ```
 
-Use `--only infinite` for the infinitude results or `--only heights` for the sharp finite bounds alone.
+Use `--only infinite` for the infinitude results or `--only heights` for the sharp finite bounds alone. Use `--only density` to include infinitude and the density theorems without the height proofs.
+
+## Zariski density
+
+[DenseSection.lean](DenseSection.lean) proves `CubeSurface.denseOfStart`. For a target n in either exceptional residue class with a nondegenerate mixed pairing, let S be the sum of the four bases of that starting solution. Consider the two equations
+
+    x³ + y³ + z³ + w³ = n
+    x  + y  + z  + w  = S.
+
+Fix any positive modulus M and any lower bound B. Keep only integral solutions matching the four starting residues modulo M, with all four magnitudes distinct and above B. **Every polynomial vanishing on those solutions vanishes on the entire surface given by the two equations**, over any field of characteristic zero. The theorem `denseThroughBillion` provides such a section unconditionally for every exceptional target with |n| ≤ 1,000,000,000.
+
+The first Pell move produces large positive x and z and large negative y and w. Re-pairing by sign makes U = x + z range over infinitely many values. A second Pell move gives infinitely many values of R = x − z for each of them. Put V = S − U and T = y − w. The equations give
+
+    3V T² = 4n − U³ − V³ − 3U R².
+
+After clearing powers of 3V we can write a polynomial as A + TB, where A and B depend only on U and R. Interpolating twice gives a polynomial identity for A² and B². If B were nonzero, comparing leading coefficients in R would give incompatible orders of vanishing at U = 0, since S ≠ 0. Interchanging pairs covers V = 0.
+
+### What would give density on the full cubic?
+
+[GlobalDensity.lean](GlobalDensity.lean) proves `SieveInfinity.denseOfMoving`. It suffices to have mixed pairings whose ordinary sums S are unbounded in absolute value. For each M one can fix **one** suitable class of quadruples modulo M. Infinitely many distinct sections occur in it. Interpolating across the sections gives the analogous polynomial conclusion with only the cubic equation imposed.
+
+[SieveInfinity.lean](SieveInfinity.lean) retains the pair signs and differences in the [arithmetic reduction](https://github.com/lefttosolve2/open-math-agents/pull/280462). Under `Hypothesis116`, the case of [Hypothesis H](https://mathworld.wolfram.com/SchinzelsHypothesis.html) for two linear polynomials and a sextic, `conditional` gives infinitely many representations of every integer. In [GlobalDensity.lean](GlobalDensity.lean), `moving` produces the unbounded sums and `conditionalDensity` gives density on the full cubic for all exceptional targets. **These last conclusions assume an open conjecture.** The fixed-sum theorem through one billion above uses no prime-value hypothesis.
 
 ## Sharp finite bounds
 
