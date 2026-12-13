@@ -35,6 +35,17 @@ CHECKS = {
     "Conversions": "PolygonCheck.countPositive PolygonCheck.finiteDiagonal",
     "ThroughBillion": "PolygonCheck.both",
     "Covered": "ElevenThree.diagonal",
+    "ElevenReduction": " ".join(
+        "OMA.R_OeisA253187_conjecture_2_R2_H2_R1_H3_R1." + decl for decl in [
+            "main", "sifted", "companionSeven", "ElevenThree.diagonal", "ElevenThree.allSeeds",
+            "TwoPrimes.traceZero", "TwoPrimes.pushPoint",
+            *(f"TwoPrimes.pair{a}_{b}" for a, b in [(17, 23), (17, 7), (23, 7), (23, 37)]),
+            *(f"TwoPrimes.distinct{a}_{b}" for a, b in [
+                (7, 13), (7, 19), (7, 31), (7, 37), (13, 31), (17, 19), (17, 31), (17, 37),
+                (19, 31), (19, 37), (23, 19), (23, 31), (31, 37)
+            ])
+        ]
+    ),
 }
 
 
@@ -68,7 +79,7 @@ def verify(repo, out):
             proc.check_returncode()
         for decl in names:
             hit = re.search(r"'" + re.escape(decl) + r"' depends on axioms: \[([^\]]*)\]", proc.stdout)
-            if not hit or not set(hit.group(1).split(", ")).issubset(ALLOWED):
+            if not hit or not {w.strip() for w in hit.group(1).split(",")}.issubset(ALLOWED):
                 raise ValueError(f"Unexpected axioms for {decl}\n{proc.stdout[-2500:]}")
             total += 1
         print(f"{name} passed in {time.monotonic() - start:.1f} s with {len(names)} axiom checks", flush=True)

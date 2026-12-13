@@ -15,7 +15,7 @@
 | Five | $M\bmod 5\in\{0,2,3\}$ |
 | Seven | $M\bmod 7\in\{1,2,4\}$ |
 
-The last two conditions cover 27 of the 35 classes modulo 35. The remaining case here is squarefree $M$ above the finite range with $M\bmod5\in\{1,4\}$ and $M\bmod7\in\{0,3,5,6\}$. This branch does not claim an unrestricted solution of either original conjecture.
+The last two conditions cover 27 of the 35 classes modulo 35. Combining these with the two-prime tests below reduces the uncovered proportion to less than 3.29%. Both original conjectures still have open cases.
 
 ## The integral forms
 
@@ -48,6 +48,51 @@ If $M=p^2m$ and $F$ represents $m$, scale the coordinates by $p$. For $G(m)$, ta
 
 The argument is split across [Binary](Binary.lean), [Project](Project.lean), [Neighbor](Neighbor.lean) and [Factor](Factor.lean).
 
+## The two-prime tests
+
+[ElevenReduction.lean](ElevenReduction.lean) is the standalone reduction in [PR 286276](https://github.com/lefttosolve2/open-math-agents/pull/286276). It includes the earlier results for $M=264n+265$ and proves additional sufficient conditions for $F=M$ at all sizes.
+
+Here a root at $p$ means a square root of $-3M$ modulo $p$. A nonzero root also requires $p\nmid M$.
+
+| Primes | Sufficient condition |
+|---|---|
+| 17, 19, 23, 31, 37 | A nonzero root at each of any two distinct primes |
+| 13 and 31 | A nonzero root at both |
+| (17, 23), (17, 7), (23, 7), (23, 37) | A root at both members of any pair, including zero |
+| 7 and one of 13, 19, 31, 37 | A root at 7 and a nonzero root at the other prime |
+
+For each prime, consider integral matrices $T$ with $F(Tv)=p^2G(v)$ or $G(Tv)=p^2G(v)$. Their kernels modulo $p$ are planes. If $G(v)=M$ and $v$ is on a plane of the first kind, $Tv/p$ gives the desired representation. A plane of the second kind gives another integral representative of $M$ by $G$.
+
+A nonzero root gives two distinct planes through $v$. If both give points of $G$, we test the original point and its images at a second prime $q$. The tables use the fact that scaling modulo $q$ preserves both the plane conditions and the existence of a square root. The first coordinate can thus be taken to be 0 or 1. The exact tests are in the namespace `TwoPrimes`.
+
+For example, suppose 17 and 37 both have nonzero roots and that $F$ does not represent $M$. Up to symmetries of $G$, one can choose a point satisfying
+
+$17\mid y+6z,\qquad 37\mid y-x,\qquad 37\mid 3x+z.$
+
+The other plane must be $17\mid x+6z$. These points are closed under the swap of $x,y$ and the involution
+
+$\frac{1}{17}\begin{pmatrix}17&6&2\\0&5&-4\\0&-66&-5\end{pmatrix}.$
+
+Composing in the two orders gives neighboring points $u,w$. Each of $L=y-x$ and $L=3x+z$ satisfies $-16L(v)=17(L(u)+L(w))$. Induction shows every $L(v)$ is divisible by every power of 17. Then $M=75x^2$, impossible modulo 3. The same method for 19 and 37 gives trace $-14/19$ on the transverse coordinates and an axis of norm 26, impossible modulo 2. For the remaining axes we use primitive binary rotations.
+
+## What remains at (5,13)
+
+The congruences cover **96.71418440%** of a complete period of $n$. The following exact count uses only the congruences. The finite range and the repeated-factor argument apply separately.
+
+| Part | Number of classes modulo 3,877,083,665 |
+|---|---:|
+| Covered | 3,749,689,845 |
+| Remaining with $7\mid M$ | 3,745,280 |
+| Remaining with $7\nmid M$ | 123,648,540 |
+
+The modulus is the product of the eight primes in the tests, and 264 is a unit modulo each. For every prime, partition the residues of $M$ according as $-3M$ is zero, a nonzero square, or a nonsquare. The Chinese remainder theorem makes the counts multiplicative. [pair_audit.py](pair_audit.py) recomputes these counts, enumerates the similitudes from their Gram matrices, and checks all 17 pairs and both traces independently of the Lean code.
+
+For squarefree $M$ outside the covered classes with $n>10^9$, the reduction leaves two open sieves. We seek $t\in\mathbb Z$ for which
+
+$r=12n+1+54t-66t^2\ge0$
+
+and every prime $q\equiv3\bmod4$ has even valuation in $r$. Writing $r=a^2+b^2$ then gives $M=11((a+b)^2+(a-b)^2)+3(22t-9)^2$. When $7\mid M$ we first write $n=7k+3$ and divide the companion form to get $264k+151=7c^2+22(a^2+ab+b^2)$. The two residual hypotheses are stated at the end of the Lean file.
+
 ## The finite certificates
 
 [Wave.lean](Wave.lean) records the sums of the two static terms in a bit mask $A$. These terms are the second polygonal number and a generalized polygonal number of either sign. For the first term $P_k(x)$, the interval to the next value has width $d=(k-2)x+1$. If bit $i$ of $B_x$ is set, $P_k(x)+i$ has a representation. The next mask is
@@ -62,7 +107,8 @@ Use this branch based on [the pinned project tree](https://github.com/lefttosolv
 
 ```sh
 python3 audit.py
+python3 pair_audit.py
 python3 verify.py
 ```
 
-The Python audit recomputes the lists and the 73 blocks independently. The Lean verifier pins the three parent files, builds the results in a clean directory, and checks 37 axiom reports against `propext`, `Classical.choice` and `Quot.sound`. The two exact proof submissions each declare `OMA.solution` and are checked in separate modules. The independent Python computations are outside Lean's trusted base.
+The Python scripts recompute the lists, the 73 blocks and the two-prime data. The Lean verifier pins the three parent files, builds the results in a clean directory, and checks 61 axiom reports against `propext`, `Classical.choice` and `Quot.sound`. The two exact proof submissions each declare `OMA.solution` and are checked in separate modules. The independent Python computations are outside Lean's trusted base.
