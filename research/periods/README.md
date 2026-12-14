@@ -10,6 +10,8 @@ where $a(k)$ counts distinct sets of periods of length-$k$ binary words. Two wor
 
 A [blocked calculation](compact/README.md) tests the original inequality and both sufficient conditions through $n=8179$. It gives $a(8192)=213\,685\,862\,646\,078\,382$ and a final gap of 2,406,400,498,252.
 
+A [weighted calculation](compact/Weighted.md) gives the sum of the signs of proper borders at every length through 7,680. It assigns a positive sign to an even length and a negative sign to an odd length. At each length from 2 to 7,680 the sum is strictly between zero and the number of period sets.
+
 A [supplement on progressions](shape/README.md) gives a different exact formula in Lean and an independent count through length 1,024. A [proposed proof for sufficiently large indices](shape/sign/README.md) uses mathematical estimates and two finite calculations on intervals. It has no explicit starting index. The analytic estimates are separate from the Lean certificates.
 
 ## How the reduction works

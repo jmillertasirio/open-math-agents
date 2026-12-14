@@ -16,6 +16,8 @@ Here $A(m)$ counts **distinct** sets of periods of length-$m$ binary words, and 
 
 [results.tsv](results.tsv) has the same columns as the earlier [length 2048 table](../results.tsv). [starts.tsv](starts.tsv) supplies the starts in the [progression decomposition](../shape/README.md) and statistics of proper borders. Its two start columns run to 8192 and the last three columns to 4096.
 
+A [weighted version](Weighted.md) of this recurrence also evaluates the sum of border signs through length 7,680. It gives the first and second moments through 3,840.
+
 ## Counting states
 
 Represent a period $p$ by the border $m-p$, a length where the prefix and suffix agree. For a decreasing list $S$ of required positive proper borders, write $C(m,S)$ for the count. We may insert or remove marks at 0 or $m$ without changing it. The largest mark $b$ is zero when $S$ is empty. Write $w_d=M(\lfloor m/(2d)\rfloor)$ for the summatory Möbius function evaluated at the indicated quotient. If $m>2b$, the [recurrence](../README.md) gives
