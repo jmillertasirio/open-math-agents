@@ -1,0 +1,14 @@
+term	compact_ceil_1e6	uniform_ceil_1e6
+moving cutoff	149445	392743
+step 1	178	528
+step 2 full	81853	2465
+step 2 forced	10470	2697
+step 3	124811	4219
+steps 4,6	2051	6155
+steps 5,7 repeated	163758	4932
+step 7 other	115373	93211
+step 5 other	225429	183716
+steps 8-11	147364	459053
+steps 12+	6592	262984
+shift	1	1
+total	1027319	1412699
