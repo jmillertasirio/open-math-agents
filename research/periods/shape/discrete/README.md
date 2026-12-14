@@ -6,9 +6,9 @@ This directory gives three proposed results. They use mathematical arguments and
 
 1. **Proper borders.** At every length $m\ge2$, the sum $H(m)$ of the signs of proper borders over all the lists is strictly between $0$ and $A(m)$. Equivalently, across the lists there are more even proper borders than odd proper borders, and the excess is less than the number of lists.
 2. **Cumulative signs.** Both $C_+(N)=\sum_{|L|\le N}\sigma(L)$ and $C_-(N)=\sum_{|L|\le N}(1-\sigma(L))$ are nonnegative at every nonnegative integer. For $N\ge 2^{32}$ they are at least $0.938\Phi(N+2)$, where $\Phi(x)=\sum_{j\ge0}x^j/(j!\,2^{j(j-1)/2})$.
-3. **Rowland's inequality.** For $k\ge2^{96}$ we get $G_A(k)=A(k)-A(k-1)-A(k-12)+A(k-13)>0$. The original index is $n=k-13$. A [separate calculation](../range/README.md) extends the argument down to $k=2^{36}$.
+3. **Rowland's inequality.** For $k\ge2^{96}$ we get $G_A(k)=A(k)-A(k-1)-A(k-12)+A(k-13)>0$. The original index is $n=k-13$. A [separate calculation](../range/README.md) extends the argument down to $k=2^{36}$. The [window estimate](../window/README.md) continues to $2^{24}$.
 
-For comparison, the [exact test](../../compact/README.md) goes through $k=8192$. The missing interval for the conjecture is $8193\le k<2^{36}$. The result on proper borders addresses a different inequality and covers all lengths in its statement.
+For comparison, the [exact test](../../compact/README.md) goes through $k=8192$. The missing interval for the conjecture is $8193\le k<2^{24}$. The result on proper borders addresses a different inequality and covers all lengths in its statement.
 
 ## Reading the argument
 

@@ -8,7 +8,7 @@ $$a(n+1)-a(n)<a(n+13)-a(n+12)\qquad(n\ge1).$$
 
 * [Lean](Margin.lean) proves the exact formulas at every length. It verifies that two explicit bounds would imply the conjecture.
 * [The asymptotic argument](Asymptotics.md) isolates a parity statistic that controls the individual signs. A [transfer to real series](Transfer.md) and [bounds on those series](sign/README.md) give a proposed proof of the inequality for all sufficiently large indices. The analytic estimates have not been formalized.
-* [Discrete sign bounds](discrete/README.md) give a proposed proof for the signs of proper borders at every length from two onwards. They lead to an explicit bound for Rowland's inequality. With [the intermediate calculation](range/README.md), the proposed cutoff is $n+13\ge 2^{36}$. The [exact test](../compact/README.md) covers $n+13\le8192$.
+* [Discrete sign bounds](discrete/README.md) give a proposed proof for the signs of proper borders at every length from two onwards. They lead to an explicit bound for Rowland's inequality. With [the intermediate calculation](range/README.md) and [the window bounds](window/README.md), the proposed cutoff is $n+13\ge 2^{24}$. The [exact test](../compact/README.md) covers $n+13\le8192$.
 * [The numerical check](audit.py) tests both bounds and the original inequality through $n=2035$. The earlier Lean certificate proves the original inequality through $n=256$.
 
 ## Count using gaps

@@ -5,7 +5,12 @@
 namespace bounds::cores {
 // Cumulative moments for projected cores. A minimal free gap is exactly
 // one greater than the length of the remaining list.
-constexpr int Small = 512, Coarse = 16, Depth = 5, MaxOrder = 46, MaxFree = 29;
+#ifdef ROWLAND_WINDOW
+// The window calculation marks up to three positions in the output.
+constexpr int Small = 512, Coarse = 32, Depth = 5, MaxOrder = 60, MaxFree = 36, FirstOrder = 3;
+#else
+constexpr int Small = 512, Coarse = 16, Depth = 5, MaxOrder = 46, MaxFree = 29, FirstOrder = 1;
+#endif
 constexpr I Limit = I(1) << MaxFree;
 struct Count {
     I n = 0, active = 0;
@@ -65,10 +70,13 @@ struct Totals {
 };
 struct Group {
     I m = 0;
-    int order = 1, f = 0;
+    int order = FirstOrder, f = 0;
     vector<array<Core, Depth + 1>> by;
     array<Totals, MaxFree + 1> total{}, increment{};
     Totals twice{};
+#ifdef ROWLAND_WINDOW
+    array<array<R, 4>, MaxFree + 1> factors{}, mom{};
+#endif
 };
 inline vector<Group> table;
 inline int at(I m) {
@@ -201,7 +209,19 @@ inline void build() {
                 auto &z = g.by[f][r].value;
                 u.number += z[0];
                 u.height += z[1];
+#ifdef ROWLAND_WINDOW
+                // From h-1 to h+1. The extra gap is the first free gap P.
+                for (int k = 0; k <= 3; k++)
+                    g.mom[f][k] += z[k] + (k ? 2 * z[k - 1] : 0) + (k >= 2 ? z[k - 2] : 0);
+#endif
             }
+#ifdef ROWLAND_WINDOW
+            for (int k = 0; k <= 3; k++) {
+                const auto x = table[i - 1].mom[f][k];
+                g.mom[f][k] = max(g.mom[f][k], x);
+                g.factors[f][k] = g.mom[f][k] - x;
+            }
+#endif
             const auto &prev = table[i - 1].total[f];
             u.number = max(u.number, prev.number);
             u.height = max(u.height, prev.height);
