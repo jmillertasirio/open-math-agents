@@ -4,6 +4,8 @@ Can every nonnegative integer be written as a triangular number plus a square pl
 
 **[Read the proposed proof](ARGUMENT.md).** It uses Gauss's three-square formula and [Iwao Kimura's recent preprint on imaginary quadratic class numbers](https://arxiv.org/abs/2610.21511v2). The preprint relies on unrefereed work. The formal result is a **reduction**. The external class number results have not been integrated into this Lean proof.
 
+**[How many representations are there?](more/README.md)** The supplement verifies the complete lists for counts zero through nine up to $10^9$, with a sharp threshold of 554 for at least ten representations. It also gives a conditional extension to all inputs and two quantitative lower bounds. Run `python3 verify.py --more --replay` for both packages.
+
 ## What is proved here
 
 Suppose $n$ fails. Let $N=12n+2$ and let $r_3(N)$ count all ordered signed representations as three integer squares. The proof checks $n\le10^9$ directly. By [the parent reduction](../../reductions/OeisA240088.conjecture.R3.lean), $N$ can be taken squarefree. The new bounds under failure are

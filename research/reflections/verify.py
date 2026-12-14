@@ -22,6 +22,12 @@ MODULES = (
     "Packed Rules Counts Growth Billion Lower Estimate Classes"
 ).split()
 
+MORE = (
+    "Ten Reps Small Rows Panel1 Panel2 Panel3 Panel4 Panel5 Panel6 "
+    "Panel7 Panel8 Panel9 Panel10 Abundant Fit Prism Arrows Project "
+    "Fiber Total Rates Conduct Effective Final"
+).split()
+
 
 def declarations(module, source):
     stack = []
@@ -53,7 +59,7 @@ def inspect_axioms(decls, output):
     return len(decls)
 
 
-def verify(repo, out, *, replay=False):
+def verify(repo, out, *, replay=False, more=False):
     project = repo / ".oma" / "formal-conjectures"
     if not (project / ".lake").is_dir():
         raise SystemExit(f"Please run tools/oma.sh setup in {repo} first.")
@@ -121,8 +127,8 @@ def verify(repo, out, *, replay=False):
         )
         return count
 
-    def local(name):
-        path = HERE / f"{name}.lean"
+    def local(name, folder=HERE):
+        path = folder / f"{name}.lean"
         source = path.read_text()
         return check(name, source, declarations(name, source))
 
@@ -134,6 +140,8 @@ def verify(repo, out, *, replay=False):
         )
     check(PARENT, parent.decode())
     total = sum(map(local, MODULES))
+    if more:
+        total += sum(local(name, HERE / "more") for name in MORE)
     print(f"All {total} axiom checks passed.", flush=True)
 
 
@@ -143,6 +151,9 @@ if __name__ == "__main__":
     parser.add_argument(
         "--replay", action="store_true", help="Replay the modules with leanchecker."
     )
+    parser.add_argument(
+        "--more", action="store_true", help="Also verify the multiplicity results."
+    )
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="reflections-") as tmp:
-        verify(args.repo.resolve(), Path(tmp), replay=args.replay)
+        verify(args.repo.resolve(), Path(tmp), replay=args.replay, more=args.more)
