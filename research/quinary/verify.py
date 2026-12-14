@@ -24,7 +24,7 @@ CHECKS = {
         "Legendre.three_squares_of_squarefree", "Legendre.three_squares_squarefree",
         "w_spec", "form", "band", "checked", "transport", "preserve", "adjugate",
         "next_power", "roots", "secant", "initial", "Sound.move", "Sound.pair",
-        "linked_next", "Carries.advance", "unscale_det", "high_power", "parallel_mul",
+        "linked_next", "Carries.advance", "Carries.marked", "mem_selected", "unscale_det", "high_power", "parallel_mul",
         "same_norm", "tag_more", "playsSingle", "playsDouble", "forced", "exclude",
         "pair_test", "triple_test", "detected", "library_safe", "ram3", "ram7",
         "mixed3", "pair7", "exceptions", "upper", "from_exception",

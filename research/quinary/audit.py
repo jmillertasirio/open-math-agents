@@ -105,7 +105,10 @@ def books_and_links(source):
             require(len(set(row)) == B.c and all(
                 k == ((code >> (7*(i*B.c+j))) & 127) for j, k in enumerate(row)),
                 f"Link {p} {q} row {i}")
+            require(all(((code >> (P.c*(7*B.c+j)+i)) & 1) == int(k < B.c)
+                        for j, k in enumerate(row)), f"Mask {p} {q} row {i}")
             rows.append(row)
+        require((code >> (8*P.c*B.c)) == 0, f"Extra bits {p} {q}")
         links[p, q] = rows
     require(len(links) == 175, "Link count")
     return books, links
@@ -167,6 +170,8 @@ def verify_graph(test, flags, cert, books, links, stats):
         for i in range(P.c):
             z = tuple(sorted(links[p, q][i][x] for x in a))
             f = tuple(sorted(links[p, r][i][x] for x in h)) if two else ()
+            if z[-1] < B.c and (not two or f[-1] < R.c):
+                stats["selected"] += 1
             w = states.get((z, f), 0)
             if w >= min(value, 16):
                 keep.append((i, w))
