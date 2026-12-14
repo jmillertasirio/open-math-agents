@@ -8,7 +8,7 @@ where $a(k)$ counts distinct sets of periods of length-$k$ binary words. Two wor
 
 **The general inequality remains open here.** The recurrence and the implication from the two proposed bounds hold at all lengths. The finite certificate verifies the inequality and both bounds in Lean for every $1\le n\le256$. It also proves $a(269)=4\,100\,569$. A separate C++ experiment tests the three inequalities through $n=2035$ and gives $a(2048)=1\,850\,650\,044\,012$.
 
-A [supplement on progressions](shape/README.md) gives a different exact formula in Lean and an independent count of the period sets through length 1,024. A [mathematical argument](shape/Asymptotics.md) concerns the asymptotic growth of the count and the sum of two adjacent gaps. The analytic estimates are separate from the proof certificates.
+A [supplement on progressions](shape/README.md) gives a different exact formula in Lean and an independent count through length 1,024. A [proposed proof for sufficiently large indices](shape/sign/README.md) uses mathematical estimates and two finite calculations on intervals. It has no explicit starting index. The analytic estimates are separate from the Lean certificates.
 
 ## How the reduction works
 

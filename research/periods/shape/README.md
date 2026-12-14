@@ -7,7 +7,7 @@ $$a(n+1)-a(n)<a(n+13)-a(n+12)\qquad(n\ge1).$$
 **The unrestricted conjecture is still open in this work.** This supplement gives a positive counting rule and splits the difference into terms suitable for estimating. It adds to [the marked-border recurrence](../README.md) in [PR 283431](https://github.com/lefttosolve2/open-math-agents/pull/283431).
 
 * [Lean](Margin.lean) proves the exact formulas at every length. It verifies that two explicit bounds would imply the conjecture.
-* [The asymptotic argument](Asymptotics.md) gives estimates on paper, including a proposed asymptotic formula for the sum of two adjacent gaps in the conjecture. It isolates a parity statistic that controls the individual signs. The estimates have not been formalized.
+* [The asymptotic argument](Asymptotics.md) isolates a parity statistic that controls the individual signs. A [transfer to real series](Transfer.md) and [bounds on those series](sign/README.md) give a proposed proof of the inequality for all sufficiently large indices. The estimates have not been formalized and an explicit starting index is still missing.
 * [The numerical check](audit.py) tests both bounds and the original inequality through $n=2035$. The earlier Lean certificate proves the original inequality through $n=256$.
 
 ## Count using gaps

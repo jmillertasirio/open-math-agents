@@ -1,6 +1,6 @@
 # Binary period sets and a parity statistic
 
-**Status.** This is a mathematical argument to check. Its starting point, the rule for gap lists and the decomposition into progressions, has [Lean proofs](README.md). The estimates below are on paper. The final sign question for individual indices is open in this note. The calculations of small values play no role in the estimates.
+**Status.** This is a mathematical argument to check. Its starting point, the rule for gap lists and the decomposition into progressions, has [Lean proofs](README.md). The estimates below are on paper. The [continuation](sign/README.md) addresses the final sign question for large individual indices.
 
 Write $A(n)$ for the number of different period sets of binary words of length $n$ as in [A005434](https://oeis.org/A005434), and put $A(0)=1$. Include both the zero period and the full length. For a set $L$ at length $n$, let $B_L$ be its set of border lengths, obtained by subtracting each period from $n$. Write
 
@@ -303,6 +303,8 @@ $$G_{T_2}(k)=(-1)^k\sum_{i=0}^2 Q_8(k-6-4i)+o(b(k/4))
 
 Combining this with Section 6 proves the last line of (2). Adjacent signs are opposite, and both $A$ and $H$ change by $o(b(n))$ under bounded shifts. This proves (3).
 
-### What still needs a proof
+### The remaining sign question
 
 Formula (20) controls cancellation at moving cutoffs. It does not put $H(n)$ strictly between zero and $A(n)$ with a fixed proportional margin. The statistic in (4) is a signed sum over **proper** borders. It need not be positive on each individual list. For example the legal list $(2,2,1)$ has proper borders $0,1,3$, contributing $-1$. A proof of (4) needs some control of the relative counts of different lists.
+
+The next note [relates this statistic to two real series](Transfer.md). The [interval calculation and tail estimates](sign/README.md) then give a proposed positive lower bound in both parity classes for all sufficiently large indices.
