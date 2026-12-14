@@ -16,6 +16,8 @@ A start of a progression of step two contributes twelve consecutive alternating 
 
 ## Reproducing the calculation
 
+The commands use [Starts.cpp](../spectrum/README.md) to generate the age file from progression starts. [Ages.cpp](Ages.cpp) can be used with the same arguments for a second, slower count. The files agree byte for byte.
+
 Use GCC with C++20, a 64-bit target with extended precision `long double`, OpenMP for the blocked calculation, and Python 3.11 or later. Run these commands here. The temporary files stay in the printed directory. Allow about 30 GiB of RAM for the blocked calculation. Its `--borders` output from a previous run at 8,192 can be reused.
 
 ```sh
@@ -28,7 +30,7 @@ OMP_NUM_THREADS=6 "$out/compact" 8192 --borders "$out/borders.txt" \
 cmp ../../compact/starts.tsv "$out/starts.tsv"
 cmp ../../compact/results.tsv "$out/results.tsv"
 
-g++ -std=c++20 -O3 Ages.cpp -o "$out/ages"
+g++ -std=c++20 -O3 ../spectrum/Starts.cpp -o "$out/ages"
 "$out/ages" 1024 >"$out/ages.tsv"
 python3 -B forms.py >"$out/forms.txt"
 python3 -B check.py "$out/ages.tsv" "$out/borders.txt" "$out/forms.txt"
