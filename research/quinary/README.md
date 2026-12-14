@@ -49,9 +49,18 @@ If a coordinate is divisible by five, the desired equation follows. Otherwise al
 
 For the squarefree case, let $t$ be a normalized triple. At an odd prime $p$ with a nonzero root, exactly two isotropic directions are orthogonal to $t$ modulo $p$. Each gives a matrix $A$ with $A^T A=p^2I$ for which $At/p$ is integral. Sign normalization gives a new triple unless a multiple of five has been found. A move at one prime transports directions at another prime by the same matrix. This makes it possible to test combinations of primes.
 
-The tables use 19 sets of matrices, 175 transport tables and 231 tests. Together they cover 37,852 compatible states. Across these states there are 534,606 candidate moves. A mask for each auxiliary direction records which moves can preserve admissibility there. Intersecting the masks leaves 81,993 candidate moves for successor computation. Lean checks that each needed bit is present. The independent Python calculation checks every bit both ways.
+The tables use 19 sets of matrices, 175 transport tables and 231 tests. For each move, the directions at the first auxiliary prime determine a permutation of the coordinates. Apply it to the point and to **all** its directions. This keeps only a representative at the first auxiliary prime. Every starting point can be put into that form, and Lean proves the same property for every successor. When testing the axis along an edge, undo that permutation on the target axis.
 
-At a realized state of minimum deletion rank, at least two moves must lead to equal or larger ranks. Checking all outgoing edges leaves only 6,342 states assigned axes. For each such state the two remaining moves carry its primitive axis $X$ to $\pm X'$ after dividing by $p$. If $p^j$ divides the cross product of the point and axis at each successor, the cofactor identity gives two linear conditions modulo $p^{j+1}$ on $X\times t$. The third is $X\cdot(X\times t)=0$. The determinant is a unit at $p$, so induction gives $X\times t=0$. Primitivity and squarefreeness imply $\|X\|^2=m$. The largest listed squared norm congruent to 2 modulo 20 is 24,125,822, which is below the checked cutoff for $m$.
+A bit mask for each auxiliary direction records which moves can preserve admissibility. Intersecting the masks eliminates many trials before any successor is computed. Lean checks that each necessary move is marked, using a bit set to verify distinctness of the transported indices. The Python calculation independently verifies every bit in both directions and checks both versions of the graph.
+
+| Quantity across all 231 tests | Full graph | With permutations |
+|---|---:|---:|
+| Compatible states | 37,852 | 7,925 |
+| Moves before masking | 534,606 | 113,069 |
+| Moves after masking | 81,993 | 17,249 |
+| States assigned axes | 6,342 | 1,379 |
+
+At a realized state of minimum deletion rank, at least two moves must lead to equal or larger ranks. All states with two such moves have axes. For each such state the two remaining moves carry its primitive axis $X$ to $\pm X'$ after dividing by $p$ and permuting the coordinates. If $p^j$ divides the cross product of the point and axis at each successor, the cofactor identity gives two linear conditions modulo $p^{j+1}$ on $X\times t$. The third is $X\cdot(X\times t)=0$. The determinant is a unit at $p$, so induction gives $X\times t=0$. Primitivity and squarefreeness imply $\|X\|^2=m$. The largest listed squared norm congruent to 2 modulo 20 is 24,125,822, which is below the checked cutoff for $m$.
 
 ## Finite verification
 
@@ -66,4 +75,4 @@ python3 verify.py
 python3 audit.py --masks
 ```
 
-The first command checks the parent source hashes, rebuilds the Lean files in a fresh directory, and checks the axiom reports for 62 declarations against `propext`, `Classical.choice` and `Quot.sound`. The second independently recomputes the arithmetic and finite ranges from the Lean data using only Python's standard library. Omit `--masks` for a fast check of the rotations, coverage and small counts. Lean's proofs do not call Python.
+The first command checks the parent source hashes, rebuilds the Lean files in a fresh directory, and checks the axiom reports for 74 declarations against `propext`, `Classical.choice` and `Quot.sound`. The second independently recomputes the arithmetic and finite ranges from the Lean data using only Python's standard library. Omit `--masks` for a fast check of the rotations, coverage and small counts. Lean's proofs do not call Python.

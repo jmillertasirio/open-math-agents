@@ -95,7 +95,7 @@ def books_and_links(source):
     books = {int(m[0]): Book(m) for m in re.findall(pattern, source)}
     require(len(books) == 19, "Book count")
     links = {}
-    for x, y, number in re.findall(r"private def t(\d+)_(\d+) := (0x[\da-f]+)", source):
+    for x, y, number in re.findall(r"theorem l(\d+)_(\d+) : linked b\1 b\2 (0x[\da-f]+) :=", source):
         p, q, code = int(x), int(y), int(number, 16)
         P, B = books[p], books[q]
         lookup = {v: i for i, v in enumerate(B.U)}
@@ -130,7 +130,44 @@ def read_cert(raw):
     return b, data, axes, stride, rank
 
 
-def verify_graph(test, flags, cert, books, links, stats):
+def permute(v, index):
+    return tuple(v[j] for j in PERMS[index])
+
+
+def permutations_at_auxiliaries(source, books):
+    """Compute all six permutations and both representative maps from the normals."""
+    regex = r"private def s(\d+) : Swaps := ⟨(0x[\da-f]+),(0x[\da-f]+),(0x[\da-f]+)⟩"
+    tables = {}
+    for q, raw, single, double in re.findall(regex, source):
+        q = int(q)
+        B = books[q]
+        lookup = {u: i for i, u in enumerate(B.U[:B.c])}
+        rows = [
+            [lookup[project(permute(u, d), q)] for u in lookup]
+            for d in range(6)
+        ]
+        require(all(len(set(row)) == B.c for row in rows), f"Action at {q}")
+        encoded = sum(i << (7*j) for j, i in enumerate(x for row in rows for x in row))
+        require(encoded == int(raw, 16), f"Encoded permutations at {q}")
+        turns = {}
+        for two, word in enumerate([single, double]):
+            code = 0
+            for a in tags(range(B.c), two):
+                d = min(range(6), key=lambda i: key(image(rows[i], a)))
+                code += d << (3*key(a))
+                turns[a] = d
+            require(code == int(word, 16), f"Representatives at {q} for {two+1} directions")
+        require(q not in tables, f"Duplicate permutations at {q}")
+        tables[q] = rows, turns
+    require(set(tables) == {3, 7, *ORDER}, "Permutation table coverage")
+    return tables
+
+
+def image(row, a):
+    return tuple(sorted(row[x] for x in a))
+
+
+def verify_graph(test, flags, cert, books, links, stats, turns=None):
     p, q, r = test
     P, B, R = books[p], books[q], books[r]
     first, second = flags
@@ -162,6 +199,8 @@ def verify_graph(test, flags, cert, books, links, stats):
         else:
             states[a, ()] = label(a, ())
 
+    if turns is not None:
+        states = {(a, h): v for (a, h), v in states.items() if not turns[q][1][a]}
     stats["states"] += len(states)
     stats["trials"] += len(states) * P.c
     for (a, h), value in states.items():
@@ -170,11 +209,19 @@ def verify_graph(test, flags, cert, books, links, stats):
         for i in range(P.c):
             z = tuple(sorted(links[p, q][i][x] for x in a))
             f = tuple(sorted(links[p, r][i][x] for x in h)) if two else ()
-            if z[-1] < B.c and (not two or f[-1] < R.c):
-                stats["selected"] += 1
+            if z[-1] >= B.c or (two and f[-1] >= R.c):
+                continue
+            stats["selected"] += 1
+            d = 0
+            if turns is not None:
+                d = turns[q][1][z]
+                z = image(turns[q][0][d], z)
+                require(turns[q][1][z] == 0, f"Representative {test}")
+                if two:
+                    f = image(turns[r][0][d], f)
             w = states.get((z, f), 0)
             if w >= min(value, 16):
-                keep.append((i, w))
+                keep.append((i, w, d))
         if value < 16:
             require(len(keep) < 2, f"Bad deletion rank {test}")
             stats["max_rank"] = max(stats["max_rank"], value)
@@ -188,11 +235,11 @@ def verify_graph(test, flags, cert, books, links, stats):
             stats["max_2"] = max(stats["max_2"], v)
         stats["max_all"] = max(stats["max_all"], v)
         require(len(keep) == 2, f"Axis degree {test}")
-        i, j = (u for u, _ in keep)
+        i, j = (u for u, _, _ in keep)
         require(det(P.U[i], P.U[j], x) % p != 0, f"Dependent rows {test}")
-        for k, w in keep:
+        for k, w, d in keep:
             y, _ = axis(w)
-            require(action(P.A[k], x) in (mul(y, p), mul(y, -p)), f"Move {test}")
+            require(permute(action(P.A[k], x), d) in (mul(y, p), mul(y, -p)), f"Move {test}")
 
 
 def verify_tests(source):
@@ -201,11 +248,14 @@ def verify_tests(source):
           r"(pair|triple)_test \(c:=(true|false)\)(?: \(d:=(true|false)\))?"
           r" \(C:=(⟨.*?⟩)\)\s+b\d+o")
     tests = []
-    stats = Counter()
+    turns = permutations_at_auxiliaries(source, books)
+    stats, folded = Counter(), Counter()
     for triple, kind, c, d, data in re.findall(rx, source, re.S):
         t = ast.literal_eval(triple)
         require((kind == 'pair') == (t[1] == t[2]), f"Kind {t}")
-        verify_graph(t, (c == 'true', d == 'true'), read_cert(data), books, links, stats)
+        args = t, (c == 'true', d == 'true'), read_cert(data), books, links
+        verify_graph(*args, stats)
+        verify_graph(*args, folded, turns)
         tests.append(t)
     listed = ast.literal_eval(re.search(r"private def tests : List Test := (.*)", source)[1])
     require(tests == listed and len(tests) == 231, "Test coverage")
@@ -224,7 +274,8 @@ def verify_tests(source):
     pairs = [t for t in combinations(ORDER, 2) if covered(t)]
     require(len(pairs) == 32 and str(pairs).replace(" ", "") in source, "Pair list")
     print(f"{len(books)} books, {len(links)} transport tables, {len(tab)} tests")
-    print("Graph checks", dict(stats))
+    print("Original graph", dict(stats))
+    print("Representatives", dict(folded))
     for extras in [(), (3,), (7,), (3, 7)]:
         remain = [t for l in range(3) for t in combinations(ORDER, l) if not covered(t+extras)]
         # The split probabilities here condition on coprimality to the 14 primes.
