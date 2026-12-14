@@ -1145,23 +1145,27 @@ set_option maxRecDepth 32768 in
 set_option maxHeartbeats 250000000 in
 theorem root11 : rootsAt atlas ⟨2,2,0⟩ = true := by decide +kernel
 
+theorem assembled {P : V → Bool}
+    (h0 : P ⟨0,1,1⟩)
+    (h1 : P ⟨0,1,2⟩)
+    (h2 : P ⟨0,2,1⟩)
+    (h3 : P ⟨0,2,2⟩)
+    (h4 : P ⟨1,0,1⟩)
+    (h5 : P ⟨1,0,2⟩)
+    (h6 : P ⟨1,1,0⟩)
+    (h7 : P ⟨1,2,0⟩)
+    (h8 : P ⟨2,0,1⟩)
+    (h9 : P ⟨2,0,2⟩)
+    (h10 : P ⟨2,1,0⟩)
+    (h11 : P ⟨2,2,0⟩) : residues3.all P := by
+  change [⟨0,1,1⟩,⟨0,1,2⟩,⟨0,2,1⟩,⟨0,2,2⟩,⟨1,0,1⟩,⟨1,0,2⟩,⟨1,1,0⟩,⟨1,2,0⟩,⟨2,0,1⟩,⟨2,0,2⟩,⟨2,1,0⟩,⟨2,2,0⟩].all P
+  simp only [List.all_cons,List.all_nil,h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,Bool.true_and]
+
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 250000000 in
-theorem ready_data : ready atlas := by
-  apply groupReady (B:=atlas) (by decide +kernel) directions
-  refine combine (P:=rootsAt atlas) (x:=⟨0,1,1⟩) root0 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨0,1,2⟩) root1 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨0,2,1⟩) root2 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨0,2,2⟩) root3 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨1,0,1⟩) root4 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨1,0,2⟩) root5 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨1,1,0⟩) root6 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨1,2,0⟩) root7 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨2,0,1⟩) root8 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨2,0,2⟩) root9 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨2,1,0⟩) root10 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨2,2,0⟩) root11 ?_
-  rfl
+theorem ready_data : ready atlas :=
+  groupReady (B:=atlas) (by decide +kernel) directions
+    (assembled (P:=rootsAt atlas) root0 root1 root2 root3 root4 root5 root6 root7 root8 root9 root10 root11)
 
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 250000000 in
@@ -1273,35 +1277,45 @@ theorem verified26 : Lift.group atlas table group26 = true := by decide +kernel
 
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 250000000 in
-theorem all_data : atlas.blocks.all (Lift.group atlas table) := by
-  refine combine (P:=Lift.group atlas table) (x:=group0) verified0 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group1) verified1 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group2) verified2 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group3) verified3 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group4) verified4 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group5) verified5 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group6) verified6 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group7) verified7 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group8) verified8 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group9) verified9 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group10) verified10 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group11) verified11 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group12) verified12 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group13) verified13 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group14) verified14 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group15) verified15 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group16) verified16 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group17) verified17 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group18) verified18 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group19) verified19 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group20) verified20 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group21) verified21 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group22) verified22 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group23) verified23 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group24) verified24 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group25) verified25 ?_
-  refine combine (P:=Lift.group atlas table) (x:=group26) verified26 ?_
-  rfl
+theorem collate {α : Type} (P : α → Bool) {u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 u17 u18 u19 u20 u21 u22 u23 u24 u25 u26 : α}
+    (h0 : P u0)
+    (h1 : P u1)
+    (h2 : P u2)
+    (h3 : P u3)
+    (h4 : P u4)
+    (h5 : P u5)
+    (h6 : P u6)
+    (h7 : P u7)
+    (h8 : P u8)
+    (h9 : P u9)
+    (h10 : P u10)
+    (h11 : P u11)
+    (h12 : P u12)
+    (h13 : P u13)
+    (h14 : P u14)
+    (h15 : P u15)
+    (h16 : P u16)
+    (h17 : P u17)
+    (h18 : P u18)
+    (h19 : P u19)
+    (h20 : P u20)
+    (h21 : P u21)
+    (h22 : P u22)
+    (h23 : P u23)
+    (h24 : P u24)
+    (h25 : P u25)
+    (h26 : P u26) :
+    [u0,u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13,u14,u15,u16,u17,u18,u19,u20,u21,u22,u23,u24,u25,u26].all P := by
+  simp only [List.all_cons,List.all_nil,h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19,h20,h21,h22,h23,h24,h25,h26,Bool.true_and]
+
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 250000000 in
+theorem all_data : atlas.blocks.all (Lift.group atlas table) :=
+  collate (Lift.group atlas table)
+    verified0 verified1 verified2 verified3 verified4 verified5 verified6
+    verified7 verified8 verified9 verified10 verified11 verified12 verified13
+    verified14 verified15 verified16 verified17 verified18 verified19 verified20
+    verified21 verified22 verified23 verified24 verified25 verified26
 
 theorem solve {n : ℕ} (h : (12*(n:ℤ)+2)%23∈([5,7,10,11,14,15,17,19,20,21,22] : List ℤ)) :
     0<OeisA160324.a n := Lift.conclude ready_data all_data h

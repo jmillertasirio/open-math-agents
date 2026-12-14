@@ -2481,23 +2481,27 @@ set_option maxRecDepth 32768 in
 set_option maxHeartbeats 250000000 in
 theorem root11 : rootsAt atlas ⟨2,2,0⟩ = true := by decide +kernel
 
+theorem assembled {P : V → Bool}
+    (h0 : P ⟨0,1,1⟩)
+    (h1 : P ⟨0,1,2⟩)
+    (h2 : P ⟨0,2,1⟩)
+    (h3 : P ⟨0,2,2⟩)
+    (h4 : P ⟨1,0,1⟩)
+    (h5 : P ⟨1,0,2⟩)
+    (h6 : P ⟨1,1,0⟩)
+    (h7 : P ⟨1,2,0⟩)
+    (h8 : P ⟨2,0,1⟩)
+    (h9 : P ⟨2,0,2⟩)
+    (h10 : P ⟨2,1,0⟩)
+    (h11 : P ⟨2,2,0⟩) : residues3.all P := by
+  change [⟨0,1,1⟩,⟨0,1,2⟩,⟨0,2,1⟩,⟨0,2,2⟩,⟨1,0,1⟩,⟨1,0,2⟩,⟨1,1,0⟩,⟨1,2,0⟩,⟨2,0,1⟩,⟨2,0,2⟩,⟨2,1,0⟩,⟨2,2,0⟩].all P
+  simp only [List.all_cons,List.all_nil,h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,Bool.true_and]
+
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 250000000 in
-theorem ready_data : ready atlas := by
-  apply groupReady (B:=atlas) (by decide +kernel) directions
-  refine combine (P:=rootsAt atlas) (x:=⟨0,1,1⟩) root0 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨0,1,2⟩) root1 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨0,2,1⟩) root2 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨0,2,2⟩) root3 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨1,0,1⟩) root4 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨1,0,2⟩) root5 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨1,1,0⟩) root6 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨1,2,0⟩) root7 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨2,0,1⟩) root8 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨2,0,2⟩) root9 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨2,1,0⟩) root10 ?_
-  refine combine (P:=rootsAt atlas) (x:=⟨2,2,0⟩) root11 ?_
-  rfl
+theorem ready_data : ready atlas :=
+  groupReady (B:=atlas) (by decide +kernel) directions
+    (assembled (P:=rootsAt atlas) root0 root1 root2 root3 root4 root5 root6 root7 root8 root9 root10 root11)
 
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 250000000 in
@@ -2773,76 +2777,92 @@ theorem verified67 : checkGroup atlas group67 = true := by decide +kernel
 
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 250000000 in
-theorem all_data : atlas.blocks.all (checkGroup atlas) := by
-  refine combine (P:=checkGroup atlas) (x:=group0) verified0 ?_
-  refine combine (P:=checkGroup atlas) (x:=group1) verified1 ?_
-  refine combine (P:=checkGroup atlas) (x:=group2) verified2 ?_
-  refine combine (P:=checkGroup atlas) (x:=group3) verified3 ?_
-  refine combine (P:=checkGroup atlas) (x:=group4) verified4 ?_
-  refine combine (P:=checkGroup atlas) (x:=group5) verified5 ?_
-  refine combine (P:=checkGroup atlas) (x:=group6) verified6 ?_
-  refine combine (P:=checkGroup atlas) (x:=group7) verified7 ?_
-  refine combine (P:=checkGroup atlas) (x:=group8) verified8 ?_
-  refine combine (P:=checkGroup atlas) (x:=group9) verified9 ?_
-  refine combine (P:=checkGroup atlas) (x:=group10) verified10 ?_
-  refine combine (P:=checkGroup atlas) (x:=group11) verified11 ?_
-  refine combine (P:=checkGroup atlas) (x:=group12) verified12 ?_
-  refine combine (P:=checkGroup atlas) (x:=group13) verified13 ?_
-  refine combine (P:=checkGroup atlas) (x:=group14) verified14 ?_
-  refine combine (P:=checkGroup atlas) (x:=group15) verified15 ?_
-  refine combine (P:=checkGroup atlas) (x:=group16) verified16 ?_
-  refine combine (P:=checkGroup atlas) (x:=group17) verified17 ?_
-  refine combine (P:=checkGroup atlas) (x:=group18) verified18 ?_
-  refine combine (P:=checkGroup atlas) (x:=group19) verified19 ?_
-  refine combine (P:=checkGroup atlas) (x:=group20) verified20 ?_
-  refine combine (P:=checkGroup atlas) (x:=group21) verified21 ?_
-  refine combine (P:=checkGroup atlas) (x:=group22) verified22 ?_
-  refine combine (P:=checkGroup atlas) (x:=group23) verified23 ?_
-  refine combine (P:=checkGroup atlas) (x:=group24) verified24 ?_
-  refine combine (P:=checkGroup atlas) (x:=group25) verified25 ?_
-  refine combine (P:=checkGroup atlas) (x:=group26) verified26 ?_
-  refine combine (P:=checkGroup atlas) (x:=group27) verified27 ?_
-  refine combine (P:=checkGroup atlas) (x:=group28) verified28 ?_
-  refine combine (P:=checkGroup atlas) (x:=group29) verified29 ?_
-  refine combine (P:=checkGroup atlas) (x:=group30) verified30 ?_
-  refine combine (P:=checkGroup atlas) (x:=group31) verified31 ?_
-  refine combine (P:=checkGroup atlas) (x:=group32) verified32 ?_
-  refine combine (P:=checkGroup atlas) (x:=group33) verified33 ?_
-  refine combine (P:=checkGroup atlas) (x:=group34) verified34 ?_
-  refine combine (P:=checkGroup atlas) (x:=group35) verified35 ?_
-  refine combine (P:=checkGroup atlas) (x:=group36) verified36 ?_
-  refine combine (P:=checkGroup atlas) (x:=group37) verified37 ?_
-  refine combine (P:=checkGroup atlas) (x:=group38) verified38 ?_
-  refine combine (P:=checkGroup atlas) (x:=group39) verified39 ?_
-  refine combine (P:=checkGroup atlas) (x:=group40) verified40 ?_
-  refine combine (P:=checkGroup atlas) (x:=group41) verified41 ?_
-  refine combine (P:=checkGroup atlas) (x:=group42) verified42 ?_
-  refine combine (P:=checkGroup atlas) (x:=group43) verified43 ?_
-  refine combine (P:=checkGroup atlas) (x:=group44) verified44 ?_
-  refine combine (P:=checkGroup atlas) (x:=group45) verified45 ?_
-  refine combine (P:=checkGroup atlas) (x:=group46) verified46 ?_
-  refine combine (P:=checkGroup atlas) (x:=group47) verified47 ?_
-  refine combine (P:=checkGroup atlas) (x:=group48) verified48 ?_
-  refine combine (P:=checkGroup atlas) (x:=group49) verified49 ?_
-  refine combine (P:=checkGroup atlas) (x:=group50) verified50 ?_
-  refine combine (P:=checkGroup atlas) (x:=group51) verified51 ?_
-  refine combine (P:=checkGroup atlas) (x:=group52) verified52 ?_
-  refine combine (P:=checkGroup atlas) (x:=group53) verified53 ?_
-  refine combine (P:=checkGroup atlas) (x:=group54) verified54 ?_
-  refine combine (P:=checkGroup atlas) (x:=group55) verified55 ?_
-  refine combine (P:=checkGroup atlas) (x:=group56) verified56 ?_
-  refine combine (P:=checkGroup atlas) (x:=group57) verified57 ?_
-  refine combine (P:=checkGroup atlas) (x:=group58) verified58 ?_
-  refine combine (P:=checkGroup atlas) (x:=group59) verified59 ?_
-  refine combine (P:=checkGroup atlas) (x:=group60) verified60 ?_
-  refine combine (P:=checkGroup atlas) (x:=group61) verified61 ?_
-  refine combine (P:=checkGroup atlas) (x:=group62) verified62 ?_
-  refine combine (P:=checkGroup atlas) (x:=group63) verified63 ?_
-  refine combine (P:=checkGroup atlas) (x:=group64) verified64 ?_
-  refine combine (P:=checkGroup atlas) (x:=group65) verified65 ?_
-  refine combine (P:=checkGroup atlas) (x:=group66) verified66 ?_
-  refine combine (P:=checkGroup atlas) (x:=group67) verified67 ?_
-  rfl
+theorem collate {α : Type} (P : α → Bool) {u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 u17 u18 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 u40 u41 u42 u43 u44 u45 u46 u47 u48 u49 u50 u51 u52 u53 u54 u55 u56 u57 u58 u59 u60 u61 u62 u63 u64 u65 u66 u67 : α}
+    (h0 : P u0)
+    (h1 : P u1)
+    (h2 : P u2)
+    (h3 : P u3)
+    (h4 : P u4)
+    (h5 : P u5)
+    (h6 : P u6)
+    (h7 : P u7)
+    (h8 : P u8)
+    (h9 : P u9)
+    (h10 : P u10)
+    (h11 : P u11)
+    (h12 : P u12)
+    (h13 : P u13)
+    (h14 : P u14)
+    (h15 : P u15)
+    (h16 : P u16)
+    (h17 : P u17)
+    (h18 : P u18)
+    (h19 : P u19)
+    (h20 : P u20)
+    (h21 : P u21)
+    (h22 : P u22)
+    (h23 : P u23)
+    (h24 : P u24)
+    (h25 : P u25)
+    (h26 : P u26)
+    (h27 : P u27)
+    (h28 : P u28)
+    (h29 : P u29)
+    (h30 : P u30)
+    (h31 : P u31)
+    (h32 : P u32)
+    (h33 : P u33)
+    (h34 : P u34)
+    (h35 : P u35)
+    (h36 : P u36)
+    (h37 : P u37)
+    (h38 : P u38)
+    (h39 : P u39)
+    (h40 : P u40)
+    (h41 : P u41)
+    (h42 : P u42)
+    (h43 : P u43)
+    (h44 : P u44)
+    (h45 : P u45)
+    (h46 : P u46)
+    (h47 : P u47)
+    (h48 : P u48)
+    (h49 : P u49)
+    (h50 : P u50)
+    (h51 : P u51)
+    (h52 : P u52)
+    (h53 : P u53)
+    (h54 : P u54)
+    (h55 : P u55)
+    (h56 : P u56)
+    (h57 : P u57)
+    (h58 : P u58)
+    (h59 : P u59)
+    (h60 : P u60)
+    (h61 : P u61)
+    (h62 : P u62)
+    (h63 : P u63)
+    (h64 : P u64)
+    (h65 : P u65)
+    (h66 : P u66)
+    (h67 : P u67) :
+    [u0,u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13,u14,u15,u16,u17,u18,u19,u20,u21,u22,u23,u24,u25,u26,u27,u28,u29,u30,u31,u32,u33,u34,u35,u36,u37,u38,u39,u40,u41,u42,u43,u44,u45,u46,u47,u48,u49,u50,u51,u52,u53,u54,u55,u56,u57,u58,u59,u60,u61,u62,u63,u64,u65,u66,u67].all P := by
+  simp only [List.all_cons,List.all_nil,h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17,h18,h19,h20,h21,h22,h23,h24,h25,h26,h27,h28,h29,h30,h31,h32,h33,h34,h35,h36,h37,h38,h39,h40,h41,h42,h43,h44,h45,h46,h47,h48,h49,h50,h51,h52,h53,h54,h55,h56,h57,h58,h59,h60,h61,h62,h63,h64,h65,h66,h67,Bool.true_and]
+
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 250000000 in
+theorem all_data : atlas.blocks.all (checkGroup atlas) :=
+  collate (checkGroup atlas)
+    verified0 verified1 verified2 verified3 verified4 verified5 verified6
+    verified7 verified8 verified9 verified10 verified11 verified12 verified13
+    verified14 verified15 verified16 verified17 verified18 verified19 verified20
+    verified21 verified22 verified23 verified24 verified25 verified26 verified27
+    verified28 verified29 verified30 verified31 verified32 verified33 verified34
+    verified35 verified36 verified37 verified38 verified39 verified40 verified41
+    verified42 verified43 verified44 verified45 verified46 verified47 verified48
+    verified49 verified50 verified51 verified52 verified53 verified54 verified55
+    verified56 verified57 verified58 verified59 verified60 verified61 verified62
+    verified63 verified64 verified65 verified66 verified67
 
 theorem solve {n : ℕ} (h : (12*(n:ℤ)+2)%37∈([1,3,4,7,9,10,11,12,16,21,25,26,27,28,30,33,34,36] : List ℤ)) :
     0<OeisA160324.a n := certify ready_data all_data h
