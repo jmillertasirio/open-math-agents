@@ -8,6 +8,8 @@ where $a(k)$ counts distinct sets of periods of length-$k$ binary words. Two wor
 
 **The general inequality remains open here.** The recurrence and the implication from the two proposed bounds hold at all lengths. The finite certificate verifies the inequality and both bounds in Lean for every $1\le n\le256$. It also proves $a(269)=4\,100\,569$. A separate C++ experiment tests the three inequalities through $n=2035$ and gives $a(2048)=1\,850\,650\,044\,012$.
 
+A [supplement on progressions](shape/README.md) gives a different exact formula in Lean and an independent count of the period sets through length 1,024. A [mathematical argument](shape/Asymptotics.md) concerns the asymptotic growth of the count and the sum of two adjacent gaps. The analytic estimates are separate from the proof certificates.
+
 ## How the reduction works
 
 A border is a length at which the prefix agrees with the suffix. We include the empty and full borders. A period $p$ corresponds to border $k-p$, so the change of representation preserves the count. Let $F(k,B)$ count distinct border sets containing all the marks in $B$. In particular $a(k)=F(k,\varnothing)$.
