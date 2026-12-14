@@ -1,0 +1,226 @@
+"""Build a finite cover for the reflected sphere tests."""
+
+import argparse
+from fractions import Fraction
+from itertools import combinations_with_replacement, permutations
+from pathlib import Path
+from textwrap import fill
+
+# The order of the four normals and the six directed gaps follows Spin.lean.
+N = ((-1, 1, 1), (1, -1, 1), (1, 1, -1), (1, 1, 1))
+AXES = ((1, 1, 3), (0, 1, 4), (0, 1, 7), (2, 2, 3), (3, 4, 5), (0, 1, 1), (0, 5, 5))
+GOALS = ((0, 240), (251, 658), (342, 732), (177, 638), (10, 470), (510, 970))
+SIZES = (0, 100, 400, 100, 100, 400)
+CHOICES = ((), (0,), (1, 2, 3, 4), (0,), (0, 5), (6, 1, 2, 3, 4))
+START = ((0, 0, 1), (0, 1, 1), (1, 1, 1))
+D = tuple(permutations(range(3), 2))
+
+
+def dot(a, b):
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+
+def reflect(v, i):
+    a = N[i]
+    r = 2 * dot(a, v)
+    return (a[0] * r - 3 * v[0], a[1] * r - 3 * v[1], a[2] * r - 3 * v[2])
+
+
+def spin(c, i):
+    return tuple(reflect(v, i) for v in c)
+
+
+def test(k, c):
+    """A single gap must work for all six pairs of generators."""
+    lo, hi = GOALS[k]
+    v = c[0]
+    m = dot(v, v)
+    for i, (p, q) in enumerate(D):
+        if not lo * m <= 1000 * (v[q] ** 2 - v[p] ** 2) <= hi * m:
+            continue
+        for a, b in combinations_with_replacement(c, 2):
+            d = dot(a, b)
+            if not lo * d <= 1000 * (a[q] * b[q] - a[p] * b[p]) <= hi * d:
+                break
+        else:
+            return (i,)
+
+
+def aligned(k, c):
+    size = SIZES[k]
+    for j in CHOICES[k]:
+        A = AXES[j]
+        if all(
+            size * dot(a, A) * dot(b, A) >= (size - 1) * dot(A, A) * dot(a, b)
+            for a, b in combinations_with_replacement(c, 2)
+        ):
+            return j
+
+
+def avoid(k, c, i, limit):
+    """Build a Wall. Do not immediately undo the last move."""
+    hit = test(k, c)
+    if hit:
+        return hit
+    if not limit:
+        return
+    z = []
+    for j in range(4):
+        if j == i:
+            continue
+        s = avoid(k, spin(c, j), j, limit - 1)
+        if s is None:
+            return
+        z.append(s)
+    return (i, *z)
+
+
+def leaf(k, c, limit):
+    """Try a hit, a tag or a three-way exclusion before subdividing."""
+    top = test(k, c)
+    if top:
+        return top
+    A = aligned(k, c)
+    if A is not None:
+        z = []
+        for i in range(4):
+            if dot(N[i], AXES[A]) % 3 == 0:
+                continue
+            s = avoid(k, spin(c, i), i, min(4, limit))
+            if s is None:
+                break
+            z.append(s)
+        else:
+            assert len(z) == 2
+            return (A, *z)
+    z = []
+    e = -1
+    for i in range(4):
+        s = avoid(k, spin(c, i), i, limit)
+        if s is None:
+            if e >= 0:
+                return
+            e = i
+        z.append(s)
+    # If all four moves work, omit the longest proof.
+    if e < 0:
+        e = max(range(4), key=lambda i: size(z[i]))
+    z.pop(e)
+    return (e, *z)
+
+
+def halves(c, i):
+    a, b, d = c[i], c[(i + 1) % 3], c[(i + 2) % 3]
+    f = tuple(x + y for x, y in zip(a, b))
+    a, b, d = [tuple(2 * x for x in p) for p in (a, b, d)]
+    return ((a, f, d), (b, f, d))
+
+
+def edge(c):
+    def dist(i):
+        a = c[i]
+        b = c[(i + 1) % 3]
+        return Fraction(dot(a, b) ** 2, dot(a, a) * dot(b, b))
+
+    return min(range(3), key=dist)
+
+
+def size(T):
+    return 1 + sum(size(U) for U in T[1:])
+
+
+def search(k, c=START, d=0):
+    """Encode a split by edge + 10, reserving small indices for axis tags."""
+    if d > 38:
+        raise ValueError("stuck", k, c)
+    L = leaf(k, c, min(8, d // 2 + 1))
+    if L:
+        return L
+    i = edge(c)
+    a, b = halves(c, i)
+    return (i + 10, search(k, a, d + 1), search(k, b, d + 1))
+
+
+def wall(T):
+    dirs = ("x", "y", "z", "all")
+    pairs = ("xy", "xz", "yx", "yz", "zx", "zy")
+    j, *kids = T
+    if not kids:
+        return f"(.hit .{pairs[j]})"
+    return f"(.three .{dirs[j]} " + " ".join(map(wall, kids)) + ")"
+
+
+def tree(T):
+    j, *kids = T
+    if len(kids) != 2:
+        return "(.stop " + wall(T) + ")"
+    if j >= 10:
+        e = ("ab", "bc", "ca")[j - 10]
+        return f"(.split .{e} " + " ".join(map(tree, kids)) + ")"
+    v = AXES[j]
+    A, B = [d for d, i in zip(["x", "y", "z", "all"], N) if dot(i, v) % 3]
+    u = "⟨" + ",".join(map(str, v)) + "⟩"
+    return f"(.tag {u} .{A} .{B} " + " ".join(map(wall, kids)) + ")"
+
+
+def emit(k, T):
+    name = ("Central", "Inner", "OuterBand", "Shoulder", "LocalGap", "FarGap")[k]
+    key = ("central", "inner", "outer", "shoulder", "localGap", "farGap")[k]
+    size = SIZES[k]
+    body = tree(T)
+    code = fill(body, 96, initial_indent="  ", subsequent_indent="    ", break_long_words=False)
+    lo, hi = GOALS[k]
+    return (
+        name,
+        f"""import Covers
+
+/-!
+# Certificate for square differences between {lo}/1000 and {hi}/1000
+
+Generated by sectors.py. The verifier and the geometric argument
+are in Covers.lean and Sectors.lean.
+-/
+
+namespace Levels.Sphere
+
+def {key} : Zone := ⟨{lo},{hi},{size}⟩
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 8000000 in
+def {key}Tree : Tree :=
+{code}
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 8000000 in
+theorem {key}_cert : Cert {key} := by
+  have ok : {key}Tree.ok {key} first = true := by decide +kernel
+  intro v a b c h
+  exact {key}Tree.sound ok (ordered a b c) h
+
+end Levels.Sphere
+""",
+    )
+
+
+def reproduce(check=True, directory=Path(__file__).resolve().parent):
+    for k in range(len(GOALS)):
+        certificate = search(k)
+        name, source = emit(k, certificate)
+        path = directory / (name + ".lean")
+        if check:
+            if path.read_bytes() != source.encode("utf-8"):
+                raise ValueError(f"Different contents in {path.name}")
+        else:
+            path.write_bytes(source.encode("utf-8"))
+        print(f"{path.name} has {size(certificate):,} nodes.", flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Compare to the included proofs without overwriting them.",
+    )
+    args = parser.parse_args()
+    reproduce(args.check, Path(__file__).resolve().parent if args.check else Path.cwd())

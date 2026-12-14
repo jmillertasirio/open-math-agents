@@ -1,0 +1,283 @@
+import Bundle
+
+/-! Rounded polygonal sums for 1818 ≤ d < 2061. -/
+
+namespace Levels.Sweep.D1818
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1818 : Block 1818 1824 :=
+  grouped (d:=1818)
+    [0x3b90095006000a00097, 0x3b90095006000a00097, 0x3b90095006000a00097, 0x3b80095006000a00097,
+    0x3b80095006000a00098, 0x3b80095006000a00098]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1824 : Block 1824 1830 :=
+  grouped (d:=1824)
+    [0x3b80095006000a00098, 0x3b70095006000a00098, 0x3b70095006000a00098, 0x3b70095006000a00098,
+    0x3b60095006000a00098, 0x3b60095006000a00098]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1830 : Block 1830 1836 :=
+  grouped (d:=1830)
+    [0x3b60095006000a00098, 0x3b60095006000a00098, 0x3b50095006000a00098, 0x3b50095006000a00098,
+    0x3b50095006000a00099, 0x3b40095006000a00099]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1836 : Block 1836 1842 :=
+  grouped (d:=1836)
+    [0x3b40095006000a00099, 0x3b40095006000a00099, 0x3b40095006000a00099, 0x3b30095006000a00099,
+    0x3b30095006000a00099, 0x3b30095006000a00099]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1842 : Block 1842 1849 :=
+  grouped (d:=1842)
+    [0x3b20095006000a00099, 0x3b20095006000a00099, 0x3b20095006000a00099, 0x3b20095006000a00099,
+    0x3b10095006000a0009a, 0x3b10095006000a0009a, 0x3b10095006000a0009a]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1849 : Block 1849 1856 :=
+  grouped (d:=1849)
+    [0x3b00095006000a0009a, 0x3b00095006000a0009a, 0x3b00095006000a0009a, 0x3b00095006000a0009a,
+    0x3af0095006000a0009a, 0x3af0095006000a0009a, 0x3af0095006000a0009a]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1856 : Block 1856 1863 :=
+  grouped (d:=1856)
+    [0x3af0095006000a0009a, 0x3ab00920063009f009a, 0x3ab00920063009f009b, 0x3ab00920063009f009b,
+    0x3aa00920063009f009b, 0x3aa00920063009f009b, 0x3aa00920063009f009b]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1863 : Block 1863 1870 :=
+  grouped (d:=1863)
+    [0x3aa00920063009f009b, 0x3800069008c008f009b, 0x3a900920063009f009b, 0x3a900920063009f009b,
+    0x3a800920063009f009b, 0x3a800920063009f009b, 0x3a800920063009f009b]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1870 : Block 1870 1877 :=
+  grouped (d:=1870)
+    [0x3a800920063009f009c, 0x3a700920063009f009c, 0x3a700920063009f009c, 0x37e0069008c008f009c,
+    0x3a700920063009f009c, 0x3a600920063009f009c, 0x3a600920063009f009c]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1877 : Block 1877 1884 :=
+  grouped (d:=1877)
+    [0x3a600920063009f009c, 0x3a500920063009f009c, 0x3a500920063009f009c, 0x3a500920063009f009c,
+    0x3a500920063009f009c, 0x37b0069008c008f009d, 0x3a400920063009f009d]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1884 : Block 1884 1891 :=
+  grouped (d:=1884)
+    [0x3a400920063009f009d, 0x3a400920063009f009d, 0x3a300920063009f009d, 0x37a0069008c008f009d,
+    0x3a300920063009f009d, 0x3a200920063009f009d, 0x3a200920063009f009d]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1891 : Block 1891 1898 :=
+  grouped (d:=1891)
+    [0x3a200920063009f009d, 0x3a200920063009f009d, 0x3a100920063009f009d, 0x3a100920063009f009e,
+    0x3780069008c008f009e, 0x3a100920063009f009e, 0x3a000920063009f009e]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1898 : Block 1898 1905 :=
+  grouped (d:=1898)
+    [0x3a000920063009f009e, 0x3a000920063009f009e, 0x3760069008c008f009e, 0x39f00920063009f009e,
+    0x3760069008c008f009e, 0x39f00920063009f009e, 0x3750069008c008f009e]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1905 : Block 1905 1912 :=
+  grouped (d:=1905)
+    [0x39e00920063009f009e, 0x39e00920063009f009f, 0x39e00920063009f009f, 0x39d00920063009f009f,
+    0x3740069008c008f009f, 0x3740069008c008f009f, 0x39c00920063009f009f]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1912 : Block 1912 1919 :=
+  grouped (d:=1912)
+    [0x39c00920063009f009f, 0x39c00920063009f009f, 0x3730069008c008f009f, 0x3720069008c008f009f,
+    0x39b00920063009f009f, 0x39b00920063009f009f, 0x39b00920063009f00a0]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1919 : Block 1919 1927 :=
+  grouped (d:=1919)
+    [0x39a00920063009f00a0, 0x3710069008c008f00a0, 0x3710069008c008f00a0, 0x3710069008c008f00a0,
+    0x36e0067008e008e00a0, 0x36e0067008e008e00a0, 0x396008f0066009e00a0, 0x36e0067008e008e00a0]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1927 : Block 1927 1935 :=
+  grouped (d:=1927)
+    [0x395008f0066009e00a0, 0x395008f0066009e00a0, 0x395008f0066009e00a0, 0x36c0067008e008e00a1,
+    0x36c0067008e008e00a1, 0x36c0067008e008e00a1, 0x394008f0066009e00a1, 0x393008f0066009e00a1]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1935 : Block 1935 1942 :=
+  grouped (d:=1935)
+    [0x393008f0066009e00a1, 0x36b0067008e008e00a1, 0x393008f0066009e00a1, 0x392008f0066009e00a1,
+    0x392008f0066009e00a1, 0x392008f0066009e00a1, 0x392008f0066009e00a1]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1942 : Block 1942 1949 :=
+  grouped (d:=1942)
+    [0x391008f0066009e00a2, 0x391008f0066009e00a2, 0x391008f0066009e00a2, 0x391008f0066009e00a2,
+    0x390008f0066009e00a2, 0x390008f0066009e00a2, 0x390008f0066009e00a2]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1949 : Block 1949 1956 :=
+  grouped (d:=1949)
+    [0x38f008f0066009e00a2, 0x38f008f0066009e00a2, 0x38f008f0066009e00a2, 0x38f008f0066009e00a2,
+    0x3660067008e008e00a2, 0x38e008f0066009e00a3, 0x38e008f0066009e00a3]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1956 : Block 1956 1963 :=
+  grouped (d:=1956)
+    [0x38e008f0066009e00a3, 0x38d008f0066009e00a3, 0x38d008f0066009e00a3, 0x38d008f0066009e00a3,
+    0x38d008f0066009e00a3, 0x38c008f0066009e00a3, 0x38c008f0066009e00a3]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1963 : Block 1963 1970 :=
+  grouped (d:=1963)
+    [0x38c008f0066009e00a3, 0x38c008f0066009e00a3, 0x38b008f0066009e00a3, 0x38b008f0066009e00a4,
+    0x38b008f0066009e00a4, 0x38b008f0066009e00a4, 0x38a008f0066009e00a4]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1970 : Block 1970 1977 :=
+  grouped (d:=1970)
+    [0x38a008f0066009e00a4, 0x38a008f0066009e00a4, 0x38a008f0066009e00a4, 0x389008f0066009e00a4,
+    0x389008f0066009e00a4, 0x389008f0066009e00a4, 0x389008f0066009e00a4]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1977 : Block 1977 1984 :=
+  grouped (d:=1977)
+    [0x388008f0066009e00a4, 0x388008f0066009e00a5, 0x388008f0066009e00a5, 0x388008f0066009e00a5,
+    0x387008f0066009e00a5, 0x387008f0066009e00a5, 0x387008f0066009e00a5]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1984 : Block 1984 1992 :=
+  grouped (d:=1984)
+    [0x35f0067008e008e00a5, 0x35e0067008e008e00a5, 0x386008f0066009e00a5, 0x386008f0066009e00a5,
+    0x386008f0066009e00a5, 0x35d0067008e008e00a5, 0x385008f0066009e00a6, 0x35d0067008e008e00a6]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1992 : Block 1992 1999 :=
+  grouped (d:=1992)
+    [0x385008f0066009e00a6, 0x37e0089006c009c00a6, 0x37e0089006c009c00a6, 0x37e0089006c009c00a6,
+    0x37d0089006c009c00a6, 0x37d0089006c009c00a6, 0x37d0089006c009c00a6]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d1999 : Block 1999 2007 :=
+  grouped (d:=1999)
+    [0x37d0089006c009c00a6, 0x37c0089006c009c00a6, 0x37c0089006c009c00a6, 0x35600630092008c00a7,
+    0x37c0089006c009c00a7, 0x37c0089006c009c00a7, 0x37b0089006c009c00a7, 0x37b0089006c009c00a7]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d2007 : Block 2007 2015 :=
+  grouped (d:=2007)
+    [0x37b0089006c009c00a7, 0x35500630092008c00a7, 0x37a0089006c009c00a7, 0x35400630092008c00a7,
+    0x37a0089006c009c00a7, 0x37a0089006c009c00a7, 0x3790089006c009c00a7, 0x35300630092008c00a8]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d2015 : Block 2015 2023 :=
+  grouped (d:=2015)
+    [0x35300630092008c00a8, 0x3790089006c009c00a8, 0x3780089006c009c00a8, 0x3780089006c009c00a8,
+    0x35200630092008c00a8, 0x3780089006c009c00a8, 0x3770089006c009c00a8, 0x3770089006c009c00a8]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d2023 : Block 2023 2031 :=
+  grouped (d:=2023)
+    [0x35100630092008c00a8, 0x3770089006c009c00a8, 0x3760089006c009c00a8, 0x3760089006c009c00a9,
+    0x35000630092008c00a9, 0x3760089006c009c00a9, 0x3750089006c009c00a9, 0x3750089006c009c00a9]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d2031 : Block 2031 2039 :=
+  grouped (d:=2031)
+    [0x3750089006c009c00a9, 0x3750089006c009c00a9, 0x3740089006c009c00a9, 0x34e00630092008c00a9,
+    0x34e00630092008c00a9, 0x3740089006c009c00a9, 0x3730089006c009c00a9, 0x3730089006c009c00aa]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d2039 : Block 2039 2048 :=
+  grouped (d:=2039)
+    [0x34d00630092008c00aa, 0x3730089006c009c00aa, 0x34c00630092008c00aa, 0x34c00630092008c00aa,
+    0x34c00630092008c00aa, 0x34c00630092008c00aa, 0x34b00630092008c00aa, 0x34b00630092008c00aa,
+    0x3710089006c009c00aa]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d2048 : Block 2048 2058 :=
+  grouped (d:=2048)
+    [0x34b00630092008c00aa, 0x34a00630092008c00aa, 0x34a00630092008c00ab, 0x34a00630092008c00ab,
+    0x3700089006c009c00ab, 0x34a00630092008c00ab, 0x34900630092008c00ab, 0x34900630092008c00ab,
+    0x34900630092008c00ab, 0x34900630092008c00ab]
+    (by decide +kernel)
+
+set_option maxHeartbeats 500000000 in
+set_option maxRecDepth 65536 in
+theorem d2058 : Block 2058 2061 :=
+  grouped (d:=2058)
+    [0x34800630092008c00ab, 0x34800630092008c00ab, 0x34800630092008c00ab]
+    (by decide +kernel)
+
+theorem checked : Block 1818 2061 :=
+  (merge (merge (merge (merge (merge d1818 d1824) (merge d1830 d1836)) (merge (merge d1842 d1849) (merge d1856 d1863))) (merge (merge (merge d1870 d1877) (merge d1884 d1891)) (merge (merge d1898 d1905) (merge d1912 (merge d1919 d1927))))) (merge (merge (merge (merge d1935 d1942) (merge d1949 d1956)) (merge (merge d1963 d1970) (merge d1977 d1984))) (merge (merge (merge d1992 d1999) (merge d2007 d2015)) (merge (merge d2023 d2031) (merge d2039 (merge d2048 d2058))))))
+
+end Levels.Sweep.D1818
