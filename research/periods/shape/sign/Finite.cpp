@@ -79,9 +79,14 @@ void verify() {
         }
     }
     // Assertions are on the internal bounds, not the rounded display.
-    assert(all.count <= 8 && all.second <= 1e6L);
+#ifdef PERIODS_LONG_MOMENTS
+    assert(all.count <= 10 && all.second <= 3e5L && all.fourth <= 5e10L);
+    assert(near.second <= 3e5L && near.fourth <= 5e10L);
+#else
+    assert(all.count <= 8 && all.second <= 1e6L && all.fourth <= 1e12L);
     assert(near.second <= 1e6L && near.fourth <= 1e12L);
     assert(10 * octave.neg[0] <= -3 && 10 * octave.neg[1] <= -13);
+#endif
     check_flags();
     std::cout << "All finite bounds passed.\n";
 }

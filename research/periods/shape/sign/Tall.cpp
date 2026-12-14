@@ -137,7 +137,7 @@ void verify() {
         if (i % L == 0)
             std::cout << i / L << '\t' << Y[i] << '\t' << peak << '\t' << seconds() << std::endl;
     }
-    assert(peak <= 1e19L && late <= 1);
+    assert(peak <= 1e19L && late <= 1e-8L);
     std::cout << "Height tail bounds passed.\n";
 }
 } // namespace periods

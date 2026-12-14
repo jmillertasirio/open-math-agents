@@ -110,7 +110,7 @@ def check_inputs(path):
     print(f"All {len(mass):,} marked profiles passed.", flush=True)
 
 
-def run(work, tables=None, sanitize=False):
+def run(work, tables=None, sanitize=False, extended=False):
     def execute(name, cwd):
         binary = work / name
         args = [
@@ -133,6 +133,8 @@ def run(work, tables=None, sanitize=False):
                     "-D_GLIBCXX_ASSERTIONS",
                 ]
             )
+        if name == "Finite" and extended:
+            args.append("-DPERIODS_LONG_MOMENTS")
         args.extend([str(HERE / f"{name}.cpp"), "-o", str(binary)])
         if name != "Initial":
             args.extend(["-lmpfr", "-lgmp"])
@@ -145,7 +147,8 @@ def run(work, tables=None, sanitize=False):
         tables = work
     check_inputs(tables)
     execute("Finite", tables)
-    execute("Tall", work)
+    if not extended:
+        execute("Tall", work)
 
 
 if __name__ == "__main__":
@@ -157,9 +160,14 @@ if __name__ == "__main__":
     )
     parser.add_argument("--audit", type=Path, help="only check existing input tables")
     parser.add_argument("--sanitize", action="store_true", help="enable UBSan")
+    parser.add_argument(
+        "--extended",
+        action="store_true",
+        help="run the additional moment test down to 2^-124 alone",
+    )
     options = parser.parse_args()
     if options.audit:
         check_inputs(options.audit)
     else:
         with tempfile.TemporaryDirectory(prefix="period-sign-") as temp:
-            run(Path(temp), options.tables, options.sanitize)
+            run(Path(temp), options.tables, options.sanitize, options.extended)

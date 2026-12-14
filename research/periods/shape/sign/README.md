@@ -2,7 +2,7 @@
 
 **Proposed result for review.** The argument here gives $a(n+13)-a(n+12)>a(n+1)-a(n)$ for every sufficiently large $n$, for the binary period count [A005434](https://oeis.org/A005434). It uses estimates on paper and two computer-assisted bounds. The gap rule and the first progressions have Lean proofs. The estimates and the real-variable calculation have not been checked in Lean.
 
-The full conjecture asks for **every** $n\ge1$. The argument does not give an explicit starting index. The [finite checks](../README.md) and this argument leave the possibility of exceptions in between.
+The full conjecture asks for **every** $n\ge1$. This asymptotic argument gives no explicit starting index. The [discrete estimates](../discrete/README.md) and the [intermediate intervals](../range/README.md) give a separate route to an explicit cutoff.
 
 ## Main estimate
 
@@ -37,3 +37,11 @@ The script compiles three C++20 programs with GCC. It needs Python 3.11 or later
 The [octave summaries](octaves.tsv) and [height diagnostics](heights.tsv) contain the reference output with times removed. Decimal displays are approximate. The tests on internal enclosures certify lower bounds of $3/10$ and $13/10$ on the final octave. In the integer part the reference run counted 845,377,283 initial lists and 6,913,868,667 first crossings by prefix copies.
 
 For repeated runs, execute `Initial.cpp` in a scratch directory and give that directory to `verify.py --tables PATH`. Use `--audit PATH` to check the integer tables alone or `--sanitize` for additional runtime checks. The two real-valued programs use MPFR and directed machine arithmetic. They rely on the compile options in the script, particularly `-frounding-math` and `-ffp-contract=off`. Do not enable fast math or disable assertions.
+
+The explicit estimates also use a longer calculation on a different grid. Run
+
+```sh
+python3 verify.py --extended
+```
+
+Use the same optional `--tables PATH` and `--sanitize` switches. This mode checks just the additional unsigned moment bounds from [Section 6 of the sharper estimate](../discrete/Sharper.md). It covers 16,000 cells down to $2^{-124}$, and the comparison is on internal bounds. See [extended.tsv](extended.tsv) for the summaries without timings. The original run supplies the signed bounds and the height test.

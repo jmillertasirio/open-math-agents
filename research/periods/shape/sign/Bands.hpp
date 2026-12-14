@@ -4,9 +4,13 @@
 namespace periods {
 // Pairs of signed fields hold upper bounds on the negatives of the sums
 // in the note. Ordinary and marked counts are positive upper bounds.
-constexpr int B = 8, ranks = 24, horizon = 76, resolution = 224;
+constexpr int B = 8, ranks = 24;
+#ifdef PERIODS_LONG_MOMENTS
+constexpr int horizon = 124, resolution = 128, maxOrder = 240, divisor = 160;
+#else
+constexpr int horizon = 76, resolution = 224, maxOrder = 150, divisor = 128;
+#endif
 constexpr int stop = (horizon + 1) * resolution;
-constexpr int maxOrder = 150;
 constexpr R cap = 0x1p-210L;
 struct Risk {
     R count = 0, l[2] = {};
@@ -86,7 +90,7 @@ inline void precompute() {
     stride = offset(1.5L);
     top = 4 + stop / stride;
     assert(top + 4 <= maxOrder);
-    assert(scales[1].hi <= 1 + 1.L / 128);
+    assert(scales[1].hi <= addlo(1, divlo(1, divisor)));
     assert(scales[offset(5.5L)].hi <= 5.5L && offset(5.5L) >= 4 * stride);
     for (int i = 0; i <= stop; i++) {
         Boundary &c = edges[i];
