@@ -3,7 +3,7 @@
 Let $A(k)$ be the number of distinct period sets of binary words of length $k$. The proposed conclusion here is
 $$G_A(k)=A(k)-A(k-1)-A(k-12)+A(k-13)>0\qquad(2^{17}\le k\le2^{18}).$$
 
-Together with the [comparison from $2^{18}$](../bridge/README.md) and subsequent estimates, this gives a proposed proof for $k=n+13\ge131{,}072$. The [exact computation](../../compact/README.md) tests $14\le k\le8192$. **The remaining interval is $8193\le k\le131071$.** The [Lean theorems](../README.md) establish the progression decomposition. The estimates and code here require independent mathematical review.
+Together with the [comparison from $2^{18}$](../bridge/README.md) and subsequent estimates, this gives a proposed proof for $k=n+13\ge131{,}072$. The [exact computation](../../compact/README.md) tests $14\le k\le8192$. The [short](../bands/README.md) and [longer](../forest/README.md) comparisons join those ranges at 131,072. The [Lean theorems](../README.md) establish the progression decomposition. The estimates and code here require independent mathematical review.
 
 ## The calculation
 

@@ -99,15 +99,19 @@ struct Term {
 };
 using Pivot = array<vector<Term>, G>;
 // For 33 and above, one may solve for the last prefix modulo the step d.
-void pivot(const Core &u, const Pivot &a) {
+void pivot(const Core &u, const Pivot &a, I ceiling) {
     const I d = u.d;
     I order = 1 + (I(1) << (u.f - 1)), two = (d <= 128 && d % 11) ? d : max(order, d / 11);
     for (int i = max(low, lookup(16 * d)); i <= last; i++) {
         I n = counts::rows[i].n;
+        if (ceiling && n < (ceiling + 1) * d)
+            continue;
         array<I, W + 1> multiplicity{};
         array<int, W + 1> row{};
         for (int k = 0; k <= W; k++) {
             I m = (n - d) * W / ((d + 1) * W + d * k);
+            if (ceiling)
+                m = min(m, (n - d * (ceiling + 1)) * W / (W + d * k));
             multiplicity[k] = max(2 + 2 * (m / two), 1 + m / order);
             row[k] = lookup(m);
         }
@@ -134,7 +138,7 @@ void pivot(const Core &u, const Pivot &a) {
             tail[i] += price;
     }
 }
-void charge(const Core &u) {
+void charge(const Core &u, I ceiling = 0) {
     const int f = u.f;
     const I d = u.d;
     assert(1 <= f && f <= F && d >= (I(1) << f) && d <= cut[D - 1]);
@@ -174,7 +178,7 @@ void charge(const Core &u) {
             }
     }
     if (remove)
-        pivot(u, z);
+        pivot(u, z, ceiling);
 }
 // Convolution with the number of choices for up to three output positions.
 void add(Z &x, const Z &b, const Z &r) {

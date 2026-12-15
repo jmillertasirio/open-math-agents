@@ -180,7 +180,21 @@ void run() {
         assert(v.n == n);
         values.push_back({v.total[0], v.total[1], v.total[2], v.total[3], fixed(n, all)});
     }
+#ifdef HIGH_POWERS
+    std::vector<std::array<R, 6>> extra;
+    for (I n : grid) {
+        if (n > 8192)
+            break;
+        const Row &v = rows[pos(n)];
+        assert(v.n == n && v.depth >= 5);
+        std::array<R, 6> entry;
+        std::copy_n(v.total.begin(), 6, entry.begin());
+        extra.push_back(entry);
+    }
+    checkpoint::save("powers.bin", extra);
+#else
     checkpoint::save("cap.bin", values);
+#endif
     std::cout << values.size() << " cutoffs, " << I(rows[small].total[0]) << " lists through "
               << small << "\n";
 }

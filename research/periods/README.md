@@ -6,7 +6,7 @@ $$a(n+1)-a(n)<a(n+13)-a(n+12)\qquad(n\ge1),$$
 
 where $a(k)$ counts distinct sets of periods of length-$k$ binary words. Two words with the same set count once.
 
-**The general inequality remains open here.** The recurrence and the implication from the two proposed bounds hold at all lengths. The finite certificate verifies the inequality and both bounds in Lean for every $1\le n\le307$. It also proves $a(320)=10\,419\,223$. A separate C++ experiment tests the three inequalities through $n=2035$ and gives $a(2048)=1\,850\,650\,044\,012$.
+**[A proposed computer-assisted proof](shape/Argument.md) now covers every index.** Independent review is needed, particularly for the estimates and the computations outside Lean. The recurrence and the implication from the two proposed bounds hold at all lengths. The finite certificate verifies the inequality and both bounds in Lean for every $1\le n\le307$. It also proves $a(320)=10\,419\,223$. A separate C++ experiment tests the three inequalities through $n=2035$ and gives $a(2048)=1\,850\,650\,044\,012$.
 
 A [blocked calculation](compact/README.md) tests the original inequality and both sufficient conditions through $n=8179$. It gives $a(8192)=213\,685\,862\,646\,078\,382$ and a final gap of 2,406,400,498,252.
 
@@ -22,7 +22,7 @@ A [discrete argument for large indices](shape/beyond/README.md) gives a second r
 $$\Phi(k/2)<H(k)<a(k)-\Phi(k/2),\qquad \Phi(x)=\sum_{j\ge0}\frac{x^j}{j!\,2^{\binom j2}},$$
 holds at every $k\ge448$ and fails at 447.
 
-A [supplement on progressions](shape/README.md) gives a different exact formula in Lean and an independent count through length 1,024. A [proposed proof for sufficiently large indices](shape/sign/README.md) uses mathematical estimates and two finite calculations on intervals. The [discrete estimates](shape/discrete/README.md), [intermediate calculation](shape/range/README.md) and [window bounds](shape/window/README.md) reach $k=n+13\ge2^{24}$. The [next six doublings](shape/bridge/README.md) and [calculation from 131,072](shape/near/README.md) bring the proposed cutoff down to $2^{17}$. This leaves $8193\le k<2^{17}$ between the exact test and the proposed bound. The analytic estimates are separate from the Lean certificates.
+A [supplement on progressions](shape/README.md) gives a different exact formula in Lean and an independent count through length 1,024. A [proposed proof for sufficiently large indices](shape/sign/README.md) uses mathematical estimates and two finite calculations on intervals. The [discrete estimates](shape/discrete/README.md), [intermediate calculation](shape/range/README.md) and [window bounds](shape/window/README.md) reach $k=n+13\ge2^{24}$. The [next six doublings](shape/bridge/README.md) and [calculation from 131,072](shape/near/README.md) bring the proposed cutoff down to $2^{17}$. The [comparison from 8,193](shape/bands/README.md) and [comparison from 53,249](shape/forest/README.md) join the exact test to this bound. The analytic estimates are separate from the Lean certificates.
 
 The [Lean reduction for the fifth moment](shape/Tall.md) replaces a counting estimate for long lists by numerical inequalities. It proves that when the square of the number of gaps is at least 64 times the length, one run contains at least $31/32$ of all gaps on any nonempty legal list.
 

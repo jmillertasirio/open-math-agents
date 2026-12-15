@@ -3,7 +3,7 @@
 Let $A(k)$ count the distinct sets of periods of length-$k$ binary words. The proposed result on this interval is
 $$G_A(k)=A(k)-A(k-1)-A(k-12)+A(k-13)>0\qquad(2^{18}\le k\le 2^{24}).$$
 
-The [next interval](../window/README.md) starts at $2^{24}$. The [preceding comparison](../near/README.md) starts at $2^{17}$. The [exact count](../../compact/README.md) verifies $14\le k\le8192$. The [overview](../README.md) lists the remaining interval. The [Lean results](../README.md) establish the underlying progression formulas. The estimates below are a mathematical argument with finite calculations and need separate review.
+The [next interval](../window/README.md) starts at $2^{24}$. The [preceding comparison](../near/README.md) starts at $2^{17}$. The [exact count](../../compact/README.md) verifies $14\le k\le8192$. The [overview](../Argument.md) explains how the estimates join. The [Lean results](../README.md) establish the underlying progression formulas. The estimates below are a mathematical argument with finite calculations and need separate review.
 
 ## Reading the comparison
 

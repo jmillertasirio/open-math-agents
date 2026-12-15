@@ -4,7 +4,7 @@ The [original inequality](../README.md) asks whether
 
 $$G(k)=A(k)-A(k-1)-A(k-12)+A(k-13)>0,\qquad k=n+13,\quad n\ge1.$$
 
-Here $A(m)$ counts **distinct** sets of periods of length-$m$ binary words, and $A(0)=1$. The C++ calculation in this directory gives $G(k)>0$ through $k=8192$, or $n=8179$. It also tests both sufficient conditions in the [Lean reduction](../Count.lean). The general conjecture remains open in this work. The Lean certificate covers $n\le307$.
+Here $A(m)$ counts **distinct** sets of periods of length-$m$ binary words, and $A(0)=1$. The C++ calculation in this directory gives $G(k)>0$ through $k=8192$, or $n=8179$. It also tests both sufficient conditions in the [Lean reduction](../Count.lean). A [proposed proof for all lengths](../shape/Argument.md) continues beyond this calculation. The Lean certificate covers $n\le307$.
 
 | Output | Value at the last length |
 |---|---:|
