@@ -18,6 +18,40 @@ STATEMENT = "1389c5f47bb186ac07ed8b191a174835abb1f9574a8a3343a32ec71f6d18cb3a"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
+def sharp_example(n, out):
+    limit = n - 13
+    extra = ""
+    names = ["sharp"]
+    if limit >= 267:
+        extra = """
+theorem at267 :
+    gapAt 267 = 7890 ∧ quarter 267 = 7729 ∧ 48 * gapAt 267 + 1 = 49 * quarter 267 :=
+  exceptional (sharp 267 (by decide) (by decide))
+
+theorem tooLarge : ¬ (∀ n : ℕ, 1 ≤ n → 49 * quarter n ≤ 48 * gapAt n) := by
+  intro h
+  have x := h 267 (by decide)
+  have y := at267.2.2
+  omega
+"""
+        names += ["at267", "tooLarge"]
+    name = f"Extrema{n}"
+    text = f"""import Range{n}
+import Sharp
+
+namespace PeriodCertificate.Example{n}
+set_option maxRecDepth 8192
+set_option maxHeartbeats 12000000
+
+theorem sharp : ∀ n : ℕ, 1 ≤ n → n ≤ {limit} → sharpBounds n (gapAt n) (quarter n) :=
+  sharp_sound weight_ok checked (by decide +kernel)
+{extra}
+end PeriodCertificate.Example{n}
+"""
+    (out / f"{name}.lean").write_text(text)
+    return name, [f"PeriodCertificate.Example{n}.{s}" for s in names]
+
+
 def verify(repo, out, limit, jobs, budget):
     project = repo / ".oma" / "formal-conjectures"
     if not (project / ".lake").is_dir():
@@ -52,14 +86,15 @@ def verify(repo, out, limit, jobs, budget):
     (out / "OMAStatements").mkdir()
     (out / f"{statement}.lean").write_bytes(data)
     build(statement, strict=False)
-    for name in ["Count", "Check", "Chunks", "Sound", "Bands"]:
+    for name in ["Count", "Check", "Chunks", "Sound", "Bands", "Sharp"]:
         shutil.copyfile(HERE / f"{name}.lean", out / f"{name}.lean")
         build(name)
 
     names = ["OMA.MarkedBorders." + j for j in ("border_count", "grouped", "unique", "jump", "bands")]
     names += ["OMA.R_oeis_a005434_R2.main", "PeriodCertificate.count",
-              "PeriodCertificate.verified", "PeriodCertificate.verifiedBands"]
-    imports = ["Bands"]
+              "PeriodCertificate.verified", "PeriodCertificate.verifiedBands",
+              "PeriodCertificate.sharp_sound", "PeriodCertificate.exceptional"]
+    imports = ["Bands", "Sharp"]
     if limit:
         N = limit + 13
         groups = generate(N, out, target=budget)
@@ -68,7 +103,10 @@ def verify(repo, out, limit, jobs, budget):
         with ThreadPoolExecutor(max_workers=jobs) as pool:
             list(pool.map(build, groups))
         build(f"Range{N}")
-        imports = [f"Range{N}"]
+        example, new_names = sharp_example(N, out)
+        build(example)
+        imports = [example]
+        names += new_names
         names += [f"PeriodCertificate.Example{N}." + j for j in ("result", "last", "both")]
 
     audit = out / "Audit.lean"

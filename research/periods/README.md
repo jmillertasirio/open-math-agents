@@ -6,15 +6,15 @@ $$a(n+1)-a(n)<a(n+13)-a(n+12)\qquad(n\ge1),$$
 
 where $a(k)$ counts distinct sets of periods of length-$k$ binary words. Two words with the same set count once.
 
-**The general inequality remains open here.** The recurrence and the implication from the two proposed bounds hold at all lengths. The finite certificate verifies the inequality and both bounds in Lean for every $1\le n\le256$. It also proves $a(269)=4\,100\,569$. A separate C++ experiment tests the three inequalities through $n=2035$ and gives $a(2048)=1\,850\,650\,044\,012$.
+**The general inequality remains open here.** The recurrence and the implication from the two proposed bounds hold at all lengths. The finite certificate verifies the inequality and both bounds in Lean for every $1\le n\le307$. It also proves $a(320)=10\,419\,223$. A separate C++ experiment tests the three inequalities through $n=2035$ and gives $a(2048)=1\,850\,650\,044\,012$.
 
 A [blocked calculation](compact/README.md) tests the original inequality and both sufficient conditions through $n=8179$. It gives $a(8192)=213\,685\,862\,646\,078\,382$ and a final gap of 2,406,400,498,252.
 
-A [new table](shape/spectrum/README.md) separates steps 1 through 31 at every length through 8,192. The ratio of the four-term difference to the quarter-length count has a unique minimum of $7890/7729$ at $k=280$ in this finite range.
+A [new table](shape/spectrum/README.md) separates steps 1 through 31 at every length through 8,192. The ratio of the four-term difference to the quarter-length count has a unique minimum of $7890/7729$ at $k=280$ in this finite range. [Sharp.lean](Sharp.lean) and the certificate prove both extrema through $k=320$. The stronger inequality $48G_a(k)\ge49a(\lfloor(k-1)/4\rfloor)$ fails by exactly one at $k=280$, and Lean proves that this disproves the stronger universal claim.
 
 A [weighted calculation](compact/Weighted.md) gives the sum of the signs of proper borders at every length through 7,680. It assigns a positive sign to an even length and a negative sign to an odd length. At each length from 2 to 7,680 the sum is strictly between zero and the number of period sets.
 
-A [supplement on progressions](shape/README.md) gives a different exact formula in Lean and an independent count through length 1,024. A [proposed proof for sufficiently large indices](shape/sign/README.md) uses mathematical estimates and two finite calculations on intervals. The [discrete estimates](shape/discrete/README.md), [intermediate calculation](shape/range/README.md) and [window bounds](shape/window/README.md) give an explicit proposed cutoff of $k=n+13\ge2^{24}$. This leaves $8193\le k<2^{24}$ between the exact test and the proposed bound. The analytic estimates are separate from the Lean certificates.
+A [supplement on progressions](shape/README.md) gives a different exact formula in Lean and an independent count through length 1,024. A [proposed proof for sufficiently large indices](shape/sign/README.md) uses mathematical estimates and two finite calculations on intervals. The [discrete estimates](shape/discrete/README.md), [intermediate calculation](shape/range/README.md) and [window bounds](shape/window/README.md) reach $k=n+13\ge2^{24}$. The [next six doublings](shape/bridge/README.md) and [calculation from 131,072](shape/near/README.md) bring the proposed cutoff down to $2^{17}$. This leaves $8193\le k<2^{17}$ between the exact test and the proposed bound. The analytic estimates are separate from the Lean certificates.
 
 ## How the reduction works
 
@@ -60,15 +60,15 @@ Use this branch's repository at base [4d614dff](https://github.com/lefttosolve2/
 ```sh
 python3 verify.py --limit 0
 python3 verify.py
-python3 verify.py --limit 256 --jobs 2
+python3 verify.py --limit 307 --jobs 2 --budget 4600
 ```
 
-The first command checks the general results. The default is a shorter end-to-end example through $n=27$. The full example is CPU and memory intensive. Allow several hours on a workstation and roughly 10 GiB per simultaneous checker for the largest groups, in addition to the operating system. Use `--jobs 1` to minimize concurrent memory, or reduce `--budget` to split heavier checks into more parts. Generated files stay in a temporary directory.
+The first command checks the general results. The default is a shorter end-to-end example through $n=27$. The full example is CPU and memory intensive. Allow several hours on a workstation and at least 12 GiB per simultaneous checker for the largest groups, in addition to the operating system. Use `--jobs 1` to minimize concurrent memory, or reduce `--budget` to split heavier checks into more parts. Generated files stay in a temporary directory.
 
-* [generate.py](generate.py) supplies untrusted candidate values, an index and a proposed decomposition of the checks. The full run has 57,102 states in 4,624 rows.
+* [generate.py](generate.py) supplies untrusted candidate values, an index and a proposed decomposition of the checks. The full run has 105,256 states in 8,020 rows. It splits 1,669 segments into 167 groups with the stated budget.
 * [Check.lean](Check.lean) checks every referenced mask, interval, weight and recurrence value by kernel arithmetic. A row stores counts in 48-bit fields. The indexing function can be arbitrary because the checker compares the stored key with the requested one.
 * [Sound.lean](Sound.lean) proves the meaning of a successful check by induction. [Chunks.lean](Chunks.lean) supports splitting long rows. [Bands.lean](Bands.lean) checks both bounds for any function obeying the recurrence.
-* [verify.py](verify.py) pins the [statement file](../../statements/oeis-a005434.lean) by its SHA-256 digest. Lean warns when compiling the upstream problem placeholder. The audit checks that the resulting theorems use only `propext`, `Classical.choice` and `Quot.sound`. The generated conclusions are `PeriodCertificate.Example269.result`, `.both` and `.last`.
+* [verify.py](verify.py) pins the [statement file](../../statements/oeis-a005434.lean) by its SHA-256 digest. Lean warns when compiling the upstream problem placeholder. The audit checks that the resulting theorems use only `propext`, `Classical.choice` and `Quot.sound`. The generated conclusions are `PeriodCertificate.Example320.result`, `.both` and `.last` for the original comparisons and the last count. The new conclusions `.sharp`, `.at267` and `.tooLarge` check the sharp bounds, the exceptional gap and the failure of the stronger conjecture. An end-to-end run audits 17 declarations.
 
 ## Reproduce the numerical experiment
 

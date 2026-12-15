@@ -3,7 +3,7 @@
 **Proposed result.** For the number $A(k)$ of distinct binary period sets,
 $$A(k)-A(k-1)-A(k-12)+A(k-13)>0\quad\text{throughout}\quad 2^{24}\le k\le2^{36}.$$
 
-Together with the [previous interval](../range/README.md) and the [large-index estimate](../discrete/README.md), this gives a proposed proof for every $k=n+13\ge16{,}777{,}216$. The [exact test](../../compact/README.md) covers $k\le8192$. **The interval $8193\le k<2^{24}$ remains open in this work.** This is a mathematical argument with finite calculations. The [Lean proofs](../README.md) establish the progression identities separately. The estimates here still need mathematical review.
+Together with the [previous interval](../range/README.md) and the [large-index estimate](../discrete/README.md), this gives a proposed proof for every $k=n+13\ge16{,}777{,}216$. The [exact test](../../compact/README.md) covers $k\le8192$. The [next comparison](../bridge/README.md) extends the estimates to smaller lengths. The [overview](../README.md) lists the remaining interval. This is a mathematical argument with finite calculations. The [Lean proofs](../README.md) establish the progression identities separately. The estimates here still need mathematical review.
 
 ## Why the cutoff changes
 

@@ -10,8 +10,12 @@ sys.path.insert(0, str(SHAPE / "window"))
 from forms import expand, placements  # noqa: E402
 
 
-def independent(limit):
-    """Signed multiplicities keyed by a tuple of weights in decreasing order."""
+def independent(limit, *, unrestricted=False):
+    """Return multiplicities indexed by decreasing tuples of weights.
+
+    By default impose the forbidden equalities by inclusion and exclusion.
+    With unrestricted=True keep a positive upper count of all choices.
+    """
     result = [Counter() for _ in range(limit + 1)]
 
     def visit(d, gaps, weights, edges):
@@ -63,7 +67,7 @@ def independent(limit):
         if 2 * d <= limit:
             # Copy through P and choose one more old prefix (possibly zero).
             banned = edges
-            if gaps and gaps[0][2]:
+            if not unrestricted and gaps and gaps[0][2]:
                 banned |= 1 << (len(weights) - 1)
             head = (d, (*weights, 1), True)
             visit(2 * d, (head, *gaps), (*(2 * x for x in weights), 1), banned)

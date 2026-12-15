@@ -6,7 +6,7 @@ Let $A(k)$ count distinct binary period sets, $G_f(k)=f(k)-f(k-1)-f(k-12)+f(k-13
 
 For $14\le k\le8192$ the smallest and largest values of $G_A(k)/w(k)$ are
 $$\frac{7890}{7729}\quad(k=280),\qquad \frac{548}{155}\quad(k=89).$$
-Both occur only once in this range. At $k=280$ the stronger guess $48G_A\ge49w$ fails by exactly one. At every other tested point $48G_A>49w$. These are finite statements. The unrestricted Rowland inequality only asks for $G_A>0$ and remains open in this work.
+Both occur only once in this range. At $k=280$ the stronger guess $48G_A\ge49w$ fails by exactly one. At every other tested point $48G_A>49w$. The [Lean certificate](../../README.md) checks both bounds and the two equality cases through $k=320$. It proves that at $n=267$ the gap is exactly 7,890 and the quarter-length count is 7,729. In particular Lean disproves the stronger universal inequality. The longer comparison here uses the full C++ table. The unrestricted Rowland inequality only asks for $G_A>0$ and remains open in this work.
 
 Steps four and five illustrate why signed combinations help. Among the 4,097 arguments $4096\le k\le8192$, the following bounds hold for the contribution $G_f(k)/w(k)$. The [file of extrema](extrema.tsv) gives the locations, with the values rounded outwards to millionths.
 
