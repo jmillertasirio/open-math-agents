@@ -9,6 +9,7 @@ $$a(n+1)-a(n)<a(n+13)-a(n+12)\qquad(n\ge1).$$
 * [Lean](Margin.lean) proves the exact formulas at every length. It verifies that two explicit bounds would imply the conjecture.
 * [The asymptotic argument](Asymptotics.md) isolates a parity statistic that controls the individual signs. A [transfer to real series](Transfer.md) and [bounds on those series](sign/README.md) give a proposed proof of the inequality for all sufficiently large indices. The analytic estimates have not been formalized.
 * [Discrete sign bounds](discrete/README.md) give a proposed proof for the signs of proper borders at every length from two onwards. They lead to an explicit bound for Rowland's inequality. [The intermediate calculation](range/README.md) and [the window bounds](window/README.md) reach $n+13\ge 2^{24}$. The [six doublings to that point](bridge/README.md) and [one more doubling](near/README.md) lower the proposed cutoff to $2^{17}$. The [exact test](../compact/README.md) covers $n+13\le8192$. The interval $8193\le n+13\le131071$ is still open here.
+* The [signed expansion](Projection.md) has a Lean proof for arbitrary steps and lengths. The proof identifies the precise coefficient that must be positive, including the signs that remove equal neighbouring prefix choices.
 * The [table of steps 1 through 31](spectrum/README.md) gives the individual counts at each length through 8,192. It also gives a signed formula using independent prefix choices at an arbitrary step, and a faster way to generate the age table.
 * [The numerical check](audit.py) tests both bounds and the original inequality through $n=2035$. The [Lean certificate](../README.md) proves the original inequality through $n=307$.
 
@@ -78,7 +79,7 @@ python3 audit.py
 python3 audit.py --regenerate
 ```
 
-The first command checks the hash of the upstream statement, compiles 13 proof modules in an empty temporary directory and checks 134 axiom reports against `propext`, `Classical.choice` and `Quot.sound`. The `--replay` option also runs `leanchecker` on each module. The upstream statement is a problem declaration. The checked proof dependencies exclude its placeholder.
+The first command checks the hash of the upstream statement, compiles 25 proof modules in an empty temporary directory and checks 243 axiom reports against `propext`, `Classical.choice` and `Quot.sound`. The `--replay` option also runs `leanchecker` on each module. The upstream statement is a problem declaration. The checked proof dependencies exclude its placeholder.
 
 The second command checks the hash of [the previous length counts](../results.tsv), builds $T_1,T_2,T_3$ by summing starts, and compares both ways of computing the differences. It also generates all 141,203 gap lists through length 72 directly and compares counts, starts, heights and sums of border signs. Use `--direct 96` for a longer enumeration.
 

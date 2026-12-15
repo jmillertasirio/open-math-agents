@@ -26,7 +26,7 @@ For example, keeping steps four and five together reduces the worst loss in this
 
 ## Independent marks
 
-Here is a signed expansion that works at any step. A tail $L$ has total length $m$. Write $U_L$ for the set of its prefix sums, including zero and $m$. Define
+The [Lean proof](../Projection.md) establishes the signed expansion for every step, with a finite cutoff that can cover any desired range of coefficients. A tail $L$ has total length $m$. Write $U_L$ for the set of its prefix sums, including zero and $m$. Define
 $$P_L(z)=\sum_{u\in U_L}z^u.$$
 For each $d$ we give integers $b_{d,\lambda}$ with $\lambda$ a tuple of positive weights adding to $d-1$. The generating function for the progression starts is
 $$

@@ -13,6 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PARENT = ("Count", "Check", "Sound")
 LOCAL = "Foundation Chain Family Twin Frame Tracks Seed Leading Tiny Margin".split()
+LOCAL += "Script Lifting Weights Projection Template Labels Links Contraction Signed Coefficients Series Changes".split()
 STATEMENT = "1389c5f47bb186ac07ed8b191a174835abb1f9574a8a3343a32ec71f6d18cb3a"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 

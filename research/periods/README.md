@@ -10,6 +10,8 @@ where $a(k)$ counts distinct sets of periods of length-$k$ binary words. Two wor
 
 A [blocked calculation](compact/README.md) tests the original inequality and both sufficient conditions through $n=8179$. It gives $a(8192)=213\,685\,862\,646\,078\,382$ and a final gap of 2,406,400,498,252.
 
+A [signed formula proved in Lean](shape/Projection.md) gives the exact count by independent prefix choices for any length. Each step $d$ uses at most $\lfloor\log_2 d\rfloor$ choices per term. The proof identifies the exact coefficient whose positivity is equivalent to the conjecture at a given index.
+
 A [new table](shape/spectrum/README.md) separates steps 1 through 31 at every length through 8,192. The ratio of the four-term difference to the quarter-length count has a unique minimum of $7890/7729$ at $k=280$ in this finite range. [Sharp.lean](Sharp.lean) and the certificate prove both extrema through $k=320$. The stronger inequality $48G_a(k)\ge49a(\lfloor(k-1)/4\rfloor)$ fails by exactly one at $k=280$, and Lean proves that this disproves the stronger universal claim.
 
 A [weighted calculation](compact/Weighted.md) gives the sum of the signs of proper borders at every length through 7,680. It assigns a positive sign to an even length and a negative sign to an odd length. At each length from 2 to 7,680 the sum is strictly between zero and the number of period sets.
