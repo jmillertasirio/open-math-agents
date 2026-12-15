@@ -59,9 +59,9 @@ The main lower bound before the errors is $3\Phi(k/8)$ since each $C_\pm$ is eva
 ## Consequence for proper borders
 
 Let $H(n)$ be the sum of $(-1)^v$ over proper borders $v$ and all period sets at length $n$, including $v=0$ and excluding $v=n$. The same estimates give
-$
+$$
 \min(H(n),A(n)-H(n))>\Phi(n/2)\qquad(n>2^{32}).
-$
+$$
 
 Through $2^{60}$ this follows directly from the [pointwise calculation](../discrete/Proper.md) and the last two columns of [its table](../discrete/bounds.tsv). Their denominator $\Phi(\lfloor(n-1)/2\rfloor+2)$ is greater than $\Phi(n/2)$.
 
@@ -70,6 +70,8 @@ For an independent bound at $n\ge2^{34}$, the lists starting free contribute exa
 Each remaining list can subtract at most $h$ from either sum. Count these lists with one of their $h$ positive prefixes distinguished. With $k=4n$ this is exactly the situation of [the fixed equation bound](../range/Prices.md#3-many-switches-or-a-large-step) $R^=(4,2,1)$ with the chosen prefix having coefficient zero. The list has step at least two and satisfies the equation that its length equals $n$. The scale $\Phi(k/8)$ is now $\Phi(n/2)$.
 
 For $2^{34}\le n\le2^{94}$ use the intermediate calculation at the corresponding 60 levels. The cost is below $0.26$ on all levels and below $0.04$ for $n\ge2^{40}$, using the level beginning at $2^{42}$ for $k=2^{42}$. For $n\ge 2^{94}$ use the uniform calculation above. The cost there is below $10^{-7}$. This establishes the desired continuation and gives $0<H(n)<A(n)$ for every $n\ge2$ together with the finite pointwise calculation.
+
+The [uniform calculation](../uniform/README.md) supplies stronger cumulative estimates and uses this same fixed-length argument above $2^{60}$. It lowers the starting point for the displayed inequality to 448.
 
 ## Verification
 

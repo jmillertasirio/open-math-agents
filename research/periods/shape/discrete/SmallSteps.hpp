@@ -56,13 +56,15 @@ inline I saved(int r, bool free) {
         return Unit - Unit / fib[r - 1];
     return Unit - 2 * Unit / fib[r];
 }
-inline Mass pattern(I n, const Pattern &t) {
+// A separate sign calculation can cover the proper marks on free tails of step two.
+inline Mass pattern(I n, const Pattern &t, bool forcedTail = false) {
     int d = t.coeff[0], j = t.slots;
+    assert(!forcedTail || (d == 2 && j == 1));
     Mass cost{};
     for (int r = 0; r <= Age; r++)
         for (int mode = 0; mode <= (r ? 1 : 0); mode++) {
             const bool free = mode != 0;
-            if (d == 2 && j == 0 && free)
+            if (d == 2 && (j == 0 || forcedTail) && free)
                 continue;
             auto use = [&](int l, I denominator) {
                 int b = pos(I(Big(n - d) * Unit / denominator));

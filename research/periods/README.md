@@ -18,7 +18,9 @@ A [new table](shape/spectrum/README.md) separates steps 1 through 31 at every le
 
 A [weighted calculation](compact/Weighted.md) gives the sum of the signs of proper borders at every length through 7,680. It assigns a positive sign to an even length and a negative sign to an odd length. At each length from 2 to 7,680 the sum is strictly between zero and the number of period sets.
 
-A [discrete argument for large indices](shape/beyond/README.md) gives a second route to Rowland's inequality for $k\ge 2^{96}$. It also gives a proposed proof that the excess of even over odd proper borders and its difference from the total count both exceed $\Phi(k/2)$ for $k>2^{32}$, where $\Phi(x)=\sum_{j\ge0}x^j/(j!\,2^{\binom j2})$.
+A [discrete argument for large indices](shape/beyond/README.md) gives a second route to Rowland's inequality for $k\ge2^{96}$. A [sharper estimate for proper borders](shape/uniform/README.md) gives the exact starting point for another bound. Let $H(k)$ count even proper borders minus odd proper borders over the distinct period sets. Then the proposed inequality
+$$\Phi(k/2)<H(k)<a(k)-\Phi(k/2),\qquad \Phi(x)=\sum_{j\ge0}\frac{x^j}{j!\,2^{\binom j2}},$$
+holds at every $k\ge448$ and fails at 447.
 
 A [supplement on progressions](shape/README.md) gives a different exact formula in Lean and an independent count through length 1,024. A [proposed proof for sufficiently large indices](shape/sign/README.md) uses mathematical estimates and two finite calculations on intervals. The [discrete estimates](shape/discrete/README.md), [intermediate calculation](shape/range/README.md) and [window bounds](shape/window/README.md) reach $k=n+13\ge2^{24}$. The [next six doublings](shape/bridge/README.md) and [calculation from 131,072](shape/near/README.md) bring the proposed cutoff down to $2^{17}$. This leaves $8193\le k<2^{17}$ between the exact test and the proposed bound. The analytic estimates are separate from the Lean certificates.
 

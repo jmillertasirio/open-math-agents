@@ -21,6 +21,10 @@ For comparison, the [exact test](../../compact/README.md) goes through $k=8192$.
 
 [The fifth moment argument](../beyond/Height.md) separates lists with one very long run. With the finite estimates above and the [unsigned envelopes](../range/Envelope.md), it gives another [continuation of the cumulative signs](../beyond/Signs.md) with a lower multiplier of one from $2^{32}$. [The same calculation](../beyond/README.md) gives Rowland's inequality from $2^{96}$ and a pointwise lower bound for both proper sums at $n>2^{32}$. This route avoids the estimates on the real generating functions.
 
+### Sharper sign bounds
+
+[The uniform calculation](../uniform/README.md) feeds the improved cumulative estimates from the [bridge](../bridge/Charges.md) back into the induction here. It gives starting points for eight inequalities and a further check on the proper signs. In particular $H(n)>\Phi(n/2)$ holds from 448 onwards and fails at 447.
+
 ## Reproduction
 
 Run these checks from this directory. Use Python 3.11 or later and GCC with extended binary precision and directed rounding for `long double`. The reference system was Linux on x86-64. Keep runtime assertions enabled.
