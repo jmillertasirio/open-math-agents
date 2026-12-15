@@ -1,0 +1,45 @@
+last_start	100000000
+table_limit	101000000
+even_practical	7335048
+starts	99999996
+rising	28386710
+even	49999998
+even_rising	24995223
+P	1605726
+P_rising	704447
+max_rises	15	24766900
+max_rises_even	15	24766900
+max_rises_P	14	24767226
+max_q_minus_n	3572	82294020
+max_peak_minus_n	5306	85911232
+max_peak	100000350	99998176
+max_final_q	100000480	99999790
+max_q_over_n_from_4096	4544	4296
+max_landing_over_n_from_4096	2200	4098
+max_peak_over_n_P_from_4096	5886	5550
+max_landing_over_n_P_from_4096	2944	5550
+frequency	0	71613286
+frequency	1	15565244
+frequency	2	7242580
+frequency	3	3296190
+frequency	4	1370120
+frequency	5	552456
+frequency	6	217114
+frequency	7	86396
+frequency	8	33281
+frequency	9	14278
+frequency	10	5481
+frequency	11	1968
+frequency	12	883
+frequency	13	386
+frequency	14	196
+frequency	15	137
+example	24766900	24767226	24767334	24767550	24768030	24768270	24768342	24768822	24769134	24769350	24769650	24769962	24770034	24770070	24770250	24770502	12385252
+split_checks	1605694
+extra_starts	5
+components	62087
+max_squared_gap_over_x	12100	1122
+max_split_gap	3062	96287706
+max_end_over_start	1280	1110
+widest_component	28010	76298598
+last_endpoint	100000352	99998010
