@@ -13,6 +13,8 @@ $$
 $$
 In particular the same bound with $h+9$ to order $0\le j\le5$ holds with $2^{47}$ replaced by $2^{7+8j}$. This follows by dividing by $256^{5-j}$.
 
+The [finite reduction in Lean](../Tall.md) supplies the induction on lists. Its numerical hypotheses are verified below, using the same majorant for the fifth moment and the unweighted count. The estimates on functions and series are separate from the Lean proof.
+
 For $N\le 2^{96}$ the last row of [the cumulative envelopes](../range/envelope.tsv) gives (1) with $2^{46}$ in place of $2^{47}$. Expand $(247+(h+9))^5$ and use the bounds for each power in the row. We prove (1) for larger **integer** $N$ by strong induction. Monotonicity of the right side handles all real arguments in between. The estimate for very tall lists in Section 3 uses the induction hypothesis only for lengths strictly less than $N$.
 
 ## 1. Scale and run estimates
@@ -39,11 +41,11 @@ Remove the first run of $l\ge1$ copies of a gap $p$. Below this run let the leng
 Two useful ways to bound the number of restorations through length $n$ are as follows.
 
 * If $S$ is a cumulative bound on the weights of the old lists, a fresh run contributes at most $\sum_{u\ge1}S((n-lu)/(l+1))$, setting $S$ to zero at negative arguments. For a nondecreasing bound replace the sum by the integral over $0\le u\le n/l$. This sends $e_j(n)$ to $(2/(l+1))^j e_{j+1}(n)/l$. It sends $\Phi(n)$ to at most $\frac{l+1}{2l}\Phi(2n/(l+1))$.
-* For a switch, enumerate the eligible positions in increasing order starting from $i=1$. For $h\le1$ there are none. Otherwise the position at $i$ includes the first gap $q$ and at least $i$ further gaps. Thus $p\ge q+i(m-q)/(h-1)$ by the ordering of the gaps, and $p>m-q$. Minimizing the larger of the two bounds gives $p/m\ge1/(2-i/(h-1))$. The number fitting through $n$ is therefore bounded by
+* For a switch there are at most $h$ possible prefixes and $m\le 2n/(l+2)$. In the case $l=1$ use [the finer count by prefix position](../Tall.md#2-numerical-functions-for-the-short-lists). For $b=128$ the number of switches is at most
   $$
-  (h-1)\int_0^1 {\bf1}_{m(1+l/(2-v))\le n}\,dv
+  \frac{h}{b}\sum_{j=0}^{b-1}\mathbf1_{m\le (2b-j)n/(3b-j)}.
   $$
-  for $h\ge2$, by comparison with the right endpoint sum.
+  The stated bound follows with $h$ in place of $h-1$ and also covers $h=0$.
 
 ## 2. Heights below $8\sqrt N$
 
@@ -55,12 +57,13 @@ $$
 $$
 Indeed the old lengths are at most $N/2$. At all arguments through $N/2$ the multiplier on $\Phi$ can be taken at most $2^{-1/8}G$, using the stronger base bound at lengths through $2^{96}$.
 
-For a switched singleton use $h-1\le8\sqrt N$ for the old lists that occur, then use (1) at each input cutoff. Since $\log(1+1/(2-v))\ge\log(3/2)+v/6$ with natural logarithms, the cost is at most
+For a switched singleton use $h\le8\sqrt N$ for the old lists that occur, then use (1) at each input cutoff from Section 1. The relative cost is at most
 $$
-8\sqrt N(257/256)^5(3/2)^{-A}\frac6A <0.035,
-\qquad A=x-\log_2(x+2).
+\frac{8\sqrt N}{b}(257/256)^5\sum_{j=0}^{b-1}
+\left(\frac{2b-j}{3b-j}\right)^A
+<0.035,\qquad A=x-\log_2(x+2).
 $$
-This follows at $x=96$ and the expression decreases thereafter, since $A'>0.98$ and $0.98\log_2(3/2)>1/2$.
+[The exact rational check](verify.py) takes $x=96$ and replaces $A$ by 89. The bound decreases thereafter. Indeed $A'>0.98$ by $\log 2\ge2/3$ with natural logarithms, the ratios are at most $2/3$, and $(3/2)^{49}>2^{25}$. Thus each term decreases even after multiplication by $2^{x/2}$.
 
 For all switched runs with $l\ge2$ take at most $8\sqrt N$ choices. Apply (2) at $y=N/2$ with $z=(l+2)/4$ and $q=12$. For all fresh runs with $l\ge2$ use the integral and apply (2) at $y=2N/3$ with $z=(l+1)/3$. In both cases $l\le N$ and $1+l/256\le (1+2/256)z$. Thus the sum of the change factors times $z^{-12}$ is at most $(1+2/256)^5(1+4/6)<2$, by integrating the decreasing power after the first term. Together they cost at most
 $$
@@ -69,16 +72,15 @@ $$
 
 ## 3. Tall lists have one long run
 
-For a list of run sizes $k_i$ the length is at least
+For a list of run sizes $k_i$ and total height $h=\sum k_i$ we have
 $$
-\frac23\prod_i(1+k_i/2).
+\sum_{i<j} k_i k_j\le N.
 $$
-The innermost run has length at least its number of copies. Each other run multiplies length by at least the indicated factor. In particular $\sum_{i<j}k_i k_j\le6N$. With total height $h=\sum k_i\ge8\sqrt N$ this gives
+Indeed the gap in run $i$ exceeds the length after the first gap of the next run, so it is at least $\sum_{j>i}k_j$. Multiply by $k_i$ and add. Hence for $h\ge8\sqrt N$ and $r=\max_i k_i$,
 $$
-h(h-\max_i k_i)\le h^2-\sum_i k_i^2\le12N,\qquad \max_i k_i\ge13h/16.
+h(h-r)\le h^2-\sum_i k_i^2\le2N,\qquad r\ge31h/32.
 $$
-
-Take a power $K=2^t$ with $K\le\max k_i<2K$. We have $t\ge48$, $N\le K^2$ and $h<3K$. We will count lists of height at most $3K$ with **one distinguished run** of size in $[K,2K)$. This overcounts the required family. It also ensures the marked list remains in the family after removing any runs preceding that one.
+Take a power $K=2^t$ with $K\le r<2K$. We have $t\ge50$, $4N<K^2$ and $h<3K$. We count lists of height at most $3K$ with largest run in $[K,2K)$. At lengths through $N$ there is exactly **one distinguished run** of this size, since two such runs would give at least $K^2$ pairs. This enlarged family is preserved on removing any runs preceding that one. [The formal reduction](../Tall.md#1-finding-the-long-run) proves these facts. In the estimates below we use the weaker bounds $t\ge48$ and $N\le K^2$.
 
 ### Bounding the number of extensions
 
@@ -119,7 +121,7 @@ Every $c_j$ is bounded by $\exp(3(1/10+1))<32$ using $-\log(1-a)\le2a$ on $[0,1/
 $$
 S(n)\le B\sum_{j\ge u} c_j e_j(n)\le 32B\Phi(n).
 $$
-For the first inequality induct on $\lfloor n\rfloor$. Each input list has positive length and the input cutoffs are at most $2n/3$. For $n<K$ there is nothing to prove. For $n\ge K$ the source and the switch terms at order $u$ cost $1+a_u c_u=c_u$ in units of $B$. The fresh and switch terms at the next orders cost $b_j c_j+a_{j+1}c_{j+1}=c_{j+1}$. This also justifies the bound when the integrals over fresh runs are used, since the majorant is nondecreasing.
+This gives the numerical test for [the weighted recurrence](../Tall.md#3-removing-runs-from-tall-lists) using $f(n)=B\sum_{j\ge u}c_j e_j(n)$. For the first inequality induct on $\lfloor n\rfloor$. Each input list has positive length and the input cutoffs are at most $2n/3$. For $n<K$ there is nothing to prove. For $n\ge K$ the source and the switch terms at order $u$ cost $1+a_u c_u=c_u$ in units of $B$. The fresh and switch terms at the next orders cost $b_j c_j+a_{j+1}c_{j+1}=c_{j+1}$. This also justifies the bound when the integrals over fresh runs are used, since the majorant is nondecreasing.
 
 At $n=N$ multiply by $(4K)^5$ for the fifth moment. Dividing by $G\Phi(N)$, the cost from $K=2^t$ is at most
 $$

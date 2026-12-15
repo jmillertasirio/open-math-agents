@@ -14,7 +14,7 @@ This continues [the intermediate comparison](../range/README.md) indefinitely. I
    \sum_{L,\ m\le y}(h+9)^j\le 2^{7+8j}g(y)\Phi(y),
    \qquad g(y)=\max(1,(y/2^{96})^{1/8}).
    $$
-   Here $m$ is the sum of the gaps and $h$ their number. The central device is counting a list with one distinguished long run. The series starting at a high degree absorbs all further extensions of that list.
+   Here $m$ is the sum of the gaps and $h$ their number. The [recurrence for the fifth moment](../Tall.md) now has a Lean proof. It counts lists with a distinguished run using a weight for the initial singleton runs. The series starting at a high degree absorbs all further extensions of that list.
 3. [Signs and the moving cutoff](Signs.md) gives $C_\pm(n)\ge\Phi(n+2)$ for integers $n\ge2^{32}$. This supplies the hypothesis used from $2^{36}$ through $2^{96}$ in [the intermediate difference calculation](../range/Differences.md). It also bounds all three moving-cutoff errors at $k\ge2^{96}$ by $0.21\Phi(k/8)$ in total.
 4. Retain [the decomposition of the difference](../range/Differences.md) and [the estimates for each term](../range/Prices.md), with the changes detailed below. The terms besides the three moving-cutoff errors cost less than $0.002\Phi(k/8)$ in total. This leaves at least $(3-0.212)\Phi(k/8)$.
 

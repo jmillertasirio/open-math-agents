@@ -72,6 +72,11 @@ def height():
     assert 256**5 * 1000 < 2**47 * 2**96  # Phi(N) >= N.
     assert below(2, -Q(1, 8), Q(936, 1000) * Q(256, 257) ** 5)
     assert 8 * 2**48 * Q(257, 256) ** 5 * Q(2, 3) ** 89 * Q(6, 89) < Q(35, 1000)
+    # The finite sum in the Lean recurrence, evaluated at x = 96 with A >= 89.
+    assert Q(3, 2) ** 49 > 2**25
+    B = 128
+    grid = sum(Q(2 * B - j, 3 * B - j) ** 89 for j in range(B))
+    assert 8 * 2**48 * Q(257, 256) ** 5 * grid / B < Q(35, 1000)
     assert Q(258, 256) ** 5 * Q(5, 3) < 2
     assert Q(16 * 98, 2**48) + 2 * Q(2, 3) ** 89 < Q(1, 1000)
     assert 1 + 936 + 35 + 1 + 1 < 1000

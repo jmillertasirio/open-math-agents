@@ -18,6 +18,8 @@ LOCAL += "Prefixes Borders Shifts Children Contributions Catalogue Expansion Suf
 LOCAL += "Residual Payments Costs Offsets Motion Early".split()
 LOCAL += "Runs Fibonacci Grid Uniform Bins Histogram Locations Independent Binning Support Moments".split()
 LOCAL += "Binomials StartsOnly RankCost Shifted ByGroups".split()
+LOCAL += "RunSizes Dominant MarkedRun RanksSwitch Phases Bands Mass Restoration".split()
+LOCAL += "RunBound TallMoment RankGrid Light LightPrices LowBound InductMoment".split()
 STATEMENT = "1389c5f47bb186ac07ed8b191a174835abb1f9574a8a3343a32ec71f6d18cb3a"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
