@@ -1,6 +1,6 @@
 # The interval from $2^{36}$ to $2^{96}$
 
-The proposed bound here is $G_A(k)>0$ throughout this interval. The index in [the original question](../../README.md) is $n=k-13$. The proof uses the [cumulative sign estimate](../discrete/README.md), the same input used for the [larger indices](../discrete/Sharper.md). This part adds two calculations. It uses integer counts and integrals of the comparison function $\Phi$.
+The proposed bound here is $G_A(k)>0$ throughout this interval. The index in [the original question](../../README.md) is $n=k-13$. The proof uses the [cumulative sign estimate](../beyond/Signs.md), which follows from the finite sign calculation and the unsigned envelopes here. A [discrete continuation](../beyond/README.md) extends the comparison to arbitrarily large indices. This part adds two calculations. It uses integer counts and integrals of the comparison function $\Phi$.
 
 1. [Uniform cumulative envelopes](Envelope.md) give upper bounds for counts with specified prefix positions and for sums of relative border lengths. For example, $T(N)\le10\Phi(N)$ through $2^{96}$.
 2. [The prices for individual forms](Prices.md) bound counts constrained by linear combinations of the length and prefix sums. Free choices give variables that can be integrated. When the length is fixed, one of those variables can instead be determined.

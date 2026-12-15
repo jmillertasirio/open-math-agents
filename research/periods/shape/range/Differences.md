@@ -12,7 +12,7 @@ $$Q(Y)=\sum_L\sum_{v\in B_L}\epsilon_v\,\mathbf1_{8m-v\le Y},\qquad
  C_+(Y)=\sum_{|L|\le Y}\sum_{v\in B_L}\epsilon_v,\qquad C_-=T-C_+,$$
 where $T$ is the cumulative count. The context will distinguish $Q$ from rational numbers. We use
 $$C_\eta(z)\ge0.938\Phi(\lfloor z\rfloor+2)$$
-at the arguments below. This is the [finite signed bound](../discrete/Finite.md) and [its continuation](../discrete/Tail.md). The lower bounds in the finite table are needed here only for arguments above $2^{32}$.
+at the arguments below. This is the [finite signed bound](../discrete/Finite.md) and [its continuation](../beyond/Signs.md). The lower bounds in the finite table are needed here only for arguments above $2^{32}$.
 
 Recall the [progressions](../README.md), with $T_d(n)$ counting step $d$ at length $n$ and $B_d(n)=T_d(n)-T_d(n-d)$ counting starts. We first describe steps one and two as in [Section 4 of the large-index proof](../discrete/Effective.md).
 

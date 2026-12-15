@@ -17,6 +17,10 @@ For comparison, the [exact test](../../compact/README.md) goes through $k=8192$.
 * [Proper borders](Proper.md) treats the pointwise problem. The contribution from a free first gap is exactly a smaller cumulative sum. The calculation bounds the rest by reversing the instructions that build the list. [An estimate with four switches](ProperTail.md) covers the infinite part. This section also supplies the projection rule used later to count the small steps.
 * [Fourth moment](Fourth.md) controls the exceptional lists with many gaps. [An initial estimate](Effective.md) gives $G_A(k)>0$ for $k\ge2^{768}$. [The sharper estimate](Sharper.md) uses a longer moment calculation and lowers the cutoff to $2^{96}$. Its normalized upper costs are below $1.028$ and $1.413$ on the two ranges, compared with a main lower bound of $2.814$.
 
+### A second continuation
+
+[The fifth moment argument](../beyond/Height.md) separates lists with one very long run. With the finite estimates above and the [unsigned envelopes](../range/Envelope.md), it gives another [continuation of the cumulative signs](../beyond/Signs.md) with a lower multiplier of one from $2^{32}$. [The same calculation](../beyond/README.md) gives Rowland's inequality from $2^{96}$ and a pointwise lower bound for both proper sums at $n>2^{32}$. This route avoids the estimates on the real generating functions.
+
 ## Reproduction
 
 Run these checks from this directory. Use Python 3.11 or later and GCC with extended binary precision and directed rounding for `long double`. The reference system was Linux on x86-64. Keep runtime assertions enabled.
