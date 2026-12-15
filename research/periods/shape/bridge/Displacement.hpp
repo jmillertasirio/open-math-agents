@@ -5,7 +5,12 @@
 namespace shift_bounds {
 using namespace marker;
 using bounds::Big;
-constexpr int Levels = 1024 + 13 * 256, Input = Levels + 256, Top = 4096;
+#ifdef LONG_MOTION
+constexpr int Power = 35;
+#else
+constexpr int Power = 23;
+#endif
+constexpr int Levels = 1024 + (Power - 10) * 256, Input = Levels + 256, Top = 4096;
 constexpr auto &Fib = counts::fib;
 using V = array<R, 3>;
 struct Row {
@@ -18,7 +23,7 @@ V powers(const auto &v) {
     return {v[0], v[1], v[1] + 2 * v[2]};
 }
 void read() {
-    assert(at(1 << 23) == Levels && at(1 << 24) == Input);
+    assert(at(I(1) << Power) == Levels && at(I(2) << Power) == Input);
     for (int i = 0; i <= Input; i++) {
         Row &r = t[i];
         r.n = grid[i];

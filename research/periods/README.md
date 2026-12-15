@@ -24,6 +24,8 @@ holds at every $k\ge448$ and fails at 447.
 
 A [supplement on progressions](shape/README.md) gives a different exact formula in Lean and an independent count through length 1,024. A [proposed proof for sufficiently large indices](shape/sign/README.md) uses mathematical estimates and two finite calculations on intervals. The [discrete estimates](shape/discrete/README.md), [intermediate calculation](shape/range/README.md) and [window bounds](shape/window/README.md) reach $k=n+13\ge2^{24}$. The [next six doublings](shape/bridge/README.md) and [calculation from 131,072](shape/near/README.md) bring the proposed cutoff down to $2^{17}$. This leaves $8193\le k<2^{17}$ between the exact test and the proposed bound. The analytic estimates are separate from the Lean certificates.
 
+The [first fifteen steps](shape/marks/README.md) have exact counts through $k=16{,}384$. Separately, the [quarter-length comparison](shape/quarter/README.md) proposes $48G_a(k)>49a(\lfloor(k-1)/4\rfloor)$ for every $k\ge2^{29}$, with a larger factor of $9/8$ at odd arguments from $2^{24}$. These bounds need mathematical review.
+
 ## How the reduction works
 
 A border is a length at which the prefix agrees with the suffix. We include the empty and full borders. A period $p$ corresponds to border $k-p$, so the change of representation preserves the count. Let $F(k,B)$ count distinct border sets containing all the marks in $B$. In particular $a(k)=F(k,\varnothing)$.

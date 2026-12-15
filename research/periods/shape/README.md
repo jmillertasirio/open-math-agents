@@ -12,7 +12,8 @@ $$a(n+1)-a(n)<a(n+13)-a(n+12)\qquad(n\ge1).$$
 * [Starting points for eight sign bounds](uniform/README.md) include the sharp threshold 448 for both proper sums to exceed $\Phi(n/2)$ at every subsequent length. The proof combines the signed calculation for the smaller ranges with the general induction.
 * The [signed expansion](Projection.md) has a Lean proof for arbitrary steps and lengths. The proof identifies the precise coefficient that must be positive, including the signs that remove equal neighbouring prefix choices.
 * The [recurrence for marked lists](Marked.md) also has a Lean proof. It includes a bound on how much can be lost by omitting the higher steps in any one expansion. [Bounding the marks by their ranks](Ranks.md) reduces that loss to sums of binomial coefficients and handles weighted choices independently.
-* The [table of steps 1 through 31](spectrum/README.md) gives the individual counts at each length through 8,192. It also gives a signed formula using independent prefix choices at an arbitrary step, and a faster way to generate the age table.
+* The [table of steps 1 through 31](spectrum/README.md) gives the individual counts at each length through 8,192. It also gives a signed formula using independent prefix choices at an arbitrary step, and a faster way to generate the age table. A [second calculation](marks/README.md) extends the first fifteen columns through 16,384.
+* The [quarter-length estimate](quarter/README.md) gives a proposed lower bound for $G_A(k)$ of $A(\lfloor(k-1)/4\rfloor)$ from $2^{28}$ and $49/48$ times this amount from $2^{29}$. For odd arguments from $2^{24}$ it gives a factor of $9/8$.
 * [The numerical check](audit.py) tests both bounds and the original inequality through $n=2035$. The [Lean certificate](../README.md) proves the original inequality through $n=307$.
 
 ## Count using gaps

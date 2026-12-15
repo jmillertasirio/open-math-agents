@@ -24,6 +24,8 @@ Steps four and five illustrate why signed combinations help. Among the 4,097 arg
 
 For example, keeping steps four and five together reduces the worst loss in this interval to less than a quarter of the sum of the two separate worst losses. The rows labelled “from” overlap.
 
+The [calculation with marked borders](../marks/README.md) extends the first fifteen columns through length 16,384. For the stronger guess there is also a [proposed proof](../quarter/README.md) at $k\ge2^{29}$.
+
 ## Independent marks
 
 The [Lean proof](../Projection.md) establishes the signed expansion for every step, with a finite cutoff that can cover any desired range of coefficients. A tail $L$ has total length $m$. Write $U_L$ for the set of its prefix sums, including zero and $m$. Define

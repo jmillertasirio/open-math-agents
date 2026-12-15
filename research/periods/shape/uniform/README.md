@@ -32,6 +32,8 @@ For $n>2^{19}$ the two proper ratios are even greater than 2 and 3 respectively.
 
 These are proposed mathematical bounds with reproducible finite checks. The [Lean modules](../README.md) prove combinatorial results used in the broader project. The inequalities here still need mathematical review.
 
+The [quarter-length comparison](../quarter/README.md) uses the bounds 2.22 and 3.15 for the main term in Rowland's inequality.
+
 ## 1. Using the cumulative bounds at smaller arguments
 
 [The weighted recurrence](../../compact/Weighted.md) supplies exact values through 7,680. [verify.py](verify.py) compares integers using both endpoints of the [series enclosures](../range/prices.py). A lower enclosure for the series is used to certify failure and an upper enclosure to certify success. This also checks nonnegativity of both cumulative sums through that length.
