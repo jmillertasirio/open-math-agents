@@ -63,4 +63,4 @@ offsets on each progression. With the prefix ranks held fixed, the exponent incr
 
 ## Verification and scope
 
-Use the [replay command](README.md#reproduction). The recurrences and error bounds above require no numerical input. To apply the bounds one must still check the price increments, the support of the negative coefficients and the upper counts at the required arguments. These theorems do not certify the floating point calculations or the sign of the final difference.
+Use the [replay command](README.md#reproduction). The recurrences and error bounds above require no numerical input. [The rank bound](Ranks.md) reduces the assignment counts to binomial sums over lists, with a separate option for progression starts. To apply the bounds one must still check the price increments, the support of the negative coefficients and the upper counts at the required arguments. These theorems do not certify the floating point calculations or the sign of the final difference.

@@ -12,7 +12,7 @@ A [blocked calculation](compact/README.md) tests the original inequality and bot
 
 A [signed formula proved in Lean](shape/Projection.md) gives the exact count by independent prefix choices for any length. Each step $d$ uses at most $\lfloor\log_2 d\rfloor$ choices per term. The proof identifies the exact coefficient whose positivity is equivalent to the conjecture at a given index.
 
-A [further Lean proof](shape/Marked.md) verifies the recurrence when any number of weighted choices are already present. It bounds the loss when a calculation stops early, given cumulative bounds for the discarded choices.
+A [further Lean proof](shape/Marked.md) verifies the recurrence when any number of weighted choices are already present. It bounds the loss when a calculation stops early, given cumulative bounds for the discarded choices. A [bound using prefix ranks](shape/Ranks.md) reduces those cumulative bounds to sums of binomial coefficients.
 
 A [new table](shape/spectrum/README.md) separates steps 1 through 31 at every length through 8,192. The ratio of the four-term difference to the quarter-length count has a unique minimum of $7890/7729$ at $k=280$ in this finite range. [Sharp.lean](Sharp.lean) and the certificate prove both extrema through $k=320$. The stronger inequality $48G_a(k)\ge49a(\lfloor(k-1)/4\rfloor)$ fails by exactly one at $k=280$, and Lean proves that this disproves the stronger universal claim.
 

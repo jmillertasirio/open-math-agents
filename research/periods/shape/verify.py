@@ -16,6 +16,8 @@ LOCAL = "Foundation Chain Family Twin Frame Tracks Seed Leading Tiny Margin".spl
 LOCAL += "Script Lifting Weights Projection Template Labels Links Contraction Signed Coefficients Series Changes".split()
 LOCAL += "Prefixes Borders Shifts Children Contributions Catalogue Expansion Suffixes Recurrence".split()
 LOCAL += "Residual Payments Costs Offsets Motion Early".split()
+LOCAL += "Runs Fibonacci Grid Uniform Bins Histogram Locations Independent Binning Support Moments".split()
+LOCAL += "Binomials StartsOnly RankCost Shifted ByGroups".split()
 STATEMENT = "1389c5f47bb186ac07ed8b191a174835abb1f9574a8a3343a32ec71f6d18cb3a"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 

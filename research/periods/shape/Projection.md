@@ -4,7 +4,7 @@ Let $a(k)$ count the distinct period sets of binary words of length $k$. The the
 
 In [`positive_iff`](Changes.lean) the coefficient test is equivalent to Rowland’s inequality for any given index. The sign of that coefficient still requires proof. In particular these theorems do not verify the numerical estimates or the implementation of the table generator.
 
-The [extension with marks](Marked.md) proves that the same expansion can be used again on the shorter lists, and bounds the error when keeping only some of the steps.
+The [extension with marks](Marked.md) proves that the same expansion can be used again on the shorter lists, and bounds the error when keeping only some of the steps. [The rank bound](Ranks.md) estimates the number of choices on the shorter lists using the distribution of their numbers of gaps.
 
 ## An example at step six
 
