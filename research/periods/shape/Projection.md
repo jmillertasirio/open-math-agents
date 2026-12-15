@@ -4,6 +4,8 @@ Let $a(k)$ count the distinct period sets of binary words of length $k$. The the
 
 In [`positive_iff`](Changes.lean) the coefficient test is equivalent to Rowland’s inequality for any given index. The sign of that coefficient still requires proof. In particular these theorems do not verify the numerical estimates or the implementation of the table generator.
 
+The [extension with marks](Marked.md) proves that the same expansion can be used again on the shorter lists, and bounds the error when keeping only some of the steps.
+
 ## An example at step six
 
 Take a valid old gap list $L$ of sum $m$. Include the empty and full prefixes in $P_L(z)=\sum_i z^{u_i}$, where $u_i$ is the sum of the first $i$ gaps. Its contribution to progression **starts** at step six is
