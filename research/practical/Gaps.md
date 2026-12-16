@@ -9,7 +9,7 @@ In [A198472](https://oeis.org/A198472) write $q(n)$ for the larger term of the c
 3. **Long rises in one orbit.** If an orbit from $m\in[4,N]$ reaches $3N/2$, then it has made many actual long rises by the first crossing. Write $V=\lfloor N^{1/18}\rfloor$. For every threshold $h\ge4$ satisfying the size condition below, at least $V/1\,160$ rises have length at least $h+2$. This allows intervening halvings. See [Travel.lean](Travel.lean).
 4. **A least counterexample.** If the conjecture fails, its least counterexample $N$ has to cross $3N/2$ during a single initial run of strict rises. All the counts in part 3 apply to that same run. See [Passage.lean](Passage.lean).
 
-Part 1 gives examples somewhere in each interval. Part 3 concerns rises along the same trajectory. None of the statements determines the branch after the first step in part 1, or proves convergence.
+Part 1 gives examples somewhere in each interval. Part 3 concerns rises along the same trajectory. None of the statements determines the branch after the first step in part 1, or proves convergence. A [separate construction](Runs.md) forces two exact rises, then a split gap of at least 1,586.
 
 Here are four smaller illustrations, all with $k=2$ and next gap over 200. The [tests](test_gaps.py) enumerate the divisors of every integer through 68,000 and check each earlier candidate for the minimum.
 

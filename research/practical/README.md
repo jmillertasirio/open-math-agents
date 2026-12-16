@@ -12,6 +12,8 @@ $$20\to12\to18\to10\to8\to6\to4.$$
 
 **Exact gaps.** Fix $k\ge2$ and a desired distance $H$. Every sufficiently large interval $(N,2N]$ contains even starts with **both** possible outcomes at gap $q(n)-n=3^k+1$. In both examples the next gap exceeds $H$. The [proof and examples](Gaps.md) also give a lower bound on how many long rises an escaping orbit would need. [Prescribed.lean](Prescribed.lean) and [Passage.lean](Passage.lean) give the formal statements.
 
+**Two consecutive rises.** Infinitely many even starts have $n\to n+6\to n+18$, followed by a split gap of at least 1,586 before the next halving test. For the first two steps, 36 gives the small example $36\to42\to54$. The [infinite family](Runs.md) uses three practical numbers at unequal spacings. [LongGap.lean](LongGap.lean) certifies the lower bound using small divisors.
+
 **Orbit results.** The [Lean proofs](Barrier.lean) establish the conjecture through 632 and reduce the general case to two questions about finite intervals. The bound $3q(n)\le4n$ holds for every $n\ge633$. The [separate computation](results.tsv) verifies the orbit conjecture and both interval tests through ten billion. Neither interval test has a general proof here. The [upstream submission](https://github.com/lefttosolve2/open-math-agents/pull/300347) contains the finite base case and reduction. The power bound and its consequences are additional research on this branch.
 
 ## Source and conventions
@@ -110,11 +112,12 @@ Store a bit at index $i$ for a practical $2i$. Starting with $i=\lfloor n/2\rflo
 
 ## Reproduction
 
-From this directory in a checkout of this branch, use a repository with the pinned Lean project set up. [verify.py](verify.py) checks the SHA-256 of the original statement, builds in a temporary directory and checks 162 axiom reports across 37 modules. The reference statement contains the open conjecture. No theorem here uses that admission. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. The local run used Lean 4.33.1.
+From this directory in a checkout of this branch, use a repository with the pinned Lean project set up. [verify.py](verify.py) checks the SHA-256 of the original statement, builds in a temporary directory and checks 207 axiom reports across 47 modules. The reference statement contains the open conjecture. No theorem here uses that admission. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. The local run used Lean 4.33.1.
 
 ```sh
 python3 -B verify.py --replay
-python3 -B -m unittest test_gaps test_construct
+python3 -B -m unittest test_construct test_gaps test_runs
+python3 -B runs.py 0 --gap
 python3 -B construct.py 21
 python3 -B gaps.py 2 10
 python3 -B experiment.py --sanitize

@@ -17,7 +17,9 @@ LOCAL = (
     "Slope Phase Range Increment Approximation Alignment Sharp "
     "Drift Sparse Obstruction "
     "DivisorGap Modulus GapStarts GapRate Isolated Seeds Centers Neighbors "
-    "Prescribed Blocks Travel Passage"
+    "Prescribed Blocks Travel Passage "
+    "Cyclotomic Cofactor Initial Family Triple TwoSteps "
+    "Periodic Scan After LongGap"
 ).split()
 STATEMENT = "363ed7bc7636019c071a972063766ed762c15b595e3b84cd26fb5df4a241a716"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
