@@ -14,7 +14,9 @@ HERE = Path(__file__).resolve().parent
 LOCAL = (
     "Scale Pair Balance Scales Step Caps Barrier "
     "Dyadic Quadratic Window Crossing PracticalSplit AllSplit Power "
-    "Drift Sparse Obstruction"
+    "Drift Sparse Obstruction "
+    "DivisorGap Modulus GapStarts GapRate Isolated Seeds Centers Neighbors "
+    "Prescribed Blocks Travel Passage"
 ).split()
 STATEMENT = "363ed7bc7636019c071a972063766ed762c15b595e3b84cd26fb5df4a241a716"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}

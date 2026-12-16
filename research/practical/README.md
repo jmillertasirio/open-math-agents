@@ -8,6 +8,8 @@ $$20\to12\to18\to10\to8\to6\to4.$$
 
 **Uniform bound.** Every positive even number $2z$ is a sum of two practical numbers within $44\,544 z^{23/24}$ of $z$. This gives $q(n)=n+1+O(n^{23/24})$. The [proof and algorithm](Split.md) use an exact quadratic inverse modulo a power of two. [Power.lean](Power.lean) proves the theorem. [Drift.lean](Drift.lean), [Sparse.lean](Sparse.lean) and [Obstruction.lean](Obstruction.lean) turn it into a polynomial growth bound and explicit restrictions on the frequency of halvings. The [constructor](construct.py) returns the pair with certificates for both summands.
 
+**Exact gaps.** Fix $k\ge2$ and a desired distance $H$. Every sufficiently large interval $(N,2N]$ contains even starts with **both** possible outcomes at gap $q(n)-n=3^k+1$. In both examples the next gap exceeds $H$. The [proof and examples](Gaps.md) also give a lower bound on how many long rises an escaping orbit would need. [Prescribed.lean](Prescribed.lean) and [Passage.lean](Passage.lean) give the formal statements.
+
 **Orbit results.** The [Lean proofs](Barrier.lean) establish the conjecture through 632 and reduce the general case to two questions about finite intervals. The bound $3q(n)\le4n$ holds for every $n\ge633$. The [separate computation](results.tsv) verifies the orbit conjecture and both interval tests through ten billion. Neither interval test has a general proof here. The [upstream submission](https://github.com/lefttosolve2/open-math-agents/pull/300347) contains the finite base case and reduction. The power bound and its consequences are additional research on this branch.
 
 ## Source and conventions
@@ -106,12 +108,13 @@ Store a bit at index $i$ for a practical $2i$. Starting with $i=\lfloor n/2\rflo
 
 ## Reproduction
 
-From this directory in a checkout of this branch, use a repository with the pinned Lean project set up. [verify.py](verify.py) checks the SHA-256 of the original statement, builds in a temporary directory and checks 92 axiom reports across 17 modules. The reference statement contains the open conjecture. No theorem here uses that admission. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. The local run used Lean 4.33.1.
+From this directory in a checkout of this branch, use a repository with the pinned Lean project set up. [verify.py](verify.py) checks the SHA-256 of the original statement, builds in a temporary directory and checks 134 axiom reports across 29 modules. The reference statement contains the open conjecture. No theorem here uses that admission. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. The local run used Lean 4.33.1.
 
 ```sh
 python3 -B verify.py --replay
-python3 -B test_construct.py
+python3 -B -m unittest test_gaps test_construct
 python3 -B construct.py 21
+python3 -B gaps.py 2 10
 python3 -B experiment.py --sanitize
 python3 -B experiment.py --jobs 2 --full
 ```
