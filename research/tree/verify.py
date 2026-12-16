@@ -17,7 +17,11 @@ ORBIT = (
     "Slope Phase Range Increment Approximation Alignment Sharp "
     "Drift"
 ).split()
-LOCAL = "Successor Visit Band Criterion Observe Paths Merge Bridge PowerBridge Sampling".split()
+LOCAL = "Successor Visit Band Criterion Observe Paths Merge Bridge PowerBridge Sampling DivisorCover Powers SmallSum Rough PairSum Failure Skip Trail Hundred Delay Compact Offset Column Mark Grid Border Outer Middle Endpoints FiniteTree".split()
+BRANCHES = "Exchange QuadraticFamily Exponents Cycles ModularPowers ExampleResidue Obstruction PatternChecks InfiniteBranches".split()
+FOUNDATION = "Successor DivisorCover Powers SmallSum Rough PairSum Failure Skip".split()
+QUINTUPLE = "73906b114137265339dfca6a535b4b110487d869f3f7606488cedd775c40c2e5"
+PROOF = "dfb4e9e3f6dfbb5f6a300c96e6fee803905ddf06a8d9affcba68e8483a26a795"
 STATEMENT = "75636f5aa06357e859552d2aa8018cd8ec7aef58af40005d4121a41688f32869"
 PRIOR = "363ed7bc7636019c071a972063766ed762c15b595e3b84cd26fb5df4a241a716"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
@@ -36,7 +40,7 @@ def declarations(source):
         raise ValueError(f"Unbalanced namespaces {scope}")
 
 
-def verify(repo, out, replay, basic):
+def verify(repo, out, replay, basic, branches):
     project = repo / ".oma" / "formal-conjectures"
     if not (project / ".lake").is_dir():
         raise SystemExit("Run tools/oma.sh setup at the repository root first.")
@@ -58,9 +62,9 @@ def verify(repo, out, replay, basic):
     print(subprocess.check_output([lean, "--version"], text=True).strip(), flush=True)
     total = 0
 
-    def check(mod, source, upstream=False):
+    def check(mod, source, upstream=False, external=()):
         nonlocal total
-        names = [] if upstream else list(declarations(source))
+        names = list(external) if upstream else list(declarations(source))
         if not upstream and not names:
             raise ValueError(f"No theorem names found in {mod}")
         f = out / (mod + ".lean")
@@ -118,14 +122,23 @@ def verify(repo, out, replay, basic):
         check(f"OMAStatements/S_oeis_a{number}", src.decode(), True)
 
     original(222603, STATEMENT)
-    if not basic:
+    if not (basic or branches):
         original(198472, PRIOR)
         for mod in ORBIT:
             check(mod, (HERE.parent / "practical" / (mod + ".lean")).read_text())
-    for mod in LOCAL:
+    for mod in FOUNDATION if branches else LOCAL:
         if basic and mod in ("PowerBridge", "Sampling"):
             continue
         check(mod, (HERE / (mod + ".lean")).read_text())
+    if not basic:
+        original(287683, QUINTUPLE)
+        path = repo / "proofs" / "oeis-a287683.lean"
+        src = path.read_bytes().replace(b"\r\n", b"\n")
+        if sha256(src).hexdigest() != PROOF:
+            raise ValueError(f"Different upstream proof in {path}")
+        check("Quintuples", src.decode(), True, ["Core5Ready.solution"])
+        for mod in BRANCHES:
+            check(mod, (HERE / (mod + ".lean")).read_text())
     print(f"All {total} axiom checks passed.")
 
 
@@ -133,11 +146,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=HERE.parents[1])
     parser.add_argument("--replay", action="store_true")
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--basic",
         action="store_true",
-        help="skip the A198472 transfer and its dependencies",
+        help="skip results that need other OEIS problems",
+    )
+    mode.add_argument(
+        "--branches",
+        action="store_true",
+        help="check just the infinite pattern and its dependencies",
     )
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="practical-tree-") as tmp:
-        verify(args.repo.resolve(), Path(tmp), args.replay, args.basic)
+        verify(args.repo.resolve(), Path(tmp), args.replay, args.basic, args.branches)

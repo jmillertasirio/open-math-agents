@@ -2,9 +2,13 @@
 
 [OEIS A222603](https://oeis.org/A222603) starts at 1. From a practical number $p$, split $2(p+1)$ into two practical numbers as close to equal as possible and go to the larger one, $h(p)$. For example, 12 goes to 18 via $18+8=26$. Starting at 16 also leads to 18, via $18+16=34$. Sun asks whether all practical numbers belong to the same connected component when the edges can be followed in either direction.
 
-**What is proved.** Reachability is equivalent to eventual intersection of the two forward paths. The graph has no cycles. Two [tests on finite intervals](#two-tests) suffice for connectivity. An [alternative theorem](#an-unconditional-bound-on-the-number-of-visits) uses only one test on much larger intervals. **The conjecture is open here.** None of the computer searches below supplies the unbounded family of intervals that either argument requires.
+**Lean proves that all practical starts through 100 billion first meet at 100,000,004,922.** The [proof](Certificates.md) covers the starts by intervals. Two explicit paths of 18 jumps prove that the meeting point is the earliest possible. See [FiniteTree.lean](FiniteTree.lean) for the main statements.
 
-**What was computed.** The 5,283,879,886 practical starts up to 100 billion first have a common vertex at 100,000,004,922. Two of those starts, 99,999,999,984 and 100,000,000,000, first meet there after 18 jumps apiece. Run [examples.py](examples.py) with `--show` to see every vertex in these paths. This short calculation uses only a small interval around each example.
+**Infinitely often, two consecutive practical starts jump to the next practical vertex, while the preceding start jumps over all three.** The [infinite construction](Branches.md) uses a quadratic polynomial and the project's proof about practical quintuples. It also proves lower bounds of 240 and 196 on the two long jumps around this merger.
+
+**The unrestricted question remains open.** Reachability is equivalent to eventual intersection of the two forward paths. The graph has no cycles. Two [tests on finite intervals](#two-tests) suffice for connectivity. An [alternative theorem](#an-unconditional-bound-on-the-number-of-visits) uses only one test on much larger intervals. [Pull request #301241](https://github.com/lefttosolve2/open-math-agents/pull/301241) gives the two-test reduction. The finite result and infinite construction are separate proofs in this research directory.
+
+The [separate enumeration](#tracing-all-paths) counted 5,283,879,886 practical starts up to 100 billion. The two paths that force the lower bound begin at 99,999,999,984 and 100,000,000,000. Run [examples.py](examples.py) with `--show` to see every vertex in these paths. This short calculation uses only a small interval around each example.
 
 ## Source and conventions
 
@@ -99,12 +103,17 @@ Run these in `research/tree` after setting up the pinned Lean project at the roo
 
 ```sh
 python3 -B verify.py --replay
+python3 -B certificates.py
+python3 -B upper.py --sanitize
+python3 -B branches.py
 python3 -B examples.py --show
 python3 -B experiment.py --sanitize
 python3 -B experiment.py --full
 python3 -B experiment.py --large
 ```
 
-[verify.py](verify.py) checks both source statements by SHA-256. The default includes 23 modules from the practical-number work and 10 here, with 160 axiom reports. Use `--basic` to check just the eight modules independent of A198472. The admitted conjectures in the original statements never occur in the dependencies of our results. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. Use `--repo /path/to/open-math-agents` to point to a prepared checkout. The local verification used Lean 4.33.1.
+[verify.py](verify.py) checks three source statements and the [existing quintuple proof](../../proofs/oeis-a287683.lean) by SHA-256. The default checks 39 modules here, 23 modules from the practical-number iteration and the quintuple proof, with 623 axiom reports in total. Use `--basic` to check the 28 local modules independent of other problems, including the entire 100-billion theorem. Use `--branches` for the infinite construction and its dependencies. The admitted conjectures in the original statements never occur in the dependencies of our results. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. Use `--repo /path/to/open-math-agents` to point to a prepared checkout. The local verification used Lean 4.33.1.
+
+[certificates.py](certificates.py) and [upper.py](upper.py) rebuild all five files containing finite numerical witnesses. [branches.py](branches.py) checks the infinite pattern by a second calculation. The stored Lean proofs can be checked without running these searches.
 
 [experiment.py](experiment.py) requires Python 3.11 or later and a C++20 compiler supporting 128-bit integers. The basic run includes the full 100-million comparison. The `--full` run also checks the 10-billion results and all sampled intervals. The `--large` run includes both smaller runs and the 100-billion computation. Allow approximately 15 GB of RAM and 0.3 GB of temporary space for the largest run. Add `--published /path/to/b222603.txt` to check the first 10,000 terms against [Sun’s table](https://oeis.org/A222603/b222603.txt).
