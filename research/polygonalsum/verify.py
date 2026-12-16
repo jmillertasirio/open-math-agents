@@ -42,6 +42,12 @@ LOCAL = [
     "Separate",
     "Close",
     "Eventual",
+    "TerminalGrid",
+    "TerminalResidues",
+    "TerminalCap",
+    "TerminalBridge",
+    "Spacing",
+    "Explicit",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
