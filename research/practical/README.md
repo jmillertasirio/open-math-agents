@@ -8,7 +8,7 @@ $$20\to12\to18\to10\to8\to6\to4.$$
 
 **Uniform bound.** Every positive even number $2z$ has two practical summands within $144\,z^{17/18}$ of $z$. This gives $q(n)=n+1+O(n^{17/18})$. The [proof and algorithm](Sharp.md) use a rational approximation to follow an exact modular inverse near the desired split. [Sharp.lean](Sharp.lean) proves the theorem. An [earlier proof](Split.md) with exponent $23/24$ introduces the quadratic inverse. The [constructor](construct.py) compares the two methods and returns a pair with certificates for both summands.
 
-**Growth and halvings.** For $H(n)=\lfloor n^{1/18}\rfloor$, an orbit from $n$ stays below $(H(n)+9t+1)^{18}$ after $t$ steps. If its values never drop below $n>0$, it can have at most $243t/H(n)$ halvings in those steps. These estimates are proved in [Drift.lean](Drift.lean), [Sparse.lean](Sparse.lean) and [Obstruction.lean](Obstruction.lean).
+**Growth and halvings.** For $H(n)=\lfloor n^{1/18}\rfloor$, an orbit from $n$ stays below $(H(n)+8t+1)^{18}$ after $t$ steps. If its values never drop below $n>0$, it can have at most $216t/H(n)$ halvings in those steps. These estimates are proved in [Drift.lean](Drift.lean), [Sparse.lean](Sparse.lean) and [Obstruction.lean](Obstruction.lean).
 
 **Exact gaps.** Fix $k\ge2$ and a desired distance $H$. Every sufficiently large interval $(N,2N]$ contains even starts with **both** possible outcomes at gap $q(n)-n=3^k+1$. In both examples the next gap exceeds $H$. The [proof and examples](Gaps.md) also give a lower bound on how many long rises an escaping orbit would need. [Prescribed.lean](Prescribed.lean) and [Passage.lean](Passage.lean) give the formal statements.
 
@@ -112,7 +112,7 @@ Store a bit at index $i$ for a practical $2i$. Starting with $i=\lfloor n/2\rflo
 
 ## Reproduction
 
-From this directory in a checkout of this branch, use a repository with the pinned Lean project set up. [verify.py](verify.py) checks the SHA-256 of the original statement, builds in a temporary directory and checks 207 axiom reports across 47 modules. The reference statement contains the open conjecture. No theorem here uses that admission. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. The local run used Lean 4.33.1.
+From this directory in a checkout of this branch, use a repository with the pinned Lean project set up. [verify.py](verify.py) checks the SHA-256 of the original statement, builds in a temporary directory and checks 209 axiom reports across 47 modules. The reference statement contains the open conjecture. No theorem here uses that admission. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. The local run used Lean 4.33.1.
 
 ```sh
 python3 -B verify.py --replay

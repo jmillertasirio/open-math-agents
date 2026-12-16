@@ -163,19 +163,23 @@ In particular $S$ is positive. [Approximation.lean](Approximation.lean) gives th
 
 Write $n_0=n$, $n_{i+1}=a(n_i)$ and $H(x)=\lfloor x^{1/18}\rfloor$. For $u=H(x)+1$ the power estimate and the binomial theorem give
 $$
-q(x)\le u^{18}+144u^{17}\le(u+8)^{18}=(H(x)+9)^{18}.
+q(x)\le u^{18}+144u^{17}<(u+8)^{18}=(H(x)+9)^{18}.
 $$
-A rise therefore increases $H$ by at most 9. On a halving, $27H(a(x))\le26(H(x)+9)$ since $27^{18}\le2\cdot26^{18}$. Summing the two cases in [Drift.lean](Drift.lean) gives
+The strict inequality implies $H(q(x))\le H(x)+8$. On a halving one gets the stronger $27H(a(x))\le26(H(x)+8)$. Here it matters that we round down. In fact
+$$
+75(u^{18}+144u^{17})\le76(u+7)^{18}.
+$$
+To see this, keep $u^{18}+126u^{17}+7000u^{16}$ from the binomial expansion on the right before multiplying by 76. The remaining comparison follows from $1224u\le u^2+532000$ by completing the square. Since $76\cdot27^{18}\le150\cdot26^{18}$ and $2H(a(x))^{18}\le q(x)$ on a halving, taking 18th roots gives the claim. Summing the two cases in [Drift.lean](Drift.lean) gives
 $$
 27H(n_t)+\sum_{\substack{0\le i<t\\4\mid q(n_i)}}H(n_i)
-\le 27H(n)+243t.
+\le 27H(n)+216t.
 $$
 This has several consequences.
 
-* At every time $t$, $n_t<(H(n)+9t+1)^{18}$.
+* At every time $t$, $n_t<(H(n)+8t+1)^{18}$.
 * If the orbit tends to infinity, the fraction of halvings tends to zero. After a fixed time each halving costs at least any prescribed height. [Sparse.lean](Sparse.lean) states the limiting assertion as eventual inequalities for each integer denominator.
-* If every value through time $t$ is at least $n>0$, the number of halvings is at most $243t/H(n)$. This applies to any cycle starting at its minimum.
-* The least counterexample would exceed 632 by [the base case](Barrier.lean). All its values would stay at or above its start $n$. If $243t<H(n)$ its first $t$ steps would all be strict rises. [Obstruction.lean](Obstruction.lean) proves this condition. The [block estimate](Gaps.md#counting-unavoidable-long-rises) also forces many individually long rises.
+* If every value through time $t$ is at least $n>0$, the number of halvings is at most $216t/H(n)$. This applies to any cycle starting at its minimum.
+* The least counterexample would exceed 632 by [the base case](Barrier.lean). All its values would stay at or above its start $n$. If $216t<H(n)$ its first $t$ steps would all be strict rises. [Obstruction.lean](Obstruction.lean) proves this condition. The [block estimate](Gaps.md#counting-unavoidable-long-rises) also forces many individually long rises.
 
 ## Reproducing a pair
 
