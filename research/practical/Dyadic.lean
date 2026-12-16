@@ -54,10 +54,10 @@ lemma move_residue (x y : ℤ) {m : ℤ} (hm : 0 < m) :
   linear_combination -(Int.mul_ediv_add_emod (x-y) m)
 
 lemma choose_center {k : ℕ} (hk : 0 < k) {A z : ℤ} (hA : Odd A) (hz : Odd z)
-    {D : ℤ} (e : D = 2 ^ k) (W : ℤ) :
+    {D : ℤ} (e : D = 2 ^ k) (W : ℤ) {c : ℤ} (hc : Odd c) :
     ∃ r : ℤ, 2 * W ≤ r ∧ r < 2 * W + D ∧ Odd r ∧
-      3 * A * r^3 ≡ z [ZMOD D] := by
-  obtain ⟨u, hu, co⟩ := odd_cube ((show Odd (3 : ℤ) by decide).mul hA) hz (k - 1)
+      c * A * r^3 ≡ z [ZMOD D] := by
+  obtain ⟨u, hu, co⟩ := odd_cube (hc.mul hA) hz (k - 1)
   rw [show k - 1 + 1 = k by omega, ← e] at co
   have pos : 0 < D := by rw [e]; positivity
   obtain ⟨r, lo, hi, rr⟩ := move_residue u (2 * W) (by positivity : 0 < D)

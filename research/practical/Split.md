@@ -1,4 +1,6 @@
-# Almost equal practical summands
+# Almost equal practical summands by a short signed step
+
+The [refined argument](Sharp.md) gives a smaller constant and a stronger exponent. This first proof shows how the modular inverse controls the error, using a direct bound on its first differences.
 
 **Theorem.** For every positive integer $z$ there are practical numbers $x,y$ such that
 
@@ -8,7 +10,7 @@ $$
 
 The [Lean proof](Power.lean) uses only integer arithmetic. Its statement gives an integer $m$ bounding both deviations and satisfying $m^{24}\le 44\,544^{24}z^{23}$. At $z=n+1$ this proves the same bound for $q(n)-(n+1)$, where $q$ is the larger summand of a closest pair in [A198472](https://oeis.org/A198472). The constant is large. The main feature is that the relative error tends to zero as a negative power of $z$.
 
-The [construction](construct.py) also produces short, independently checkable certificates that the two outputs are practical. It uses polynomial time in the bit length of $z$. It need not give the closest pair. The orbit consequences at the end apply to the actual minimum $q$.
+The [construction](construct.py) also produces short, independently checkable certificates that the two outputs are practical. It uses polynomial time in the bit length of $z$. It need not give the closest pair. The [orbit estimates](Sharp.md#what-the-estimate-says-about-the-orbit) use the refined bound and apply to the actual minimum $q$.
 
 ## Context
 
@@ -26,7 +28,7 @@ $$
 As\equiv z\pmod B,\qquad z\le 2As\le z+m,\qquad m<z
 $$
 
-suffices. Indeed $0<As<z$ and $v=(z-As)/B$ is a positive integer. We have $s\le A$ and $v\le B$, so $2As,2Bv$ are practical. This is [from_product](PracticalSplit.lean).
+suffices. Indeed $0<As<z$ and $v=(z-As)/B$ is a positive integer. We have $s\le A$ and $v\le B$, so $2As,2Bv$ are practical. This is a special case of [from_product](PracticalSplit.lean).
 
 ## Choosing the scales
 
@@ -54,7 +56,7 @@ $$
 w\le 2as\le w+2aW.
 $$
 
-Use the two bases $A=Wa$ and $W^2$ in the rule above. Each base is at least $B$, and twice each base is practical. Multiplying the congruence and inequalities by $W$ gives an error at most $6W^3$. This is at most $m$ because $K\le W$ and $6W^4\le24D^6$. See [AllSplit.lean](AllSplit.lean).
+Use the two bases $A=Wa$ and $W^2$ in the rule above. Each base is at least $B$, and twice each base is practical. Multiplying the congruence and inequalities by $W$ gives an error at most $6W^3$. This is at most $m$ because $K\le W$ and $6W^4\le24D^6$. The [Lean proof](AllSplit.lean) uses a more general choice of common divisor shared with the refined proof. See [Transfer.lean](Transfer.lean) for the bounds that allow either construction.
 
 ## Moving a practical base
 
@@ -126,35 +128,7 @@ K(R_{i+1}S_{i+1}-R_iS_i)
 \end{aligned}
 $$
 
-Thus $K(F_{i+1}-F_i)\le174W^2B\le348D^6$. Choosing $R=R_{i+1}, S=S_{i+1}$ gives the required positive product with error at most $m$. This proves the theorem. The size estimates are in [Window.lean](Window.lean) and [Crossing.lean](Crossing.lean), the practical witnesses in [PracticalSplit.lean](PracticalSplit.lean), and the conversion of scales in [Power.lean](Power.lean).
-
-## What this implies for Sun's iteration
-
-Write $n_0=n$ and $n_{i+1}=a(n_i)$. Set $H(x)=\lfloor x^{1/24}\rfloor$ and $J_0=1857$. Since $u=H(x)+1$ satisfies $x+1\le u^{24}$, the theorem gives
-
-$$
-q(x)\le u^{24}+44\,544u^{23}\le(u+1856)^{24}.
-$$
-
-The last step uses just the first two terms of the binomial expansion. Thus $H(q(x))\le H(x)+J_0$. On a halving step we also have
-
-$$36H(a(x))\le35(H(q(x))+1)$$
-
-because $36^{24}\le2\cdot35^{24}$. Combining both branches, a halving costs at least one extra copy of the starting height when counting in units of $36H$. Summing in [Drift.lean](Drift.lean) gives
-
-$$
-36H(n_t)+\sum_{\substack{0\le i<t\\4\mid q(n_i)}} H(n_i)
-\le36H(n)+66\,852t.
-$$
-
-This holds for every prefix and leads to four conclusions.
-
-* **Polynomial growth.** Always $n_t<(H(n)+1857t+1)^{24}$.
-* **Escaping orbits.** If $n_i\to\infty$, the fraction of halving steps tends to zero. Indeed, beyond a fixed time every halving costs at least any prescribed integer $M$. Divide the inequality by $Mt$ and let $t$ tend to infinity, then let $M$ grow.
-* **Cycles.** Starting at the minimum $n$ of a cycle of length $t$, the number of halvings per circuit is at most $66\,852t/H(n)$ for $n>0$.
-* **A least counterexample.** If there is a start that never visits 4, the least such $n\ge4$ exceeds 632 and its whole orbit stays at or above $n$. The cycle bound then holds for every prefix. In particular if $66\,852t<H(n)$ the first $t$ steps must all be strict rises.
-
-[Sparse.lean](Sparse.lean) proves the frequency bounds, expressing convergence by eventual inequalities for every integer denominator. [Obstruction.lean](Obstruction.lean) proves the least-counterexample statement using the [base range](Barrier.lean). These necessary conditions leave open the existence of a long rising path.
+Thus $K(F_{i+1}-F_i)\le174W^2B\le348D^6$. Choosing $R=R_{i+1}, S=S_{i+1}$ gives the required positive product with error at most $m$. This proves the theorem. The size estimates are in [Window.lean](Window.lean) and [Crossing.lean](Crossing.lean), the practical witnesses in [PracticalSplit.lean](PracticalSplit.lean) and [Transfer.lean](Transfer.lean), and the conversion of scales in [Power.lean](Power.lean). The current formal proof chooses an odd seed within a factor $16/15$ of $W$ when $1024g\le W$ and uses the [shared divisor argument](Sharp.md#turning-a-congruence-into-two-practical-numbers) otherwise. The simpler seeds described here are retained in `original` for comparison.
 
 ## Computing a certified pair
 
@@ -167,14 +141,14 @@ The algorithm avoids two potentially long searches in the existence proof.
 
 The cube root is computed by modular exponentiation since 3 is invertible modulo $\varphi(D)=D/2$. Powers of three can be selected by binary search on exponents. Every integer used has $O(\log(z+1))$ bits and the number of arithmetic operations is polynomial in that bit length. The complexity discussion and Python implementation are separate from the formal existence proof.
 
-For example at $z=10^{1000}-1$ the relative error is about $1.552\times10^{-41}$. This check uses exact integers.
+For example with `original` at $z=10^{1000}-1$ the relative error is about $1.552\times10^{-41}$. This check uses exact integers.
 
 ```sh
 python3 -B test_construct.py
 python3 -B - <<'PY'
-from construct import construct
+from construct import original
 z = 10**1000 - 1
-x, y = construct(z).verify(z)
+x, y = original(z).values(z)
 assert abs(x - z) * 10**40 < z
 PY
 ```

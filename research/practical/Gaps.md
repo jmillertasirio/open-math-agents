@@ -6,7 +6,7 @@ In [A198472](https://oeis.org/A198472) write $q(n)$ for the larger term of the c
 
 1. **Even starts with either outcome.** Fix $k\ge2$ and $H\ge0$. In every sufficiently large interval $(N,2N]$ there are two even starts with gap exactly $3^k+1$. One rises, the other halves. In both examples $q(a(n))-a(n)>H$. This is [prescribed](Prescribed.lean).
 2. **Gaps on the rising residue class.** For any $H$, every sufficiently large $(N,2N]$ contains a practical $p\equiv6\bmod12$ with $q(p)-p>H$. The construction places $p$ within $O_H(\sqrt N)$ of $N$. One can also take $H$ of order $\log N/\log\log N$ if one uses the whole interval. See [GapStarts.lean](GapStarts.lean) and [GapRate.lean](GapRate.lean).
-3. **Long rises in one orbit.** If an orbit from $m\in[4,N]$ reaches $3N/2$, then it has made many actual long rises by the first crossing. Write $V=\lfloor N^{1/24}\rfloor$. For every threshold $h\ge4$ satisfying the size condition below, at least $V/356\,360$ rises have length at least $h+2$. This allows intervening halvings. See [Travel.lean](Travel.lean).
+3. **Long rises in one orbit.** If an orbit from $m\in[4,N]$ reaches $3N/2$, then it has made many actual long rises by the first crossing. Write $V=\lfloor N^{1/18}\rfloor$. For every threshold $h\ge4$ satisfying the size condition below, at least $V/1\,160$ rises have length at least $h+2$. This allows intervening halvings. See [Travel.lean](Travel.lean).
 4. **A least counterexample.** If the conjecture fails, its least counterexample $N$ has to cross $3N/2$ during a single initial run of strict rises. All the counts in part 3 apply to that same run. See [Passage.lean](Passage.lean).
 
 Part 1 gives examples somewhere in each interval. Part 3 concerns rises along the same trajectory. None of the statements determines the branch after the first step in part 1, or proves convergence.
@@ -101,17 +101,17 @@ Fix $h\ge4$, $D=M(h)$ and $D^2\le N$. For example whenever $\lfloor\log_2 N\rflo
 
 If $x\ge4$ and $B(a(x))>B(x)$ then $a(x)>x$, so $a(x)$ is practical and congruent to 6 modulo 12. The positive multiple $T=B(a(x))$ of $D$ is divisible by 4. It cannot equal $a(x)$. By the small-divisor exclusion at $T$, this means $a(x)\ge T+h+1$. Since $x<T$, the rise is of size at least $h+2$.
 
-Write $V=\lfloor N^{1/24}\rfloor$. For $x<2N$ the [power estimate](Split.md) implies
+Write $V=\lfloor N^{1/18}\rfloor$. For $x<2N$ the [power estimate](Sharp.md) implies
 
 $$
-V\max(a(x)-x,0)\le 44\,544\cdot2N+V\le89\,089 N.
+V\max(a(x)-x,0)\le 144\cdot2N+V\le289 N.
 $$
 
-Here $x+1\le2N$ and $V\le N^{1/24}$. Also $VD\le N$ since $D^2\le N$. It follows from [Blocks.lean](Blocks.lean) that
+Here $x+1\le2N$ and $V\le N^{1/18}$. Also $VD\le N$ since $D^2\le N$. It follows from [Blocks.lean](Blocks.lean) that
 $$
-VB(a(x))\le VB(x)+89\,090N\,\mathbf{1}_{a(x)\ge x+h+2}.
+VB(a(x))\le VB(x)+290N\,\mathbf{1}_{a(x)\ge x+h+2}.
 $$
 
-Sum up to the first visit to $y\ge3N/2$, starting at $4\le m\le N$. The final block is greater than $y-D$ while the initial one is at most $N$. Since $4D\le D^2\le N$, the increase in block value is at least $N/4$. If $c$ counts the indicated long rises, we get $V\le356\,360c$ even if there were also decreases along the way.
+Sum up to the first visit to $y\ge3N/2$, starting at $4\le m\le N$. The final block is greater than $y-D$ while the initial one is at most $N$. Since $4D\le D^2\le N$, the increase in block value is at least $N/4$. If $c$ counts the indicated long rises, we get $V\le1\,160c$ even if there were also decreases along the way.
 
 An unbounded orbit would therefore make arbitrarily many rises above each fixed threshold. For a least counterexample $N$, the [verified base range](README.md#two-questions-sufficient-for-the-orbit-conjecture) gives $N\ge633$. It could never drop below $N$. At any $x$ before the first crossing of $3N/2$, a halving gives at most $2x/3<N$ by the [one-step bound](Scales.lean). Consequently there must be a crossing after at most $N$ steps of strict increase. The long rises required by the counting argument would all have to occur in that initial run.

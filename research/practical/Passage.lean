@@ -42,7 +42,7 @@ many long rises, simultaneously for all admissible thresholds h. -/
 theorem required_run (bad : ¬ ∀ m : ℕ, 4 ≤ m → ∃ j : ℕ, a^[j] m = 4) :
     ∃ n t : ℕ, 633 ≤ n ∧ t ≤ n ∧ 3*n ≤ 2*a^[t] n ∧
       (∀ i, i < t → 2*a^[i] n < 3*n ∧ a^[i] n < a^[i+1] n) ∧
-      (∀ h, 4 ≤ h → period h^2 ≤ n → Drift.height n ≤ 356360 * longCount h n t) := by
+      (∀ h, 4 ≤ h → period h^2 ≤ n → Drift.height n ≤ 1160 * longCount h n t) := by
   obtain ⟨n,hn,above,_⟩ := Drift.counterexample bad
   obtain ⟨t,le,high,all⟩ := pass hn above
   exact ⟨n,t,hn,le,high,all, fun _ hh hp =>

@@ -54,17 +54,17 @@ theorem crossing {h x : ℕ} (hh : 4 ≤ h) (hx : 4 ≤ x)
   omega
 
 lemma height_step {n x : ℕ} (hx : x < 2*n) :
-    Drift.height n * (a x - x) ≤ 89089*n := by
+    Drift.height n * (a x - x) ≤ 289*n := by
   let v := Drift.height n
-  have vn : v^24 ≤ n := Drift.height_le _
-  have small := (Nat.le_self_pow (by decide : 24 ≠ 0) v).trans vn
-  have err : v*(q x-(x+1)) ≤ 44544*(2*n) := by
-    apply (Nat.pow_le_pow_iff_left (by decide : 24 ≠ 0)).mp
+  have vn : v^18 ≤ n := Drift.height_le _
+  have small := (Nat.le_self_pow (by decide : 18 ≠ 0) v).trans vn
+  have err : v*(q x-(x+1)) ≤ 144*(2*n) := by
+    apply (Nat.pow_le_pow_iff_left (by decide : 18 ≠ 0)).mp
     rw [mul_pow]
     calc
-      v^24*(q x-(x+1))^24 ≤ (2*n)*(44544^24*(2*n)^23) :=
-        Nat.mul_le_mul (by omega) ((q_power x).trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hx _)))
-      _ = (44544*(2*n))^24 := by ring
+      v^18*(q x-(x+1))^18 ≤ (2*n)*(144^18*(2*n)^17) :=
+        Nat.mul_le_mul (by omega) ((q_sharp x).trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hx _)))
+      _ = (144*(2*n))^18 := by ring
   have le : a x ≤ q x := by unfold a; split <;> omega
   have up := Nat.mul_le_mul_left v (by omega : a x - x ≤ q x-(x+1)+1)
   rw [Nat.mul_succ] at up
@@ -79,7 +79,7 @@ lemma small_period {h n : ℕ} (hn : period h ^ 2 ≤ n) :
   have vn : Drift.height n ^ 2 ≤ n := by
     by_cases z : Drift.height n = 0
     · simp [z]
-    exact (Nat.pow_le_pow_right (Nat.pos_of_ne_zero z) (by decide : 2 ≤ 24)).trans
+    exact (Nat.pow_le_pow_right (Nat.pos_of_ne_zero z) (by decide : 2 ≤ 18)).trans
       (Drift.height_le _)
   rw [sq] at vn
   exact (Nat.mul_le_mul_left _ p).trans vn
@@ -88,7 +88,7 @@ noncomputable def long (h x : ℕ) := if x+h+2 ≤ a x then 1 else 0
 
 lemma block_step {h x n : ℕ} (hh : 4 ≤ h) (hx : 4 ≤ x) (hn : period h^2 ≤ n)
     (low : x < 2*n) : Drift.height n * block h (a x) ≤
-      Drift.height n * block h x + 89090*n * long h x := by
+      Drift.height n * block h x + 290*n * long h x := by
   by_cases inc : block h x < block h (a x)
   · rw [long, if_pos (crossing hh hx inc), mul_one]
     have le : block h (a x) ≤ block h x + (a x-x) + period h := by

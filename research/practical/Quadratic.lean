@@ -8,22 +8,22 @@ namespace Split
 
 /-- The exact inverse of a linear progression modulo the cube of the stride
 is quadratic. The center was chosen to make the last coefficient small. -/
-lemma inverse_progression {A z r D : ℤ}
+lemma inverse_progression {A z r D c : ℤ}
     (ha : IsCoprime A D) (hr : IsCoprime r D)
-    (hc : 3 * A * r^3 ≡ z [ZMOD D]) :
+    (hc : c * A * r^3 ≡ z [ZMOD D]) :
     ∃ α β : ℤ, ∀ t : ℤ,
-      A * (r + D * t) * (α + D * β * t + 3 * D^2 * t^2) ≡ z [ZMOD D^3] := by
+      A * (r + D * t) * (α + D * β * t + c * D^2 * t^2) ≡ z [ZMOD D^3] := by
   obtain ⟨α, hα⟩ := solve_congruence (m := D^3) (ha.mul_left hr).pow_right z
   obtain ⟨β, hβ⟩ := solve_congruence (m := D^2) hr.pow_right (-α)
   obtain ⟨u, eu⟩ := Int.modEq_iff_dvd.mp hc
   obtain ⟨v, ev⟩ := Int.modEq_iff_dvd.mp hα
   obtain ⟨w, ew⟩ := Int.modEq_iff_dvd.mp hβ
-  have last : D ∣ 3 * r + β := by
+  have last : D ∣ c * r + β := by
     apply ((ha.mul_left hr).mul_left hr).symm.dvd_of_dvd_mul_left
     refine ⟨-u + D^2 * v - A * r * D * w, ?_⟩
     linear_combination -eu + ev - A * r * ew
   obtain ⟨y, ey⟩ := last
-  refine ⟨α, β, fun t => Int.modEq_iff_dvd.mpr ⟨v + A * t * w - A * t^2 * y - 3 * A * t^3, ?_⟩⟩
+  refine ⟨α, β, fun t => Int.modEq_iff_dvd.mpr ⟨v + A * t * w - A * t^2 * y - c * A * t^3, ?_⟩⟩
   linear_combination ev + A * D * t * ew - A * D^2 * t^2 * ey
 
 /-- Divide a complete system of residues into K consecutive intervals of
@@ -76,7 +76,7 @@ theorem quadratic_path {t : ℕ} (ht : 0 < t) {D K A z : ℤ}
       ∀ i : ℤ, A * (r + D * d * i) * (b + e * i + 3 * D^2 * (d*i)^2)
         ≡ z [ZMOD D^3] := by
   have pos : 0 < D := by rw [hD]; positivity
-  obtain ⟨r, lo, hi, hr, co⟩ := choose_center ht ha hz hD W
+  obtain ⟨r, lo, hi, hr, co⟩ := choose_center ht ha hz hD W (show Odd (3 : ℤ) by decide)
   have ca : IsCoprime A D := by rw [hD]; exact odd_coprime ha _
   have cr : IsCoprime r D := by rw [hD]; exact odd_coprime hr _
   obtain ⟨α, β, congr⟩ := inverse_progression ca cr co

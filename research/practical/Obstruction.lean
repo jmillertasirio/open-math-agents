@@ -14,9 +14,9 @@ lemma above_four {n : ℕ} (hn : 4 ≤ n) (i : ℕ) : 4 ≤ a^[i] n := by
     exact (a_even ih).1
 
 /-- Whenever an orbit has yet to drop below n, an initial interval of
-length proportional to n^(1/24) must consist exclusively of rises. -/
+length proportional to n^(1/18) must consist exclusively of rises. -/
 theorem early_rise {n t : ℕ} (hn : 4 ≤ n) (high : ∀ i, i ≤ t → n ≤ a^[i] n)
-    (short : 36*jump*t < height n) : ∀ i, i < t → a^[i] n < a^[i+1] n := by
+    (short : 27*jump*t < height n) : ∀ i, i < t → a^[i] n < a^[i+1] n := by
   have zero : halves n t = 0 := by
     by_contra! h
     have le := Nat.le_mul_of_pos_right (height n) (Nat.pos_of_ne_zero h)
@@ -35,8 +35,8 @@ It must obey the counting estimate for *every* prefix, with no additive
 allowance for the initial height. -/
 theorem counterexample (bad : ¬ ∀ m : ℕ, 4 ≤ m → ∃ j : ℕ, a^[j] m = 4) :
     ∃ n : ℕ, 633 ≤ n ∧ (∀ i : ℕ, n ≤ a^[i] n) ∧
-      (∀ t, height n * halves n t ≤ 36*jump*t) ∧
-      (∀ t, 36*jump*t < height n → ∀ i, i < t → a^[i] n < a^[i+1] n) := by
+      (∀ t, height n * halves n t ≤ 27*jump*t) ∧
+      (∀ t, 27*jump*t < height n → ∀ i, i < t → a^[i] n < a^[i+1] n) := by
   classical
   push Not at bad
   let n := Nat.find bad

@@ -13,7 +13,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 LOCAL = (
     "Scale Pair Balance Scales Step Caps Barrier "
-    "Dyadic Quadratic Window Crossing PracticalSplit AllSplit Power "
+    "Dyadic Quadratic Window Crossing PracticalSplit Transfer AllSplit Power "
+    "Slope Phase Range Increment Approximation Alignment Sharp "
     "Drift Sparse Obstruction "
     "DivisorGap Modulus GapStarts GapRate Isolated Seeds Centers Neighbors "
     "Prescribed Blocks Travel Passage"
