@@ -1,0 +1,20 @@
+cutoff	10000000000
+vertices	582798892
+largest_vertex	10000000000
+leaves	293241018
+first_common_vertex	10000007490
+max_gap	6738	6311608032
+max_delay	31040	5660177856
+max_gap_squared_over_start	54	156
+max_delay_squared_over_start	1218	18096
+last_gap_above_4_floor_sqrt	156
+last_delay_above_10_floor_sqrt	0
+last_delay_above_floor_sqrt	266418768
+last_delay_cubed_above_square	51136
+root_vertices	44921209
+funnels	1844
+last_funnel	9997779186
+longest_completed_funnel_interval	134684194	8639633792
+max_incoming	19	3428336802
+max_crossing_edges	51	5973471868
+max_distinct_targets	29	5131461240
