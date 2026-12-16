@@ -6,7 +6,9 @@ Split $2(n+1)$ into two practical numbers as close to equal as possible. Call th
 
 $$20\to12\to18\to10\to8\to6\to4.$$
 
-**Results.** The [Lean proofs](Barrier.lean) establish the conjecture through 632 and reduce the general case to two questions about finite intervals. The bound $3q(n)\le4n$ holds for every $n\ge633$. The [separate computation](results.tsv) verifies the orbit conjecture and both interval tests through ten billion. Neither of the interval tests has a general proof here.
+**Uniform bound.** Every positive even number $2z$ is a sum of two practical numbers within $44\,544 z^{23/24}$ of $z$. This gives $q(n)=n+1+O(n^{23/24})$. The [proof and algorithm](Split.md) use an exact quadratic inverse modulo a power of two. [Power.lean](Power.lean) proves the theorem. [Drift.lean](Drift.lean), [Sparse.lean](Sparse.lean) and [Obstruction.lean](Obstruction.lean) turn it into a polynomial growth bound and explicit restrictions on the frequency of halvings. The [constructor](construct.py) returns the pair with certificates for both summands.
+
+**Orbit results.** The [Lean proofs](Barrier.lean) establish the conjecture through 632 and reduce the general case to two questions about finite intervals. The bound $3q(n)\le4n$ holds for every $n\ge633$. The [separate computation](results.tsv) verifies the orbit conjecture and both interval tests through ten billion. Neither interval test has a general proof here. The [upstream submission](https://github.com/lefttosolve2/open-math-agents/pull/300347) contains the finite base case and reduction. The power bound and its consequences are additional research on this branch.
 
 ## Source and conventions
 
@@ -79,6 +81,8 @@ The checker tries 78 and multiples $mr$ with $1\le r\le2m$ for $m$ among $6,8,12
 
 ## Computational results
 
+The [Left to Solve notes](https://lefttosolve.com/p/oeis-a198472/agent.txt) record @ilpoli's earlier search through 800 million and @brennanmceachran's exact description of increasing runs. [Split.md](Split.md) discusses the latter contributor's earlier asymptotic bound.
+
 [Orbit.cpp](Orbit.cpp) checked the stronger statement that **the first halving lands below the start** for each integer from 5 to 10,000,000,000, inclusive. This implies eventual arrival at 4 by strong induction since a landing is at least 4. The code checks the first two steps from 4 separately. No cutoff is imposed at the largest starting value during a trajectory. The table extends one million beyond it. An exhausted table or a run reaching 256 rises would fail the check.
 
 | Observation | Value | First start attaining it |
@@ -102,10 +106,12 @@ Store a bit at index $i$ for a practical $2i$. Starting with $i=\lfloor n/2\rflo
 
 ## Reproduction
 
-From this directory in a checkout of this branch, use a repository with the pinned Lean project set up. [verify.py](verify.py) checks the SHA-256 of the original statement, builds in a temporary directory and checks 39 axiom reports across seven modules. The reference statement contains the open conjecture. No theorem here uses that admission. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. The local run used Lean 4.33.1.
+From this directory in a checkout of this branch, use a repository with the pinned Lean project set up. [verify.py](verify.py) checks the SHA-256 of the original statement, builds in a temporary directory and checks 92 axiom reports across 17 modules. The reference statement contains the open conjecture. No theorem here uses that admission. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. The local run used Lean 4.33.1.
 
 ```sh
 python3 -B verify.py --replay
+python3 -B test_construct.py
+python3 -B construct.py 21
 python3 -B experiment.py --sanitize
 python3 -B experiment.py --jobs 2 --full
 ```

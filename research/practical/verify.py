@@ -11,7 +11,11 @@ from hashlib import sha256
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-LOCAL = "Scale Pair Balance Scales Step Caps Barrier".split()
+LOCAL = (
+    "Scale Pair Balance Scales Step Caps Barrier "
+    "Dyadic Quadratic Window Crossing PracticalSplit AllSplit Power "
+    "Drift Sparse Obstruction"
+).split()
 STATEMENT = "363ed7bc7636019c071a972063766ed762c15b595e3b84cd26fb5df4a241a716"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
