@@ -48,6 +48,17 @@ LOCAL = [
     "Census",
     "Exclude",
     "Result",
+    "Collection",
+    "Blocks",
+    "Support",
+    "Split",
+    "Represent",
+    "Trial",
+    "Force",
+    "Carry",
+    "Snap",
+    "Window",
+    "Checks",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 

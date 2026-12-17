@@ -19,7 +19,17 @@ theorem sq_dvd {p Q : ℕ} (hp : p.Prime) (hd : p ∣ Q) (hs : IsSquare Q) :
   rw [sq]
   exact Nat.mul_dvd_mul ht ht
 
-theorem Witness.small_support {w Q x y : ℕ} (H : Witness w Q x y)
+/-- Besides the period and square conditions, retain access to at
+least one contributing pair whenever a full factor 487^2 occurs. -/
+structure Joint (Q : ℕ) : Prop extends Periods Q where
+  square : IsSquare Q
+  proper : ¬Q ∣ 9
+  realize : 487^2 ∣ Q → ∃ q x y, q ∣ Q ∧ 487^2 ∣ q ∧ Pair q x y
+
+theorem Witness.joint {w Q x y : ℕ} (H : Witness w Q x y) : Joint Q :=
+  ⟨H.periods, H.square, H.proper, fun hd => ⟨Q,x,y,dvd_refl _,hd,H.toPair⟩⟩
+
+theorem Joint.small_support {Q : ℕ} (H : Joint Q)
     (hmax : ∀ p : ℕ, p.Prime → p ∣ Q → p ≤ 487) :
     ∀ p : ℕ, p.Prime → p ∣ Q → p = 3 ∨ p = 487 := by
   intro p hp hd
@@ -48,7 +58,7 @@ theorem Witness.small_support {w Q x y : ℕ} (H : Witness w Q x y)
       · exact ((by decide : Nat.Prime 3).eq_one_or_self_of_dvd p
           (hp.dvd_of_dvd_pow hd3)).resolve_left hp.ne_one
 
-theorem Witness.has_487 {w Q x y : ℕ} (H : Witness w Q x y)
+theorem Joint.has_487 {Q : ℕ} (H : Joint Q)
     (hs : ∀ p : ℕ, p.Prime → p ∣ Q → p = 3 ∨ p = 487) :
     487 ∣ Q := by
   by_contra hn
@@ -70,7 +80,7 @@ theorem v3_upper {Q : ℕ} (hs : IsSquare Q)
   rw [hk, padicValNat.mul hv hv] at hn ⊢
   omega
 
-theorem Witness.bound {w Q x y : ℕ} (H : Witness w Q x y)
+theorem Joint.bound {Q : ℕ} (H : Joint Q)
     (hs : ∀ p : ℕ, p.Prime → p ∣ Q → p = 3 ∨ p = 487) :
     Q ∣ 172896201 := by
   have hh : Q ∣ 10^486-1 := by
@@ -91,5 +101,20 @@ theorem Witness.bound {w Q x y : ℕ} (H : Witness w Q x y)
       by_contra! hf
       exact (by decide +kernel : ¬487^3 ∣ 10^486-1) ((pow_dvd_pow 487 hf).trans (hd.trans hh))
     exact dvd_mul_of_dvd_right (pow_dvd_pow 487 hu) _
+
+theorem Witness.small_support {w Q x y : ℕ} (H : Witness w Q x y)
+    (hmax : ∀ p : ℕ, p.Prime → p ∣ Q → p ≤ 487) :
+    ∀ p : ℕ, p.Prime → p ∣ Q → p = 3 ∨ p = 487 :=
+  H.joint.small_support hmax
+
+theorem Witness.has_487 {w Q x y : ℕ} (H : Witness w Q x y)
+    (hs : ∀ p : ℕ, p.Prime → p ∣ Q → p = 3 ∨ p = 487) :
+    487 ∣ Q :=
+  H.joint.has_487 hs
+
+theorem Witness.bound {w Q x y : ℕ} (H : Witness w Q x y)
+    (hs : ∀ p : ℕ, p.Prime → p ∣ Q → p = 3 ∨ p = 487) :
+    Q ∣ 172896201 :=
+  H.joint.bound hs
 
 end DigitPairs

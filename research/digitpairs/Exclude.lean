@@ -56,16 +56,27 @@ theorem no_scaled {x y : ℕ} (H : Tracks maxQ x y) (hx : ¬487^2 ∣ x) : False
     rw [Nat.mod_mod_of_dvd _ (by decide : 487^2 ∣ maxQ)]
     exact h
 
+theorem Joint.large {Q : ℕ} (H : Joint Q) :
+    ∃ p : ℕ, Wieferich10 p ∧ 487 < p ∧ p^2 ∣ Q ∧
+        ∀ q : ℕ, q.Prime → q ∣ Q → q ≤ p := by
+  have hq : 1 < Q := by
+    have := H.positive
+    by_contra! he
+    exact H.proper (by rw [show Q = 1 by omega]; exact one_dvd _)
+  obtain ⟨p,hp,hd,hm⟩ := H.greatest hq H.square
+  refine ⟨p,hp,?_,sq_dvd hp.1 hd H.square,hm⟩
+  by_contra! h
+  have hu := H.small_support fun q hq hq' => (hm q hq hq').trans h
+  obtain ⟨q,x,y,hq',hs,hxy⟩ :=
+    H.realize (sq_dvd (by norm_num) (H.has_487 hu) H.square)
+  obtain ⟨X,Y,ht,hx⟩ := hxy.scaled hs (hq'.trans (H.bound hu))
+  exact no_scaled ht hx
+
 theorem Witness.large {w Q x y : ℕ} (H : Witness w Q x y) :
     ∃ p : ℕ, Wieferich10 p ∧ 487 < p ∧ p^2 ∣ Q ∧ p^2 ∣ 10^w-1 ∧
         ∀ q : ℕ, q.Prime → q ∣ Q → q ≤ p := by
-  obtain ⟨p,hp,hd,hm⟩ := H.prime
-  have hs := sq_dvd hp.1 hd H.square
-  refine ⟨p,hp,?_,hs,hs.trans H.divides,hm⟩
-  by_contra! h
-  have hu := H.small_support fun q hq hq' => (hm q hq hq').trans h
-  obtain ⟨X,Y,ht,hx⟩ := scaled H (H.has_487 hu) (H.bound hu)
-  exact no_scaled ht hx
+  obtain ⟨p,hp,hp',hs,hm⟩ := H.joint.large
+  exact ⟨p,hp,hp',hs,hs.trans H.divides,hm⟩
 
 /-- Necessary condition for the specific construction in R1.H2. -/
 theorem necessary (H : OMA.R_oeis_a087597_R1.H2) :

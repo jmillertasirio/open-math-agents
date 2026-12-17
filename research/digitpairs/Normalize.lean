@@ -30,16 +30,17 @@ theorem normalize {x : ℕ} (hx : ¬487^2 ∣ x) :
   · obtain ⟨k,hk⟩ := inverse_power h
     exact ⟨k,Or.inl hk⟩
 
-theorem scaled {w Q x y : ℕ} (H : Witness w Q x y)
-    (h : 487 ∣ Q) (hd : Q ∣ 172896201) :
+theorem Pair.scaled {Q x y : ℕ} (H : Pair Q x y)
+    (hs : 487^2 ∣ Q) (hd : Q ∣ 172896201) :
     ∃ X Y, Tracks 172896201 X Y ∧ ¬487^2 ∣ X := by
+  have h : 487 ∣ Q := (by decide : 487 ∣ 487^2).trans hs
   obtain ⟨g,hg⟩ := hd
   rw [mul_comm] at hg
   have hp : Nat.Prime 487 := by norm_num
   have hgpos : 0 < g := Nat.pos_of_mul_pos_right (show 0 < g*Q by omega)
   have hr : ¬487 ∣ g := by
     intro hh
-    have hd' := Nat.mul_dvd_mul hh (sq_dvd hp h H.square)
+    have hd' := Nat.mul_dvd_mul hh hs
     rw [←hg] at hd'
     exact (by decide : ¬ 487*487^2 ∣ 172896201) hd'
   have ht : Tracks 172896201 (g*x) (g*y) := by
@@ -56,5 +57,10 @@ theorem scaled {w Q x y : ℕ} (H : Witness w Q x y)
   have h1 := (hp.dvd_mul.mp (dvd_trans (by decide : 487 ∣ 487^2) hx)).resolve_left hr
   have h2 := (hp.dvd_mul.mp hy).resolve_left (by decide +kernel)
   exact H.reduced 487 hp h ⟨h1,(hp.dvd_mul.mp h2).resolve_left hr⟩
+
+theorem scaled {w Q x y : ℕ} (H : Witness w Q x y)
+    (h : 487 ∣ Q) (hd : Q ∣ 172896201) :
+    ∃ X Y, Tracks 172896201 X Y ∧ ¬487^2 ∣ X :=
+  H.scaled (sq_dvd (by norm_num) h H.square) hd
 
 end DigitPairs

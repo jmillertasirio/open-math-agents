@@ -9,7 +9,23 @@ theorem fermat {p : ℕ} (hp : p.Prime) (hc : p.Coprime 10) :
   (Nat.modEq_iff_dvd' (Nat.one_le_pow _ _ (by decide))).mp
     (Nat.ModEq.pow_card_sub_one_eq_one hp hc.symm).symm
 
-theorem Pair.propagate {Q x y p a : ℕ} (H : Pair Q x y)
+/-- The prime argument uses only this period implication, which is
+preserved by taking a least common multiple of many denominators. -/
+structure Periods (Q : ℕ) : Prop where
+  positive : 0 < Q
+  decimal : Q.Coprime 10
+  radical : ∀ {k : ℕ}, 0 < k → (∀ p, Nat.Prime p → p ∣ Q → p ∣ 10^k-1) → Q ∣ 10^k-1
+
+theorem Pair.periods {Q x y : ℕ} (H : Pair Q x y) : Periods Q :=
+  ⟨H.positive, H.decimal, fun hk => H.radical hk⟩
+
+theorem Periods.odd {Q q : ℕ} (H : Periods Q) (hq : q.Prime) (hd : q ∣ Q) :
+    Odd q := by
+  apply hq.odd_of_ne_two
+  rintro rfl
+  exact (by decide : ¬ Nat.Coprime 2 10) (H.decimal.of_dvd_left hd)
+
+theorem Periods.propagate {Q p a : ℕ} (H : Periods Q)
     (hp : p.Prime) (hd : p ∣ Q) (hpa : p^a ∣ Q) :
     p^a ∣ 10^(p-1)-1 ∨
       ∃ q : ℕ, q.Prime ∧ q ∣ Q ∧ p < q ∧ p ∣ q-1 := by
@@ -54,7 +70,7 @@ theorem Pair.propagate {Q x y p a : ℕ} (H : Pair Q x y)
 
 /-- A nontrivial square common denominator has a base-ten Wieferich
 prime at its largest prime factor. -/
-theorem Pair.greatest {Q x y : ℕ} (H : Pair Q x y)
+theorem Periods.greatest {Q : ℕ} (H : Periods Q)
     (hbig : 1 < Q) (hsq : IsSquare Q) :
     ∃ p : ℕ, Wieferich10 p ∧ p ∣ Q ∧ ∀ q : ℕ, q.Prime → q ∣ Q → q ≤ p := by
   have hn : Q.primeFactors.Nonempty := by
@@ -76,5 +92,16 @@ theorem Pair.greatest {Q x y : ℕ} (H : Pair Q x y)
   rcases H.propagate hp hd hs with h | ⟨q,hq,hq',hlt,_⟩
   · exact h
   · exact (hlt.not_ge (hu q hq hq')).elim
+
+theorem Pair.propagate {Q x y p a : ℕ} (H : Pair Q x y)
+    (hp : p.Prime) (hd : p ∣ Q) (hpa : p^a ∣ Q) :
+    p^a ∣ 10^(p-1)-1 ∨
+      ∃ q : ℕ, q.Prime ∧ q ∣ Q ∧ p < q ∧ p ∣ q-1 :=
+  H.periods.propagate hp hd hpa
+
+theorem Pair.greatest {Q x y : ℕ} (H : Pair Q x y)
+    (hbig : 1 < Q) (hsq : IsSquare Q) :
+    ∃ p : ℕ, Wieferich10 p ∧ p ∣ Q ∧ ∀ q : ℕ, q.Prime → q ∣ Q → q ≤ p :=
+  H.periods.greatest hbig hsq
 
 end DigitPairs
