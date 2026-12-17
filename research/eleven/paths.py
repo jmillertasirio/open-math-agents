@@ -1,4 +1,4 @@
-"""Independent arithmetic checks for Sparse.lean.
+"""Independent arithmetic checks for Sparse.lean and Ninth.lean.
 
 Use ordinary lists of counts. There are no packed bit vectors, no path
 enumeration and no dependence on Lean output. Python 3.10 or later.
@@ -50,40 +50,45 @@ def periods(q, length):
     return result
 
 
-def cutoff(q, m, i):
+def cutoff(q, m, i, high):
     """Use the actual sum of divisors of 2m."""
     twos = 2 * m // 3**i
     require(twos * 3**i == 2 * m and twos > 0 and twos & (twos - 1) == 0, m, i)
     sigma = (2 * twos - 1) * sum(3**j for j in range(i + 1))
-    need = 18 * (HIGH * q) ** 2 - m * sigma // 2
+    need = 18 * (high * q) ** 2 - m * sigma // 2
     cut = 0 if need <= 0 else isqrt(need // 18) + 2
     require(cut * (18 * cut - 7) >= need, q, m, i)
     return cut
 
 
-def remove_successes(counts, q, i, p):
-    for j in range(6):
+def remove_successes(counts, q, i, p, d, low, high, fine):
+    supply = 2**182 * 3**106 if fine else SUPPLY
+    for j in range(4 if fine else 6):
         m = p // (1 << j)
-        require(m > 0 and p == m * (1 << j) and SUPPLY % m == 0, q, i, j)
-        cut = cutoff(q, m, i)
+        require(m > 0 and p == m * (1 << j) and supply % m == 0, q, i, j)
+        cut = cutoff(q, m, i, high)
         for start in range(0, p, m):
             edge = start + cut
             # The entire possible interval for the remainder must work.
-            first = 0 if edge == 0 else edge // q + 1 + i + 4
-            last = (start + min(LOW * q, m)) // q
+            first = 0 if edge == 0 else edge // d + 1 + i + 4
+            last = (start + min(low * q, m)) // d
             if first < last:
                 require(last <= len(counts), q, i, j)
                 counts[first:last] = [0] * (last - first)
 
 
-def verify(name, q, length, upper, pad=0):
+def verify(name, q, length, upper, pad=0, *, low=LOW, high=HIGH, fine=False):
     p = periods(q, length)
-    require(
-        0 <= length <= 53 and p[0] <= 32768 * q and 2 * 8**length + pad < 2**161, name
-    )
+    d = q // 2 if fine else q
+    require(p[0] <= 32768 * d, name)
+    if fine:
+        require(0 <= length <= 106 and q == 2 * d and 6 * 2**97 + pad < 2**100, name)
+    else:
+        require(0 <= length <= 53 and 2 * 8**length + pad < 2**161, name)
     counts = []
     for i in range(length, -1, -1):
-        size = p[i] // q + i + 5
+        size = p[i] // d + i + 5
+        require(size <= 2 ** (17 if fine else 16), name, i)
         if i == length:
             counts = [1] * size
         else:
@@ -91,13 +96,14 @@ def verify(name, q, length, upper, pad=0):
             counts = [0] * size
             g = p[i + 1] // 3
             for step in range(-3, 3):
-                offset = -((-step * g) // q)
+                offset = -((-step * g) // d)
                 for cell in range(max(0, -offset), min(size, len(following) - offset)):
                     counts[cell] += following[cell + offset]
-        remove_successes(counts, q, i, p[i])
+        remove_successes(counts, q, i, p[i], d, low, high, fine)
+        require(max(counts) < (2**97 if fine else 2 * 8 ** (length - i)), name, i)
     folded = reduce(or_, (x + pad for x in counts), pad)
     require(max(counts) + pad <= folded <= upper + pad, name, folded, upper, pad)
-    print(f"{name:>10} {length:>4} {max(counts):>17,} {folded:>17,} {upper:>17,}")
+    print(f"{name:>10} {length:>4} {max(counts):>39,} {folded:>39,} {upper:>39,}")
     return p[0], p[-1]
 
 
@@ -161,9 +167,60 @@ def initial_scales():
     return 18 * (LOW * scales[0]) ** 2
 
 
+def finer_checks(start):
+    long = (
+        (6455, 6475),
+        (6471, 6487),
+        (6483, 6504),
+        (6500, 6521),
+        (6517, 6538),
+        (6534, 6553),
+    )
+    medium = (
+        (3260, 3600),
+        (3598, 3970),
+        (3967, 4400),
+        (4397, 4850),
+        (4847, 5400),
+        (5397, 5960),
+        (5957, 6553),
+    )
+    require(long[0][0] == LOW and medium[0][0] == 3260)
+    for pairs in long, medium:
+        require(pairs[-1][1] == HIGH)
+        for (_, high), (low, _) in zip(pairs, pairs[1:]):
+            require(1001 * low * low <= 1000 * high * high, high, low)
+    for low, high in long:
+        n, r, c, p = (
+            (94, 149, 2**83 - 2**81, 2**81) if high <= 6487 else (106, 168, 2**93, 0)
+        )
+        a, b = verify(f"{low}-{high}", 2**168, n, c, p, low=low, high=high, fine=True)
+        require(a == UNIT * 2**168 and b == UNIT * 3**n * 2 ** (168 - r), low, high)
+        require(LOW * 3**n <= low * 2**r and high * 2**r <= HIGH * 3**n, low, high)
+        require(n <= r and c**9 <= 2 ** (5 * r), low, high)
+    require(2 * 3**52 <= 2**84 and 3 * 80 + 84 <= 4 * 81 and 3 * 155 + 182 <= 4 * 162)
+    for low, high in medium:
+        a, b = verify(f"{low}-{high}", 2**55, 35, 2**39, low=low, high=high, fine=True)
+        require(a == UNIT * 2**55 and b == UNIT * 3**35 >= a, low, high)
+    for u in range(56, 84):
+        s = 2 ** (u - 55 + 14)
+        require(4096 <= s and (s * 2**39) ** 9 <= 2**244 * (2 ** (u + 14)) ** 5, u)
+    middle = 18 * (3260 * 2**56) ** 2
+    require(start <= 18 * (3260 * 2**84) ** 2 and 1001 * 4 * 3260**2 <= 1000 * HIGH**2)
+    require(UNIT**2 <= 2 * 18 * 3260**2)
+    volume = 25 * 10**14
+    c = 5 * 10**18
+    require(16 * 32768 * 2 == 4096 * 256)
+    require(2 ** (2 * 244 + 5) <= 16**9 * volume**9)
+    require(2000**9 * 1000**5 <= 1999**9 * 1001**5 and c == 2000 * volume)
+    require((11 * middle // 10) ** 4 <= c**9)
+    require((10**6 * c) ** 9 <= (10**56) ** 4)
+    print("Intermediate range starts at", middle)
+
+
 def main():
     print(
-        f"{'block':>10} {'n':>4} {'max paths':>17} {'OR with padding':>17} {'cost':>17}"
+        f"{'block':>10} {'n':>4} {'max paths':>39} {'OR with padding':>39} {'cost':>39}"
     )
     core()
     endpoints()
@@ -174,7 +231,8 @@ def main():
     require(2000**12 * 1000**7 <= 1999**12 * 1001**7)
     require(2000 * volume == 10**23)
     require((11 * start // 10) ** 5 <= (26 * 10**23) ** 12)
-    print("First scale starts at", start)
+    print("Full range of scales starts at", start)
+    finer_checks(start)
     print("All arithmetic checks passed.")
 
 

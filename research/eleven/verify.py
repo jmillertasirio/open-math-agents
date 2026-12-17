@@ -31,7 +31,16 @@ PINS = [
         ["OMA_a373615_interval", "OMA_a373615_extend", "OMA.solution"],
     ],
 ]
-LOCAL = ["Hendecagonal", "Evidence", "Listed", "Count", "Witness", "Samples", "Sparse"]
+LOCAL = [
+    "Hendecagonal",
+    "Evidence",
+    "Listed",
+    "Count",
+    "Witness",
+    "Samples",
+    "Sparse",
+    "Ninth",
+]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 

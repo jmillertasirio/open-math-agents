@@ -1168,7 +1168,7 @@ theorem extend_left {T a b : ℕ} (ha : 1 ≤ a) (hb : b ≤ 52) (hf : Fits T (s
     exact apply_scale hc ha hf hs
 
 theorem extend_right {T u v : ℕ} (hu : 1 ≤ u) (hu' : u ≤ 84) (hf : Fits T (scale u v)) :
-    ∃ j s c : ℕ, j ≤ v+61 ∧ 256 ∣ s ∧ span (scale u v) ≤ s*3^j ∧
+    ∃ j s c : ℕ, j ≤ v+61 ∧ 4096 ∣ s ∧ span (scale u v) ≤ s*3^j ∧
       c^12*s^12 ≤ 2^155*(2^(u+14))^7 ∧
       Controls T (span (scale u v)) (s*3^j) (reserve u v) c := by
   obtain ⟨k,N,f,M,hk,hm,hc,h⟩ := final_cases hu hu'
@@ -1181,7 +1181,7 @@ theorem extend_right {T u v : ℕ} (hu : 1 ≤ u) (hu' : u ≤ 84) (hf : Fits T 
     rw [h₂,scale,pow_add,pow_add 3 v]
     ring
   refine ⟨v+N,2^(u-k+14),2^f,by omega,?_,?_,?_,?_⟩
-  · exact Nat.pow_dvd_pow 2 (by omega : 8 ≤ u-k+14)
+  · exact Nat.pow_dvd_pow 2 (by omega : 12 ≤ u-k+14)
   · rw [he,ht]
     exact Nat.mul_le_mul_left _ hl
   · have hw' : (2^f)^12*(2^(u-k+14))^5*(2^14)^7 ≤ 2^155*(2^(k+14))^7 :=
@@ -1405,7 +1405,8 @@ theorem framed {T a b : ℕ} (ht : 0 < T) (ha : 1 ≤ a) (hb : b ≤ 52)
   obtain ⟨ds,hd',he⟩ := remove_cells (scale_pos a b) hf ha₂ hA h
   have hcard : ns.card ≤ 2^24*((r*s)*(p*c*f))^2 := by
     refine label_count (a:=a+104) (b:=a+b+61) (T:=T) (Nat.pow_dvd_pow _ hi)
-      (Nat.pow_dvd_pow _ (by omega)) (by positivity) (by positivity) hA hB rfl rfl hs hd' he ?_
+      (Nat.pow_dvd_pow _ (by omega)) (by positivity) (by positivity) hA hB rfl rfl
+      (dvd_trans (by decide : 256 ∣ 4096) hs) hd' he ?_
     exact fun n ht' => ⟨hn n ht',frame_bound hf hg ha₁ hb₁ ht (hn n ht')⟩
   refine (Nat.pow_le_pow_left hcard _).trans
     (compensate (combined (by positivity) (by positivity) hp ?_ hh) ha₂ hf)

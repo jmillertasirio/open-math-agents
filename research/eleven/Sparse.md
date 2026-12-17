@@ -1,5 +1,7 @@
 # How many exceptions can remain?
 
+This page proves the initial estimate and develops the tools used in the [stronger five-ninths bound](Ninth.md).
+
 Let $U(k)=k(9k-7)/2$, with $k$ a nonnegative integer. Write $E(X)$ for the number of positive integers at most $X$ that have no representation as a positive practical number plus $U(k)$.
 
 **Theorem.** For every integer $X\ge0$,
