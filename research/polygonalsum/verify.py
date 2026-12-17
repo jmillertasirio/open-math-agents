@@ -48,6 +48,15 @@ LOCAL = [
     "TerminalBridge",
     "Spacing",
     "Explicit",
+    "Factors",
+    "FactorScreen",
+    "FactorLayers",
+    "FactorRoots",
+    "Split",
+    "FactorTerminal",
+    "FactorBridge",
+    "FactorHit",
+    "Uniform",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 

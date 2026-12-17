@@ -2,7 +2,9 @@
 
 **Every sufficiently large integer is a practical number plus an ordinary pentagonal number.** [Read the proof](Proof.md) or see [the two concluding theorems in Lean](Eventual.lean). This proves the case $s=5$ of [Somu and Tran, Conjecture 13](https://cs.uwaterloo.ca/journals/JIS/VOL27/Somu/somu5.pdf). The proof allows $P(k)=k(3k-1)/2$ for $k=0,1,2,\ldots$. It uses no negative indices.
 
-[OEIS A373421](https://oeis.org/A373421) asks for more. The [explicit version](Explicit.md) proves that all inputs with at least 10,637 decimal digits have a representation. The 13 recorded exceptions run from 10 to 2671. The authors report a check below $10^8$ in Table 1. **The assertion that 2671 is the largest exception remains open in this work.**
+[OEIS A373421](https://oeis.org/A373421) asks for more. The [explicit version](Explicit.md) proves that all inputs with at least 10,637 decimal digits have a representation. The 13 recorded exceptions run from 10 to 2671. The authors report a check below $10^8$ in Table 1. The explicit cutoff alone leaves a finite range above 2671. [PR #304418 by @damred](https://github.com/lefttosolve2/open-math-agents/pull/304418) addresses the last remaining step of a separate route to the exact maximum.
+
+**A prescribed divisor and index class.** For every positive odd integer $c$ and $n\ge\max(10^{10636}c^2,3\,000\,000c^4)$, every solution of $P(r)\equiv n\pmod c$ gives a representation with $k\equiv r\pmod c$ and a practical multiple of $162c$. The [argument](Uniform.md) also gives a smaller bound when two classes are available.
 
 ## What is proved
 
@@ -10,6 +12,9 @@
 |---|---|
 | All sufficiently large inputs have a representation | [`PentagonalTail.eventual`](Eventual.lean) |
 | Every $n\ge10^{10636}$ has a representation | [`PentagonalTail.decimal`](Explicit.lean) |
+| Every prescribed class for odd $c$ above the explicit bound | [`PentagonalTail.Factor.uniform`](Uniform.lean) |
+| Exact congruence criterion for a practical multiple of $c$ | [`PentagonalTail.Factor.criterion`](Uniform.lean) |
+| At most one root class can fail when $K\ge2^{202}c^2$ | [`PentagonalTail.Factor.two_roots`](Split.lean) |
 | The set of positive exceptions is finite | [`PentagonalTail.finite`](Eventual.lean) |
 | Every $2672\le n<2{,}520{,}000$ has a representation | [`PentagonalSeven.small`](Seven.lean) |
 | Every $n>2671$ congruent to 0, 1 or 5 modulo 7 has a representation | [`PentagonalSeven.all`](Seven.lean) |
@@ -30,7 +35,7 @@ python3 -B research/polygonalsum/terminal.py
 python3 -B research/polygonalsum/audit.py
 ```
 
-[verify.py](verify.py) checks the hashes of the upstream sources and recompiles everything in a fresh directory. The local results use the exact [statement definitions](../../statements/oeis-a373421.lean). The upstream file has a placeholder for the conjecture. No proof here depends on that placeholder. The script checks the axiom reports of the parent reduction and each local theorem against `propext`, `Classical.choice` and `Quot.sound`. With `--replay`, it also runs Lean’s `leanchecker`. The check on Lean 4.33.1 passed all 109 axiom checks.
+[verify.py](verify.py) checks the hashes of the upstream sources and recompiles everything in a fresh directory. The local results use the exact [statement definitions](../../statements/oeis-a373421.lean). The upstream file has a placeholder for the conjecture. No proof here depends on that placeholder. The script checks the axiom reports of the parent reduction and each local theorem against `propext`, `Classical.choice` and `Quot.sound`. With `--replay`, it also runs Lean’s `leanchecker`. The check on Lean 4.33.1 passed all 155 axiom checks.
 
 [residues.py](residues.py) repeats the calculation for the 99 periods using exact closed intervals in place of the rounded masks. [terminal.py](terminal.py) checks the 64 disjointness tests and both power comparisons used in the explicit version. [audit.py](audit.py) checks the finite range, the ten windows and their three chains for the modulo seven proof. It can also print a representation for a large input in any of the three classes.
 
