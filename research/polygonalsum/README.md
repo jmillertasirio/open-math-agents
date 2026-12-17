@@ -1,15 +1,24 @@
 # Practical numbers plus ordinary pentagonal numbers
 
-**Every sufficiently large integer is a practical number plus an ordinary pentagonal number.** [Read the proof](Proof.md) or see [the two concluding theorems in Lean](Eventual.lean). This proves the case $s=5$ of [Somu and Tran, Conjecture 13](https://cs.uwaterloo.ca/journals/JIS/VOL27/Somu/somu5.pdf). The proof allows $P(k)=k(3k-1)/2$ for $k=0,1,2,\ldots$. It uses no negative indices.
+**There are exactly 13 positive exceptions. The largest is 2671.** The [combined Lean proof](sharp/README.md) uses the original [A373421](https://oeis.org/A373421) definitions and upstream proofs, including the last step by [@damred in PR #304418](https://github.com/lefttosolve2/open-math-agents/pull/304418). A new [table proof](Table.lean) verifies the full list through 2671. [Complete.lean](sharp/Complete.lean) combines the two results.
 
-[OEIS A373421](https://oeis.org/A373421) asks for more. The [explicit version](Explicit.md) proves that all inputs with at least 10,637 decimal digits have a representation. The 13 recorded exceptions run from 10 to 2671. The authors report a check below $10^8$ in Table 1. The explicit cutoff alone leaves a finite range above 2671. [PR #304418 by @damred](https://github.com/lefttosolve2/open-math-agents/pull/304418) addresses the last remaining step of a separate route to the exact maximum.
+```text
+10 15 22 27 103 114 186 244 494 619 1154 1854 2671
+```
 
-**A prescribed divisor and index class.** For every positive odd integer $c$ and $n\ge\max(10^{10636}c^2,3\,000\,000c^4)$, every solution of $P(r)\equiv n\pmod c$ gives a representation with $k\equiv r\pmod c$ and a practical multiple of $162c$. The [argument](Uniform.md) also gives a smaller bound when two classes are available.
+We use $P(k)=k(3k-1)/2$ for $k=0,1,2,\ldots$. A practical number is a positive integer whose distinct divisors can realize every sum from 1 through that integer.
+
+**A second approach.** The [finiteness proof](Proof.md) settles the pentagonal case of [Somu and Tran, Conjecture 13](https://cs.uwaterloo.ca/journals/JIS/VOL27/Somu/somu5.pdf). Its [explicit version](Explicit.md) covers every $n\ge10^{10636}$. A [computer-assisted argument](sharp/Proof.md) reaches the sharp maximum using two endpoint powers. Lean checks the individual representations and the elimination of the 64 large-input triples. Completeness of the enumerations in this second approach relies on the external programs.
+
+**Every admissible index class.** For each positive $c$, above an [explicit threshold](AllClasses.md), $P(r)\equiv n\pmod c$ is necessary and sufficient for a representation $n=p+P(k)$ with $p$ practical, $c\mid p$ and $k\equiv r\pmod{2c}$. We can even require $324c\mid p$. This includes even $c$. For odd $c$, [a smaller threshold](Uniform.md) works when prescribing only $k\bmod c$.
 
 ## What is proved
 
 | Result | Lean declaration |
 |---|---|
+| Exact maximum, complete list and count with the upstream steps | [`verify_maximum`](sharp/Maximum.lean), [`verify_table` and `count_exceptions`](sharp/Complete.lean) |
+| Exact list through 2671 independently of the upper bound | [`PentagonalTable.exact_table`](Table.lean) |
+| Every index class modulo $2c$ for arbitrary $c>0$ | [`PentagonalTail.Factor.all_residues`](AllClasses.lean), [`quantitative` and `exact_criterion`](Effective.lean) |
 | All sufficiently large inputs have a representation | [`PentagonalTail.eventual`](Eventual.lean) |
 | Every $n\ge10^{10636}$ has a representation | [`PentagonalTail.decimal`](Explicit.lean) |
 | Every prescribed class for odd $c$ above the explicit bound | [`PentagonalTail.Factor.uniform`](Uniform.lean) |
@@ -25,17 +34,20 @@ The key observation in the finiteness proof is that remainders for **99 consecut
 
 ## Verification
 
+For the combined maximum, full list, external enumerations and optional replay of 62,247 individual representations, see [the complete verification instructions](sharp/README.md). The checks below cover the separate results of this branch, including the every-modulus theorem.
+
 From the root of a checkout of this branch with Lean and Python 3.10 or later available, run the first command once to set up the upstream project.
 
 ```sh
 tools/oma.sh setup
 python3 -B research/polygonalsum/verify.py --replay
+python3 -B research/polygonalsum/table.py
 python3 -B research/polygonalsum/residues.py
 python3 -B research/polygonalsum/terminal.py
 python3 -B research/polygonalsum/audit.py
 ```
 
-[verify.py](verify.py) checks the hashes of the upstream sources and recompiles everything in a fresh directory. The local results use the exact [statement definitions](../../statements/oeis-a373421.lean). The upstream file has a placeholder for the conjecture. No proof here depends on that placeholder. The script checks the axiom reports of the parent reduction and each local theorem against `propext`, `Classical.choice` and `Quot.sound`. With `--replay`, it also runs Lean’s `leanchecker`. The check on Lean 4.33.1 passed all 155 axiom checks.
+[verify.py](verify.py) checks the hashes of the upstream sources and recompiles everything in a fresh directory. The local results use the exact [statement definitions](../../statements/oeis-a373421.lean). The upstream file has a placeholder for the conjecture. No proof here depends on that placeholder. The script checks the axiom reports of the parent reduction and each local theorem against `propext`, `Classical.choice` and `Quot.sound`. With `--replay`, it also runs Lean’s `leanchecker`. The default run checks 221 axiom reports on Lean 4.33.1.
 
 [residues.py](residues.py) repeats the calculation for the 99 periods using exact closed intervals in place of the rounded masks. [terminal.py](terminal.py) checks the 64 disjointness tests and both power comparisons used in the explicit version. [audit.py](audit.py) checks the finite range, the ten windows and their three chains for the modulo seven proof. It can also print a representation for a large input in any of the three classes.
 
@@ -43,7 +55,7 @@ python3 -B research/polygonalsum/audit.py
 python3 -B research/polygonalsum/audit.py 6086724572676090
 ```
 
-This gives $6{,}086{,}724{,}572{,}676{,}090=5{,}005{,}187{,}785{,}687{,}040+P(26{,}851{,}900)$. The Python scripts require only the standard library. Their outputs are independent checks and are not inputs to Lean.
+This gives $6{,}086{,}724{,}572{,}676{,}090=5{,}005{,}187{,}785{,}687{,}040+P(26{,}851{,}900)$. These Python checks use the standard library. The Lean sources contain their own data for the proofs above.
 
 ## Sources
 

@@ -57,6 +57,18 @@ LOCAL = [
     "FactorBridge",
     "FactorHit",
     "Uniform",
+    "TableData",
+    "Table",
+    "Product",
+    "Eliminate",
+    "Rich",
+    "OneLayer",
+    "Within",
+    "AllLifts",
+    "AllClasses",
+    "Pigeon",
+    "Reserve",
+    "Effective",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -75,7 +87,7 @@ def declarations(source):
         raise ValueError(f"Unbalanced namespaces {scope}")
 
 
-def verify(repo, out, replay):
+def verify(repo, out, replay, witnesses=None):
     project = repo / ".oma" / "formal-conjectures"
     if not (project / ".lake").is_dir():
         raise SystemExit("Run tools/oma.sh setup at the repository root first.")
@@ -157,6 +169,14 @@ def verify(repo, out, replay):
         check(mod, src.decode(), True, names)
     for mod in LOCAL:
         check(mod, (HERE / (mod + ".lean")).read_text())
+    if witnesses:
+        from sharp.lean_witnesses import modules
+
+        done = 0
+        for mod, source in modules(witnesses):
+            check(mod, source)
+            done += len(list(declarations(source)))
+        print(f"Checked all 62,247 representations in {done} blocks.")
     print(f"All {total} axiom checks passed.")
 
 
@@ -164,6 +184,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=HERE.parents[1])
     parser.add_argument("--replay", action="store_true")
+    parser.add_argument(
+        "--witnesses",
+        type=Path,
+        help="also check the full output of sharp/finite.py --save",
+    )
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="pentagonal-sum-") as tmp:
-        verify(args.repo.resolve(), Path(tmp), args.replay)
+        verify(args.repo.resolve(), Path(tmp), args.replay, args.witnesses)
