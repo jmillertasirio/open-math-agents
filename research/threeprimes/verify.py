@@ -1,4 +1,4 @@
-"""Replay the three-prime reduction in a fresh directory with the pinned upstream sources."""
+"""Replay the three-prime theorem in a fresh directory with the pinned upstream sources."""
 
 import argparse
 import os
@@ -37,6 +37,27 @@ LOCAL = [
     "Eleven",
     "Sieve",
     "Density",
+    "Axis",
+    "Exclusion",
+    "Recover",
+    "CompactLaw",
+    "Torsion",
+    "LineEscape",
+    "Reach",
+    "Progressions",
+    "Rigidity",
+    "LogSteps",
+    "Tune",
+    "CircleGrid",
+    "Rotation",
+    "PrimeAxis",
+    "MatchScale",
+    "PrimeMatch",
+    "NearZero",
+    "Amplification",
+    "Results",
+    "Statement",
+    "Proportion",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -82,11 +103,17 @@ def verify(repo, out, replay):
         LEAN_PATH=str(out) + os.pathsep + lake_env("printenv", "LEAN_PATH"),
     )
     print(subprocess.check_output([lean, "--version"], text=True).strip(), flush=True)
+    if set(LOCAL) != {p.stem for p in HERE.glob("*.lean")}:
+        raise ValueError("Local source list differs from the replay list")
     total = 0
 
     def check(mod, source, upstream=False, external=()):
         nonlocal total
         names = list(external) if upstream else list(declarations(source))
+        if not upstream and re.search(
+            r"\b(sorry|admit|axiom|native_decide|unsafe)\b", source
+        ):
+            raise ValueError(f"Unexpected placeholder or trusted shortcut in {mod}")
         if not upstream and not names:
             raise ValueError(f"No theorem names found in {mod}")
         f = out / (mod + ".lean")

@@ -1,14 +1,18 @@
 # A practical number plus one polygonal number
 
-**Proposed result.** [Somu and Tran's Conjecture 13](https://cs.uwaterloo.ca/journals/JIS/VOL27/Somu/somu5.pdf) holds for a proportion tending to 100% of its candidate side counts. The proof below combines a written argument with a Lean reduction. One central lemma still needs formalization.
+**The side counts with only finitely many exceptions have natural density $5/6$.** In particular, [Somu and Tran's Conjecture 13](https://cs.uwaterloo.ca/journals/JIS/VOL27/Somu/somu5.pdf) holds for a proportion tending to 100% of its candidate side counts. For every side count in the two excluded classes, 0 and 4 modulo 12, Proposition 12(a) of the same paper gives infinitely many exceptions. The proof combines a three-prime criterion with the project's formalization of this obstruction.
 
-For each integer $s>3$ other than 0 or 4 modulo 12, the conjecture asks whether every sufficiently large integer $n$ has the form
+[Single-file proof](standalone/ThreePrimes.lean) · [Exact density theorem](Proportion.lean) · [Theorems for individual families](Results.lean) · [Mathematical argument](Proof.md)
+
+For each integer $s>3$ with $s\not\equiv 0,4\pmod{12}$, the conjecture asks whether every sufficiently large integer $n$ has the form
 
 $$
 n=y+P_s(k),\qquad P_s(k)=\frac{k((s-2)k-(s-4))}{2},
 $$
 
 where $y$ is practical and $k$ is a nonnegative integer. A positive integer $y$ is practical if every integer from 1 to $y$ is a sum of distinct positive divisors of $y$. We allow $P_s(0)=0$.
+
+The limiting proportion counts values of $s$. For a covered $s$, the assertion about $n$ is that only finitely many positive integers lack a representation. The threshold for $n$ may depend on $s$.
 
 ## Which side counts are covered?
 
@@ -18,33 +22,48 @@ where $y$ is practical and $k$ is a nonnegative integer. A positive integer $y$ 
 | $s\equiv2\pmod4$ | Two distinct odd prime factors | $62-2=2^2\cdot3\cdot5$ |
 | $s\equiv8\pmod{12}$ | Three distinct odd prime factors | $212-2=2\cdot3\cdot5\cdot7$ |
 
-In each row the condition is a minimum. For each covered $s$, **only finitely many** positive integers $n$ can fail to have a representation. For odd $s$ the proof even gives an even polygonal index. A separate threshold is allowed for each $s$.
+Each prime count is a minimum. In the odd case an even polygonal index suffices. Lean checks all three examples in `ThreePrimes.examples`.
 
 The three rows cover 682,047 of the 833,330 candidates below one million. [counts.py](counts.py) checks this count by a sieve and by trial division. The proof of the limiting proportion is independent of this computation. Almost every $s-2$ has at least two distinct prime factors above 3, which suffices for all three rows because $3\mid s-2$ in the last row.
 
-This leaves infinitely many side counts outside the criterion. It does not identify the last exception for any of the rows. For $s=11$, [Section 8](Proof.md#8-a-restriction-for-11-gonal-numbers) shows that, for **each fixed prime** $p\ge5$, every sufficiently large exception must make $72n+49$ a nonsquare in the $p$-adic numbers. This does not settle [A373615](https://oeis.org/A373615).
+Infinitely many candidates remain outside the criterion, so the full conjecture remains open here. The proof does not give the last exception for a given side count. For $s=11$, [Section 8](Proof.md#8-a-restriction-for-11-gonal-numbers) shows that, for **each fixed prime** $p\ge5$, every sufficiently large exception must make $72n+49$ a nonsquare in the $p$-adic numbers. This does not settle [A373615](https://oeis.org/A373615).
 
-## How to review the proof
+## What Lean proves
 
-1. [Proof.md](Proof.md) derives a criterion for a general integral quadratic. Assuming a representation fails, congruences modulo several practical numbers give the same small integer. Three independent prime powers make the combined modulus large enough to force an equality. A final practical divisor construction contradicts failure.
-2. [Rigidity.md](Rigidity.md) proves the local theorem used to obtain those small integers. The key step uses two primes to adjust the real size of a multiplier while preserving information at the third prime. Section 6 gives an exact search for sufficient constants. Its termination proof does not give a feasible runtime.
-3. [Linkage.lean](Linkage.lean) states the local theorem as `ThreePrimes.LocalLaw`. [Finiteness.lean](Finiteness.lean) proves the quadratic criterion assuming this law for the chosen triple. [Polygonal.lean](Polygonal.lean) applies it to each row and [Eleven.lean](Eleven.lean) proves the separate discriminant restriction.
-4. [Density.lean](Density.lean) proves `almost_covered` without the local theorem. Its `relative` theorem takes `Laws` as a hypothesis. This explicitly records the remaining formalization work. See also [Sieve.lean](Sieve.lean).
+| Declaration | Meaning |
+| --- | --- |
+| [`ThreePrimes.Sol.local_law`](Amplification.lean) | The local theorem holds for any three distinct primes. |
+| [`ThreePrimes.quadratic_tail`](Results.lean) | A quadratic with the stated congruence and practical number properties covers all sufficiently large admissible inputs. |
+| [`ThreePrimes.main`](Statement.lean) | For every positive $k$, at most a fraction $1/k$ of the conjectured side counts below $X$ can fail once $X$ is sufficiently large. |
+| [`ThreePrimes.five_sixths`](Proportion.lean) | The number of $s$ with $3<s<X$ and finite exception set, divided by $X$, tends to $5/6$. |
+| [`ThreePrimes.eleven_tail`](Results.lean) | For each fixed prime $p\ge5$, a discriminant that is a square at $p$ suffices beyond a threshold depending on $p$. |
 
-The existing project reduction establishes density zero of exceptional **inputs** for each candidate side count. Here the stronger finiteness conclusion is sought for almost all **side counts**. The central compactness argument in [Rigidity.md](Rigidity.md) is a written proof only. This research branch carries no claim of a completed Lean proof of that step or of the full conjecture.
+[Proof.md](Proof.md) explains the congruences, the construction of a positive practical summand, and the counting argument. [Rigidity.md](Rigidity.md) explains the compactness proof and [maps its steps to the Lean files](Rigidity.md#how-the-lean-proof-fits-together). Two primes allow adjustment of the real size of the multiplier while the third controls one residue.
+
+The original [arithmetic reduction](Finiteness.lean) takes the local theorem as a hypothesis. [Results.lean](Results.lean) supplies the proof via `all_laws`. The final density theorem and the three family theorems have no unproved hypotheses. The exact interval search in Section 6 of Rigidity.md is a separate written corollary. No numerical search is needed for the Lean theorems.
 
 ## Reproduce
 
-Use this branch's repository root after the normal project setup.
+The [standalone file](standalone/ThreePrimes.lean) imports only Mathlib. From a project with Lean 4.33.1 and [Mathlib revision 0df444a3](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474), place the file at the project root and run
+
+```sh
+lake env lean -j1 -DElab.async=false -o ThreePrimes.olean ThreePrimes.lean
+lake env sh -c 'LEAN_PATH="$PWD:$LEAN_PATH" leanchecker -v ThreePrimes'
+```
+
+The file prints axiom reports for five central results. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. The standalone file contains the practical number definition and the necessary upstream lemmas. It omits the project statement's placeholder theorem entirely.
+
+For the modular proof, use the root of this branch. Python 3.10 or later is needed for the scripts.
 
 ```sh
 bash tools/oma.sh setup
 python3 -B research/threeprimes/verify.py --replay
+python3 -B research/threeprimes/bundle.py --check
 python3 -B research/threeprimes/cover.py --self-test
 python3 -B research/threeprimes/counts.py
 ```
 
-[verify.py](verify.py) checks the hashes of the two upstream sources and recompiles them and the eleven local modules in a fresh directory. On Lean 4.33.1 the run passed 59 axiom checks, 58 local theorems plus the imported reduction, and independent replay by `leanchecker`. The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. The original project statement contains its standard placeholder. The proofs use its definitions and do not depend on the placeholder theorem.
+[verify.py](verify.py) checks two upstream source hashes, recompiles the upstream files and 32 local modules in a fresh directory, and checks the axiom reports. All 160 local theorem checks and the upstream reduction check passed. We also ran Lean's kernel replay tool `leanchecker` on the modules and the standalone proof. [bundle.py](bundle.py) checks that the standalone file is generated from the same modules and pinned upstream excerpts.
 
 [cover.py](cover.py) tests a single proposed $R,C,D,N$ by rational arithmetic. The self-test compares 108 small examples against explicit interval merging and checks strict endpoints. For example, `python3 -B research/threeprimes/cover.py 30 36 1 2` reports a gap at $1/1800$ and exits with status 1. That pair fails the sufficient test. No numerical cutoff for the polygonal applications was computed.
 

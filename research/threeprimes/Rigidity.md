@@ -1,6 +1,6 @@
 # The local theorem for three primes
 
-Here is a mathematical proof of `ThreePrimes.LocalLaw` from [Linkage.lean](Linkage.lean). It uses no estimate for the distribution of primes. The proof uses compactness. Section 6 explains how to search for the constants with exact rational arithmetic.
+[Amplification.lean](Amplification.lean) proves `ThreePrimes.Sol.local_law` for a product of three distinct primes. The [statement](Linkage.lean) involves only natural numbers, divisibility and inequalities. Sections 1–5 give the mathematical proof, including the compactness argument. [Section 6](#6-an-effective-version) explains how to search for the constants with exact rational arithmetic. The search is a separate mathematical corollary.
 
 ## 1. Statement
 
@@ -168,6 +168,18 @@ Here $j,k$ are integers. The endpoints are rational and $uW$ is integral.
 **Termination.** Keep a $D$ killing $F$ as in Section 5. If every $N$ fails, take an uncovered real $t_N$ for each $N$. A subsequence of $\lambda(t_N)$ converges in $G$. Its limit belongs to $F$ since any fixed $u\in U$ eventually occurs in every $U_N$ and the excluded intervals are open. But then $[Dt_N]$ tends to zero along that subsequence, so eventually $t_N$ lies in a second interval. This is impossible. Consequently enumeration by increasing $D+N$ finds a successful pair. One need never identify $F$ or know which $D$ kills it in advance.
 
 [cover.py](cover.py) tests one pair. Starting at zero, it advances to the greatest right endpoint among the intervals containing the current point. Each advance certifies all points up to, but excluding, that endpoint. It checks the endpoint itself on the next iteration. If no interval contains it, the point is a witness that this sufficient test fails. Each advance strictly increases the endpoint in a finite set, so the test terminates. The search for a pair is only an effectiveness argument. No feasible runtime for the intended parameters is asserted.
+
+## How the Lean proof fits together
+
+The formal proof uses the same theorem statement, with two strict natural number inequalities in `Close` in place of the absolute value. Some steps are organized differently to make the limits and choices explicit.
+
+* [Axis.lean](Axis.lean) represents $G$ by the predicate `Valid R` on sequences of circle elements. The space of all sequences is compact. The proof checks compatibility after each operation and when taking limits. A `Scale` stores the numerator and the exponent of the denominator. No quotient on these presentations is needed.
+* [LogSteps.lean](LogSteps.lean) uses recurrence on the circle to get two close multiples of logarithms, then interpolates between them. [Tune.lean](Tune.lean) proves both the two-powers estimate and `DenseScales`.
+* [CircleGrid.lean](CircleGrid.lean) counts the orbit at a single coordinate. [Rotation.lean](Rotation.lean) obtains the required multiplicative order using Mathlib's `ZMod.orderOf_one_add_mul_prime_pow`. [PrimeAxis.lean](PrimeAxis.lean) detects a prime at the first nonzero coordinate. [MatchScale.lean](MatchScale.lean) and [PrimeMatch.lean](PrimeMatch.lean) tune the multiplier without changing the selected residue.
+* [NearZero.lean](NearZero.lean) subtracts a small real parameter to make a whole initial segment of the difference zero. It shifts the sequence to treat an arbitrary target coordinate as coordinate zero. [Amplification.lean](Amplification.lean) chooses accuracy $1/((j+1)R^j)$ there, which ensures convergence at each earlier coordinate. The selected indices tend to infinity, which suffices for the limit argument.
+* [Exclusion.lean](Exclusion.lean) proves stability of the forbidden interval condition. In `Hit`, the two strict bounds imply $e<1$ when $C_0\ge1$. [Torsion.lean](Torsion.lean) and [LineEscape.lean](LineEscape.lean) rule out a nonzero real component. [Reach.lean](Reach.lean) proves transitivity of the limiting action.
+* [Progressions.lean](Progressions.lean) takes $L=Rb-1>C_0$ and $\tau_j=b^j[1/L]$. Instead of maximizing the progression length, it shows that the absence of a reachable torsion point would produce progressions of every length. Length $L$ already contradicts the excluded arc. [Rigidity.lean](Rigidity.lean) proves that a single integer kills all surviving points. If this failed, one could choose a sequence whose $i$-th point survives multiplication by $i!$. A torsion limit would contradict the isolation argument. This gives the exact conclusion needed without a separate cardinality argument.
+* [Recover.lean](Recover.lean) converts an interval hit into the integer $h$, and a small representative into $Y$. [CompactLaw.lean](CompactLaw.lean) supplies the uniform exponent $N$ by compactness. The final theorem [local_law](Amplification.lean) supplies both inputs to `local_of_actions`, namely `dense` and `amplification`.
 
 ## Background
 

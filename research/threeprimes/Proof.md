@@ -15,7 +15,7 @@ $$
 $$
 can be written $n=y+f(k)$ with $y$ practical and $k\ge0$.
 
-In fact we obtain such a representation for the subclass satisfying the congruences, even when other inputs have no roots. The quantified statement is [eventual](Finiteness.lean) with the [local theorem](Linkage.lean) as its explicit hypothesis.
+The threshold is uniform over inputs satisfying the congruences, even when other inputs have no roots. The Lean theorem [quadratic_tail](Results.lean) combines the [arithmetic reduction](Finiteness.lean) with the [local theorem](Amplification.lean).
 
 We use the elementary multiplication rule that if $m$ is practical and $1\le t\le \sigma(m)+1$, then $mt$ is practical, where $\sigma$ is the sum of the positive divisors. This is Margenstern's lemma, given as Lemma 4 in [Somu and Tran](https://cs.uwaterloo.ca/journals/JIS/VOL27/Somu/somu5.pdf) and proved in the [upstream reduction](../../reductions/oeis-a373634.R2.lean) used here.
 
@@ -131,7 +131,7 @@ $$
 $$
 Among $3<s<X$, the number with $s-2$ coprime to $P$ is at most $(\lfloor X/P\rfloor+1)\varphi(P)$, which is at most $X/(2k)$ once $X\ge P$. For $X$ at least both block products, at most $X/k$ side counts miss one block or the other. All remaining side counts have the two prime factors. Since at least $X/4$ side counts below $X$ are candidates for $X\ge12$ (count odd integers starting at 5), replacing $k$ by $4k$ gives the relative bound $1/k$.
 
-[Sieve.lean](Sieve.lean) and [Density.lean](Density.lean) prove the counting estimate unconditionally. The conclusion about finiteness uses the local theorem. The order of quantifiers matters. We count side counts $s$, and for each one covered, the threshold for $n$ can depend on $s$. No uniform bound in $s$ is claimed.
+[Sieve.lean](Sieve.lean) and [Density.lean](Density.lean) prove the counting estimate unconditionally. [Results.lean](Results.lean) supplies the proved local theorem and [Statement.lean](Statement.lean) expresses the conclusion as finiteness of the actual exception set. The order of quantifiers matters. We count side counts $s$, and for each one covered, the threshold for $n$ can depend on $s$. No uniform bound in $s$ is claimed.
 
 ## 8. A restriction for 11-gonal numbers
 
@@ -139,4 +139,25 @@ For $s=11$ put $f(u)=P_{11}(2u)=18u^2-7u$. Primes 2 and 3 are available uncondit
 
 More generally write $72n+49=\ell^v d$ with $\ell\nmid d$. When $v$ is even and $d$ is a square modulo $\ell$, multiply the lifted roots of $d$ by $\ell^{v/2}$. This yields roots of $72n+49$ to every precision, with no bound on $v$ needed.
 
-Since $72f(u)+49=(36u-7)^2$, the lifted root gives a preimage modulo $\ell^a$. This supplies the third prime. Consequently for **each fixed** $\ell\ge5$ all sufficiently large exceptions have $72n+49$ with either **odd** valuation $v$ or **nonsquare** unit part $d$ modulo $\ell$. In particular it cannot be a nonzero square modulo $\ell$. The threshold depends on the prime. This does not rule out a sequence of exceptions whose first suitable prime tends to infinity. See [SplitRoot.lean](SplitRoot.lean) and [Eleven.lean](Eleven.lean).
+Since $72f(u)+49=(36u-7)^2$, the lifted root gives a preimage modulo $\ell^a$. This supplies the third prime. Consequently for **each fixed** $\ell\ge5$ all sufficiently large exceptions have $72n+49$ with either **odd** valuation $v$ or **nonsquare** unit part $d$ modulo $\ell$. In particular it cannot be a nonzero square modulo $\ell$. The threshold depends on the prime. This does not rule out a sequence of exceptions whose first suitable prime tends to infinity. See [SplitRoot.lean](SplitRoot.lean), [Eleven.lean](Eleven.lean) and the unconditional theorem [eleven_tail](Results.lean).
+
+## 9. The exact proportion among all side counts
+
+For $s>3$, let $E_s$ be the set of positive integers that cannot be written as a practical number plus $P_s(k)$ with $k\ge0$. Put
+$$
+G(X)=\#\{s:3<s<X,\ E_s\text{ finite}\}.
+$$
+Then
+$$
+\lim_{X\to\infty}\frac{G(X)}{X}=\frac56 .
+$$
+
+The upper bound uses Proposition 12(a) of [Somu and Tran](https://cs.uwaterloo.ca/journals/JIS/VOL27/Somu/somu5.pdf). The [upstream formalization](../../reductions/oeis-a373634.R2.lean) gives at least $t^2-8t$ failed representations among the inputs from zero through $12t^2-1$ whenever $s$ is 0 or 4 modulo 12. These classes cannot have finite exception sets.
+
+For the lower bound, let $A(X)$ count all integers from zero through $X-1$ outside those two residue classes. Each complete block of 12 contributes 10, so $|6A(X)-5X|\le60$. Requiring $s>3$ removes at most four values. For each positive $k$, Section 7 bounds the remaining losses by $X/k$ for all sufficiently large $X$. In particular, once $X\ge84k$ and the Section 7 bound holds,
+$$
+k\,|6G(X)-5X|\le7X.
+$$
+This proves the limit. The result does not identify which individual candidates, if any, fail the conjecture.
+
+[Statement.lean](Statement.lean) checks the exact polygonal identity used in the definition of $E_s$. [Proportion.lean](Proportion.lean) proves equivalence with the eventual representation property, the two-sided estimate and the limit.
