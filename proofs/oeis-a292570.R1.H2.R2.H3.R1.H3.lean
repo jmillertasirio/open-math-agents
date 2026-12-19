@@ -705,19 +705,19 @@ private def row1 : Row :=
     30389451,59185023,29235048,14598132,48410592,48952410,31390458],
    [(8888889, 7581234960, 9865432170), (8888890, 1782345690, 9876543201), (8888899, 7689543210, 6879543210), (8888989, 7689543120, 6879543120), (8889889, 7689541320, 6879541320), (8898889, 7689514320, 6879514320), (8988889, 7689154320, 6879154320), (9888889, 7681954320, 6871954320)]⟩
 
-private def group1 := [row1]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low1 : side row1 0 = true := by decide +kernel
+private def cert1 : { r : Row // check r = true } := by
+  have lo : side row1 0 = true := by decide +kernel
+  have hi : side row1 1 = true := by decide +kernel
+  refine ⟨row1, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high1 : side row1 1 = true := by decide +kernel
+private def group1 := [cert1.val]
 
 private theorem group1_ok : group1.all check = true := by
-  change ((side row1 0 && side row1 1) && true) = true
-  rw [low1, high1]
+  change (check cert1.val && true) = true
+  rw [cert1.property]
   rfl
 
 private def row2 : Row :=
@@ -843,19 +843,19 @@ private def row2 : Row :=
     39601438],
    []⟩
 
-private def group2 := [row2]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low2 : side row2 0 = true := by decide +kernel
+private def cert2 : { r : Row // check r = true } := by
+  have lo : side row2 0 = true := by decide +kernel
+  have hi : side row2 1 = true := by decide +kernel
+  refine ⟨row2, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high2 : side row2 1 = true := by decide +kernel
+private def group2 := [cert2.val]
 
 private theorem group2_ok : group2.all check = true := by
-  change ((side row2 0 && side row2 1) && true) = true
-  rw [low2, high2]
+  change (check cert2.val && true) = true
+  rw [cert2.property]
   rfl
 
 private def row3 : Row :=
@@ -979,19 +979,19 @@ private def row3 : Row :=
     72850913,49208561,48261590,75103982,35083196,60368192,49158206,72859130,20856239,23589206],
    []⟩
 
-private def group3 := [row3]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low3 : side row3 0 = true := by decide +kernel
+private def cert3 : { r : Row // check r = true } := by
+  have lo : side row3 0 = true := by decide +kernel
+  have hi : side row3 1 = true := by decide +kernel
+  refine ⟨row3, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high3 : side row3 1 = true := by decide +kernel
+private def group3 := [cert3.val]
 
 private theorem group3_ok : group3.all check = true := by
-  change ((side row3 0 && side row3 1) && true) = true
-  rw [low3, high3]
+  change (check cert3.val && true) = true
+  rw [cert3.property]
   rfl
 
 private def row4 : Row :=
@@ -1113,19 +1113,19 @@ private def row4 : Row :=
     74215809,78519420,30956814,66840219,68612940,26428950,94210596],
    []⟩
 
-private def group4 := [row4]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low4 : side row4 0 = true := by decide +kernel
+private def cert4 : { r : Row // check r = true } := by
+  have lo : side row4 0 = true := by decide +kernel
+  have hi : side row4 1 = true := by decide +kernel
+  refine ⟨row4, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high4 : side row4 1 = true := by decide +kernel
+private def group4 := [cert4.val]
 
 private theorem group4_ok : group4.all check = true := by
-  change ((side row4 0 && side row4 1) && true) = true
-  rw [low4, high4]
+  change (check cert4.val && true) = true
+  rw [cert4.property]
   rfl
 
 private def row5 : Row :=
@@ -1250,19 +1250,19 @@ private def row5 : Row :=
     59681053],
    []⟩
 
-private def group5 := [row5]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low5 : side row5 0 = true := by decide +kernel
+private def cert5 : { r : Row // check r = true } := by
+  have lo : side row5 0 = true := by decide +kernel
+  have hi : side row5 1 = true := by decide +kernel
+  refine ⟨row5, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high5 : side row5 1 = true := by decide +kernel
+private def group5 := [cert5.val]
 
 private theorem group5_ok : group5.all check = true := by
-  change ((side row5 0 && side row5 1) && true) = true
-  rw [low5, high5]
+  change (check cert5.val && true) = true
+  rw [cert5.property]
   rfl
 
 private def row6 : Row :=
@@ -1387,19 +1387,19 @@ private def row6 : Row :=
     72458930,42468095,18234956,75239408,64680392,96402359,72849503,63248690,56980352],
    []⟩
 
-private def group6 := [row6]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low6 : side row6 0 = true := by decide +kernel
+private def cert6 : { r : Row // check r = true } := by
+  have lo : side row6 0 = true := by decide +kernel
+  have hi : side row6 1 = true := by decide +kernel
+  refine ⟨row6, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high6 : side row6 1 = true := by decide +kernel
+private def group6 := [cert6.val]
 
 private theorem group6_ok : group6.all check = true := by
-  change ((side row6 0 && side row6 1) && true) = true
-  rw [low6, high6]
+  change (check cert6.val && true) = true
+  rw [cert6.property]
   rfl
 
 private def row7 : Row :=
@@ -1523,19 +1523,19 @@ private def row7 : Row :=
     31739480],
    [(7777778, 9584327160, 8954327160), (7777779, 9685432710, 8965432710), (7777788, 9685432710, 8965432710), (7777878, 9685471230, 8965471230), (7778778, 9685431720, 8965431720), (7787778, 9685413720, 8965413720), (7877778, 9685143720, 8965143720), (8777778, 9681543720, 8961543720), (9390000, 6293541780, 5309648721), (9939000, 6291354780, 5309864721), (9993900, 6291735480, 5309876421), (9999390, 5024789631, 5309872641), (9999939, 5021478963, 5309872164)]⟩
 
-private def group7 := [row7]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low7 : side row7 0 = true := by decide +kernel
+private def cert7 : { r : Row // check r = true } := by
+  have lo : side row7 0 = true := by decide +kernel
+  have hi : side row7 1 = true := by decide +kernel
+  refine ⟨row7, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high7 : side row7 1 = true := by decide +kernel
+private def group7 := [cert7.val]
 
 private theorem group7_ok : group7.all check = true := by
-  change ((side row7 0 && side row7 1) && true) = true
-  rw [low7, high7]
+  change (check cert7.val && true) = true
+  rw [cert7.property]
   rfl
 
 private def row8 : Row :=
@@ -1660,19 +1660,19 @@ private def row8 : Row :=
     20523879,17531298,20539728],
    []⟩
 
-private def group8 := [row8]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low8 : side row8 0 = true := by decide +kernel
+private def cert8 : { r : Row // check r = true } := by
+  have lo : side row8 0 = true := by decide +kernel
+  have hi : side row8 1 = true := by decide +kernel
+  refine ⟨row8, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high8 : side row8 1 = true := by decide +kernel
+private def group8 := [cert8.val]
 
 private theorem group8_ok : group8.all check = true := by
-  change ((side row8 0 && side row8 1) && true) = true
-  rw [low8, high8]
+  change (check cert8.val && true) = true
+  rw [cert8.property]
   rfl
 
 private def row9 : Row :=
@@ -1796,19 +1796,19 @@ private def row9 : Row :=
     51752980,24709258,81984502,84210589,60821947,94957012,64217908,25478209],
    []⟩
 
-private def group9 := [row9]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low9 : side row9 0 = true := by decide +kernel
+private def cert9 : { r : Row // check r = true } := by
+  have lo : side row9 0 = true := by decide +kernel
+  have hi : side row9 1 = true := by decide +kernel
+  refine ⟨row9, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high9 : side row9 1 = true := by decide +kernel
+private def group9 := [cert9.val]
 
 private theorem group9_ok : group9.all check = true := by
-  change ((side row9 0 && side row9 1) && true) = true
-  rw [low9, high9]
+  change (check cert9.val && true) = true
+  rw [cert9.property]
   rfl
 
 private def row10 : Row :=
@@ -1930,19 +1930,19 @@ private def row10 : Row :=
     11547389,17453819,53805179,88043915,95143709,91793405,58013579,59307158],
    []⟩
 
-private def group10 := [row10]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low10 : side row10 0 = true := by decide +kernel
+private def cert10 : { r : Row // check r = true } := by
+  have lo : side row10 0 = true := by decide +kernel
+  have hi : side row10 1 = true := by decide +kernel
+  refine ⟨row10, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high10 : side row10 1 = true := by decide +kernel
+private def group10 := [cert10.val]
 
 private theorem group10_ok : group10.all check = true := by
-  change ((side row10 0 && side row10 1) && true) = true
-  rw [low10, high10]
+  change (check cert10.val && true) = true
+  rw [cert10.property]
   rfl
 
 private def row11 : Row :=
@@ -2068,19 +2068,19 @@ private def row11 : Row :=
     94309725,45947820,52805739],
    [(3888889, 6571984320, 5761984320)]⟩
 
-private def group11 := [row11]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low11 : side row11 0 = true := by decide +kernel
+private def cert11 : { r : Row // check r = true } := by
+  have lo : side row11 0 = true := by decide +kernel
+  have hi : side row11 1 = true := by decide +kernel
+  refine ⟨row11, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high11 : side row11 1 = true := by decide +kernel
+private def group11 := [cert11.val]
 
 private theorem group11_ok : group11.all check = true := by
-  change ((side row11 0 && side row11 1) && true) = true
-  rw [low11, high11]
+  change (check cert11.val && true) = true
+  rw [cert11.property]
   rfl
 
 private def row12 : Row :=
@@ -2207,19 +2207,19 @@ private def row12 : Row :=
     73708219,47690128,72891037,33789016,12376198,71972380],
    [(7778788, 9678542310, 7869542310), (7877788, 9678254310, 7869254310), (7878778, 9678351420, 7869351420)]⟩
 
-private def group12 := [row12]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low12 : side row12 0 = true := by decide +kernel
+private def cert12 : { r : Row // check r = true } := by
+  have lo : side row12 0 = true := by decide +kernel
+  have hi : side row12 1 = true := by decide +kernel
+  refine ⟨row12, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high12 : side row12 1 = true := by decide +kernel
+private def group12 := [cert12.val]
 
 private theorem group12_ok : group12.all check = true := by
-  change ((side row12 0 && side row12 1) && true) = true
-  rw [low12, high12]
+  change (check cert12.val && true) = true
+  rw [cert12.property]
   rfl
 
 private def row13 : Row :=
@@ -2344,19 +2344,19 @@ private def row13 : Row :=
     90671492,16917482,57961028,17921684],
    [(8000000, 3591876420435298761097138654209751864320000000000086359742100000000000845697321093758642106453987210, 3592876410345298761059418763203925876410000000000057498632100000000000756984321054798632109583764210)]⟩
 
-private def group13 := [row13]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low13 : side row13 0 = true := by decide +kernel
+private def cert13 : { r : Row // check r = true } := by
+  have lo : side row13 0 = true := by decide +kernel
+  have hi : side row13 1 = true := by decide +kernel
+  refine ⟨row13, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high13 : side row13 1 = true := by decide +kernel
+private def group13 := [cert13.val]
 
 private theorem group13_ok : group13.all check = true := by
-  change ((side row13 0 && side row13 1) && true) = true
-  rw [low13, high13]
+  change (check cert13.val && true) = true
+  rw [cert13.property]
   rfl
 
 private def row14 : Row :=
@@ -2477,19 +2477,19 @@ private def row14 : Row :=
     56071893,48071694,70943817,29647038,58306791,18713649],
    []⟩
 
-private def group14 := [row14]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low14 : side row14 0 = true := by decide +kernel
+private def cert14 : { r : Row // check r = true } := by
+  have lo : side row14 0 = true := by decide +kernel
+  have hi : side row14 1 = true := by decide +kernel
+  refine ⟨row14, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high14 : side row14 1 = true := by decide +kernel
+private def group14 := [cert14.val]
 
 private theorem group14_ok : group14.all check = true := by
-  change ((side row14 0 && side row14 1) && true) = true
-  rw [low14, high14]
+  change (check cert14.val && true) = true
+  rw [cert14.property]
   rfl
 
 private def row15 : Row :=
@@ -2616,19 +2616,19 @@ private def row15 : Row :=
     44897620,78073942,38974630,13269487,77203948,57386209],
    []⟩
 
-private def group15 := [row15]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low15 : side row15 0 = true := by decide +kernel
+private def cert15 : { r : Row // check r = true } := by
+  have lo : side row15 0 = true := by decide +kernel
+  have hi : side row15 1 = true := by decide +kernel
+  refine ⟨row15, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high15 : side row15 1 = true := by decide +kernel
+private def group15 := [cert15.val]
 
 private theorem group15_ok : group15.all check = true := by
-  change ((side row15 0 && side row15 1) && true) = true
-  rw [low15, high15]
+  change (check cert15.val && true) = true
+  rw [cert15.property]
   rfl
 
 private def row16 : Row :=
@@ -2752,19 +2752,19 @@ private def row16 : Row :=
     88901265,29576082,69017628,31706895,36081579,68921670,36905718,90761952],
    [(0, 4239876510, 3429876510), (1111111, 4123987650, 3219876540), (5888889, 4135987620, 3415987620), (8000000, 4123987650, 2314987650), (9000000, 4132987650, 3412987650), (9900000, 4139287650, 3419287650), (9990000, 4139827650, 3419827650), (9999000, 4139872650, 3419872650), (9999900, 4139876250, 3419876250), (9999990, 4139876520, 3419876520), (9999999, 3042567891, 3419876502)]⟩
 
-private def group16 := [row16]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low16 : side row16 0 = true := by decide +kernel
+private def cert16 : { r : Row // check r = true } := by
+  have lo : side row16 0 = true := by decide +kernel
+  have hi : side row16 1 = true := by decide +kernel
+  refine ⟨row16, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high16 : side row16 1 = true := by decide +kernel
+private def group16 := [cert16.val]
 
 private theorem group16_ok : group16.all check = true := by
-  change ((side row16 0 && side row16 1) && true) = true
-  rw [low16, high16]
+  change (check cert16.val && true) = true
+  rw [cert16.property]
   rfl
 
 private def row17 : Row :=
@@ -2890,19 +2890,19 @@ private def row17 : Row :=
     28306795,90916357,68906731,73975810,77589031],
    [(0, 2049876531, 2419876530), (6888889, 5134678920, 9324876150), (9000000, 3124987650, 2314987650)]⟩
 
-private def group17 := [row17]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low17 : side row17 0 = true := by decide +kernel
+private def cert17 : { r : Row // check r = true } := by
+  have lo : side row17 0 = true := by decide +kernel
+  have hi : side row17 1 = true := by decide +kernel
+  refine ⟨row17, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high17 : side row17 1 = true := by decide +kernel
+private def group17 := [cert17.val]
 
 private theorem group17_ok : group17.all check = true := by
-  change ((side row17 0 && side row17 1) && true) = true
-  rw [low17, high17]
+  change (check cert17.val && true) = true
+  rw [cert17.property]
   rfl
 
 private def row18 : Row :=
@@ -3025,19 +3025,19 @@ private def row18 : Row :=
     42087596],
    [(0, 4129876530, 4319876520), (7888889, 5134987620, 6415987320)]⟩
 
-private def group18 := [row18]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low18 : side row18 0 = true := by decide +kernel
+private def cert18 : { r : Row // check r = true } := by
+  have lo : side row18 0 = true := by decide +kernel
+  have hi : side row18 1 = true := by decide +kernel
+  refine ⟨row18, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high18 : side row18 1 = true := by decide +kernel
+private def group18 := [cert18.val]
 
 private theorem group18_ok : group18.all check = true := by
-  change ((side row18 0 && side row18 1) && true) = true
-  rw [low18, high18]
+  change (check cert18.val && true) = true
+  rw [cert18.property]
   rfl
 
 private def row19 : Row :=
@@ -3163,19 +3163,19 @@ private def row19 : Row :=
     61098746,28705946,14875196,84165809,27684059,71509847,91564709,25687409,96419750,27506849],
    [(0, 3129876540, 2319876540), (1, 2139876540, 1329876540), (9, 2391456780, 2409876531), (10, 2049876531, 2419876530), (90, 3129876450, 2319876450), (100, 2049876351, 2419876350), (900, 3129875640, 2319875640), (1000, 2049873651, 2419873650), (9000, 3129867540, 2319867540), (10000, 2049837651, 2419837650), (90000, 3129786540, 2319786540), (100000, 2049387651, 2419387650), (900000, 3128976540, 2318976540), (1000000, 2043987651, 2413987650), (6888889, 3042987651, 5314987620), (6888890, 3142567890, 9324087651), (6888899, 2134987650, 2413987650), (6888989, 9134567820, 9324871560), (6889889, 8134567920, 9324875160), (6898889, 7134568920, 9324857160), (6988889, 6134578920, 9324587160), (7888889, 2134098765, 5413987620), (7888898, 3042567891, 9416873052), (7888979, 6132987540, 2419765830), (7889789, 7132986405, 5420879361), (7897889, 8132974065, 5420893761), (7978889, 9132840765, 5420938761), (8788889, 2139408765, 5420398761), (8878889, 2139840765, 5420938761), (8887889, 2139874065, 5420983761), (8888789, 2139876405, 5420987361), (8888879, 2139876540, 2419876530), (8888888, 3045678921, 9418765302), (8888889, 3145678920, 9428765130), (9000000, 3021987654, 2301987654), (9000001, 3125987604, 1402987653), (9000010, 3125987640, 2315987640), (9000100, 3126987540, 2316987540), (9001000, 3127986540, 2317986540), (9010000, 3128976540, 2318976540), (9100000, 3129876540, 2319876540), (9688889, 6135478920, 9325487160)]⟩
 
-private def group19 := [row19]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low19 : side row19 0 = true := by decide +kernel
+private def cert19 : { r : Row // check r = true } := by
+  have lo : side row19 0 = true := by decide +kernel
+  have hi : side row19 1 = true := by decide +kernel
+  refine ⟨row19, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high19 : side row19 1 = true := by decide +kernel
+private def group19 := [cert19.val]
 
 private theorem group19_ok : group19.all check = true := by
-  change ((side row19 0 && side row19 1) && true) = true
-  rw [low19, high19]
+  change (check cert19.val && true) = true
+  rw [cert19.property]
   rfl
 
 private def row20 : Row :=
@@ -3298,19 +3298,19 @@ private def row20 : Row :=
     99045726,56892507,34095768,12695487,86024985,68042796],
    [(0, 2139876540971865432016987543209738654210863975421075398642100000000000634789521000000000003198765420, 1239876540981765432039287654109837654210873965421076398542100000000000543987621000000000001398765420), (7888889, 2041987653, 5314987620), (7888890, 4231987650, 3421987650), (7888899, 4132987650, 3412987650), (7888989, 6134987520, 7416983520), (7889889, 7134986520, 5419768320), (7898889, 8134976520, 5419786320), (7988889, 9134876520, 5419876320), (8888889, 4139876520, 3419876520), (9788889, 9138476520, 5418976320)]⟩
 
-private def group20 := [row20]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low20 : side row20 0 = true := by decide +kernel
+private def cert20 : { r : Row // check r = true } := by
+  have lo : side row20 0 = true := by decide +kernel
+  have hi : side row20 1 = true := by decide +kernel
+  refine ⟨row20, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high20 : side row20 1 = true := by decide +kernel
+private def group20 := [cert20.val]
 
 private theorem group20_ok : group20.all check = true := by
-  change ((side row20 0 && side row20 1) && true) = true
-  rw [low20, high20]
+  change (check cert20.val && true) = true
+  rw [cert20.property]
   rfl
 
 private def row21 : Row :=
@@ -3442,19 +3442,19 @@ private def row21 : Row :=
     69083674,99740365,99673540,75790834],
    [(0, 2019876543, 1209876543), (788889, 7135689420, 9413587620), (7888889, 2031987654, 9213087654), (7888890, 2041987653, 4321987650), (7888899, 6123098754, 5321987604), (7888900, 5231987640, 5421987630), (7888909, 5132987640, 5412987630), (7888989, 7123098654, 6321987054), (7888990, 9231567840, 9421876350), (7888999, 6132987540, 4329765810), (7889089, 6135987420, 6415987320), (7889889, 8123097654, 7321980654), (7889890, 8231567940, 9421873650), (7889899, 7132986540, 4329768510), (7889989, 7135986420, 5419768320), (7890889, 7136895420, 9415873620), (7898889, 9123087654, 8321907654), (7898890, 7231568940, 9421837650), (7898899, 8132976540, 4329786510), (7898989, 8135976420, 5419786320), (7899889, 9136758420, 9417863520), (7908889, 7136859420, 9415837620), (7988889, 2130987654, 9321087654), (7988890, 6231578940, 9421387650), (7988899, 9132876540, 4329876510), (7988989, 9135876420, 5419876320), (7989889, 9136578420, 9418763520), (7998889, 8136579420, 9418736520), (8088889, 7136589420, 9415387620), (8798889, 9032187654, 4320987651), (8888889, 2130987654, 1320987654), (8888890, 1234567890, 9418765203), (8888898, 2034567891, 9410876532), (8888899, 2139876540, 1329876540), (8888979, 9124567830, 9320876451), (8888988, 2394567801, 9408765321), (8888989, 5139876420, 5419876320), (8889789, 6129875304, 4320986751), (8889798, 6039875241, 4318769250), (8889889, 9135678420, 9418763520), (8897889, 7129863054, 4320978651), (8898889, 8135679420, 9418736520), (8978889, 8129730654, 4320897651), (8988889, 7135689420, 9418376520), (9788889, 9128307654, 4318976520), (9788890, 1238976540, 8329176540), (9788899, 9138276540, 4328976510), (9788989, 9138576420, 5418976320), (9789889, 9135678420, 9417863520), (9798889, 8135679420, 9417836520), (9888889, 6135789420, 9413876520), (9888898, 2139876540, 1329876540), (9888979, 2135987460, 1325987460), (9889789, 9134678520, 9415873620), (9897889, 9135786420, 9416837520), (9978889, 8135769420, 9417386520)]⟩
 
-private def group21 := [row21]
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem low21 : side row21 0 = true := by decide +kernel
+private def cert21 : { r : Row // check r = true } := by
+  have lo : side row21 0 = true := by decide +kernel
+  have hi : side row21 1 = true := by decide +kernel
+  refine ⟨row21, ?_⟩
+  exact Bool.and_eq_true_iff.mpr ⟨lo, hi⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem high21 : side row21 1 = true := by decide +kernel
+private def group21 := [cert21.val]
 
 private theorem group21_ok : group21.all check = true := by
-  change ((side row21 0 && side row21 1) && true) = true
-  rw [low21, high21]
+  change (check cert21.val && true) = true
+  rw [cert21.property]
   rfl
 
 private theorem joinChecks {xs ys : List Row} (hx : xs.all check = true)
